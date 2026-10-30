@@ -1,0 +1,21 @@
+# Bí mật & cấu hình môi trường
+.env
+!.env.example
+
+# Phụ thuộc / build
+node_modules/
+frontend/dist/
+
+# Dữ liệu sinh ra khi chạy
+backend/storage/logs/*
+!backend/storage/logs/.gitkeep
+backend/public/uploads/products/*
+!backend/public/uploads/products/.gitkeep
+backups/*.sql
+
+# Hệ điều hành / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*

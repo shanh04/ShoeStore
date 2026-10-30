@@ -1,0 +1,2 @@
+# Chặn truy cập trực tiếp vào mã nguồn, .env, storage – chỉ public/ được phục vụ
+Require all denied

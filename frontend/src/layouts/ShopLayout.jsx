@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
+import SearchBox from '../components/SearchBox'
 import { useAuth } from '../context/AuthContext'
 
 const nav = [
@@ -26,6 +27,7 @@ export default function ShopLayout() {
           <nav className="hidden gap-6 md:flex">
             {nav.map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={linkCls}>{n.label}</NavLink>)}
           </nav>
+          <SearchBox className="hidden max-w-sm flex-1 md:block" />
           <div className="ml-auto flex items-center gap-4 text-sm">
             {isStaff && <Link to="/admin" className="hidden font-medium text-brand-600 sm:inline">Quản trị</Link>}
             {user ? (
@@ -37,8 +39,9 @@ export default function ShopLayout() {
           </div>
         </div>
         {open && (
-          <nav className="flex flex-col border-t border-gray-100 px-4 py-2 md:hidden" onClick={() => setOpen(false)}>
-            {nav.map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={linkCls}>{n.label}</NavLink>)}
+          <nav className="flex flex-col border-t border-gray-100 px-4 py-2 md:hidden">
+            <SearchBox className="my-2" />
+            {nav.map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={linkCls} onClick={() => setOpen(false)}>{n.label}</NavLink>)}
           </nav>
         )}
       </header>

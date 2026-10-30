@@ -18,11 +18,16 @@ import ResetPasswordPage from './pages/auth/ResetPasswordPage'
 import VerifyEmailPage from './pages/auth/VerifyEmailPage'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
+import ProductDetailPage from './pages/ProductDetailPage'
+import ProductListPage from './pages/ProductListPage'
+import CatalogPage from './pages/admin/CatalogPage'
+import ProductFormPage from './pages/admin/ProductFormPage'
+import ProductsPage from './pages/admin/ProductsPage'
 
-/** Dashboard chỉ dành cho admin; staff vào /admin sẽ thấy trang tài khoản (GĐ3 đổi thành trang sản phẩm). */
+/** Dashboard chỉ dành cho admin; staff vào /admin thấy danh sách sản phẩm. */
 function AdminHome() {
   const { user } = useAuth()
-  return user.role === 'admin' ? <DashboardPage /> : <AdminAccountPage />
+  return user.role === 'admin' ? <DashboardPage /> : <ProductsPage />
 }
 
 export default function App() {
@@ -31,6 +36,8 @@ export default function App() {
       {/* Phân hệ khách hàng */}
       <Route element={<ShopLayout />}>
         <Route index element={<HomePage />} />
+        <Route path="products" element={<ProductListPage />} />
+        <Route path="products/:slug" element={<ProductDetailPage />} />
         <Route path="login" element={<GuestOnly><LoginPage /></GuestOnly>} />
         <Route path="register" element={<GuestOnly><RegisterPage /></GuestOnly>} />
         <Route path="forgot-password" element={<GuestOnly><ForgotPasswordPage /></GuestOnly>} />
@@ -57,6 +64,9 @@ export default function App() {
       >
         <Route index element={<AdminHome />} />
         <Route path="account" element={<AdminAccountPage />} />
+        <Route path="products" element={<ProductsPage />} />
+        <Route path="products/:id" element={<ProductFormPage />} />
+        <Route path="catalog" element={<CatalogPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

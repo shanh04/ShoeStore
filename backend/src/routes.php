@@ -2,7 +2,10 @@
 declare(strict_types=1);
 
 use App\Controllers\AccountController;
+use App\Controllers\Admin\CatalogController as AdminCatalogController;
+use App\Controllers\Admin\ProductController as AdminProductController;
 use App\Controllers\AuthController;
+use App\Controllers\CatalogController;
 use App\Controllers\HealthController;
 use App\Core\Router;
 
@@ -35,7 +38,38 @@ return function (Router $r): void {
             $r->delete('/{id}', [AccountController::class, 'deleteAddress']);
         });
 
+        // ---------- Sản phẩm (công khai) ----------
+        $r->get('/home', [CatalogController::class, 'home']);
+        $r->get('/filters', [CatalogController::class, 'filters']);
+        $r->get('/products', [CatalogController::class, 'index']);
+        $r->get('/products/suggest', [CatalogController::class, 'suggest']);   // phải đứng trước {slug}
+        $r->get('/products/{slug}', [CatalogController::class, 'show']);
+
         // ---------- Quản trị ----------
         $r->post('/admin/auth/login', [AuthController::class, 'adminLogin']);
+
+        $r->group('/admin', ['auth', 'role:admin,staff'], function (Router $r) {
+            // Sản phẩm, ảnh, biến thể, tồn kho
+            $r->get('/products', [AdminProductController::class, 'index']);
+            $r->post('/products', [AdminProductController::class, 'store']);
+            $r->get('/products/{id}', [AdminProductController::class, 'show']);
+            $r->put('/products/{id}', [AdminProductController::class, 'update']);
+            $r->delete('/products/{id}', [AdminProductController::class, 'destroy']);
+            $r->patch('/products/{id}/status', [AdminProductController::class, 'setStatus']);
+            $r->post('/products/{id}/images', [AdminProductController::class, 'uploadImages']);
+            $r->patch('/products/{id}/images/{imageId}/primary', [AdminProductController::class, 'setPrimaryImage']);
+            $r->delete('/products/{id}/images/{imageId}', [AdminProductController::class, 'deleteImage']);
+            $r->post('/products/{id}/variants', [AdminProductController::class, 'createVariants']);
+            $r->patch('/products/{id}/stock', [AdminProductController::class, 'updateStock']);
+            $r->delete('/variants/{id}', [AdminProductController::class, 'deleteVariant']);
+            $r->get('/stock-movements', [AdminProductController::class, 'stockMovements']);
+
+            // Danh mục, thương hiệu, size, màu, banner
+            $r->post('/uploads', [AdminCatalogController::class, 'upload']);
+            $r->get('/catalog/{type}', [AdminCatalogController::class, 'index']);
+            $r->post('/catalog/{type}', [AdminCatalogController::class, 'store']);
+            $r->put('/catalog/{type}/{id}', [AdminCatalogController::class, 'update']);
+            $r->delete('/catalog/{type}/{id}', [AdminCatalogController::class, 'destroy']);
+        });
     });
 };

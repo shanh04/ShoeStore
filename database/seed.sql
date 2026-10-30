@@ -784,9 +784,9 @@ INSERT INTO product_variants (product_id, size_id, color_id, sku, stock) VALUES
 (32, 10, 3, 'SP0032-45-3', 18);
 
 INSERT INTO banners (title, subtitle, image, link, sort_order) VALUES
-('Bộ sưu tập Sneaker 2026', 'Giảm đến 30% cho hàng mới về', 'https://placehold.co/1600x600/111111/FFFFFF/png?text=SNEAKER+2026', '/products?category=sneaker', 0),
-('Chạy bộ thật êm', 'Nike, Adidas, Puma – đủ size 36–45', 'https://placehold.co/1600x600/2563EB/FFFFFF/png?text=RUNNING', '/products?category=giay-chay-bo', 1),
-('Sandal mùa hè', 'Chỉ từ 329.000đ', 'https://placehold.co/1600x600/E7D8B8/111111/png?text=SANDAL', '/products?category=sandal', 2);
+('Bộ sưu tập Sneaker 2026', 'Giảm đến 30% cho hàng mới về', 'https://placehold.co/1600x600/111111/FFFFFF/png?text=SNEAKER+2026', '/products?categories=sneaker', 0),
+('Chạy bộ thật êm', 'Nike, Adidas, Puma – đủ size 36–45', 'https://placehold.co/1600x600/2563EB/FFFFFF/png?text=RUNNING', '/products?categories=giay-chay-bo', 1),
+('Sandal mùa hè', 'Chỉ từ 329.000đ', 'https://placehold.co/1600x600/E7D8B8/111111/png?text=SANDAL', '/products?categories=sandal', 2);
 
 INSERT INTO orders (id, code, user_id, recipient_name, phone, address_text, payment_method, payment_status, status, subtotal, shipping_fee, total, idempotency_key, created_at) VALUES
 (1, 'DH260001', 4, 'Nguyễn Ngọc Ánh', '0912000001', '136 Xuân Thủy, Dịch Vọng Hậu, Cầu Giấy, Hà Nội', 'cod', 'paid', 'completed', 2929000, 0, 2929000, 'seed-1', DATE_SUB(NOW(), INTERVAL 2 DAY));

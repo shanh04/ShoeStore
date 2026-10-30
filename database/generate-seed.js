@@ -92,9 +92,9 @@ out.push('INSERT INTO products (id, category_id, brand_id, name, slug, sku, desc
 out.push('INSERT INTO product_images (product_id, color_id, path, is_primary, sort_order) VALUES\n' + imgRows.join(',\n') + ';');
 out.push('INSERT INTO product_variants (product_id, size_id, color_id, sku, stock) VALUES\n' + varRows.join(',\n') + ';');
 out.push(`INSERT INTO banners (title, subtitle, image, link, sort_order) VALUES
-('Bộ sưu tập Sneaker 2026', 'Giảm đến 30% cho hàng mới về', 'https://placehold.co/1600x600/111111/FFFFFF/png?text=SNEAKER+2026', '/products?category=sneaker', 0),
-('Chạy bộ thật êm', 'Nike, Adidas, Puma – đủ size 36–45', 'https://placehold.co/1600x600/2563EB/FFFFFF/png?text=RUNNING', '/products?category=giay-chay-bo', 1),
-('Sandal mùa hè', 'Chỉ từ 329.000đ', 'https://placehold.co/1600x600/E7D8B8/111111/png?text=SANDAL', '/products?category=sandal', 2);`);
+('Bộ sưu tập Sneaker 2026', 'Giảm đến 30% cho hàng mới về', 'https://placehold.co/1600x600/111111/FFFFFF/png?text=SNEAKER+2026', '/products?categories=sneaker', 0),
+('Chạy bộ thật êm', 'Nike, Adidas, Puma – đủ size 36–45', 'https://placehold.co/1600x600/2563EB/FFFFFF/png?text=RUNNING', '/products?categories=giay-chay-bo', 1),
+('Sandal mùa hè', 'Chỉ từ 329.000đ', 'https://placehold.co/1600x600/E7D8B8/111111/png?text=SANDAL', '/products?categories=sandal', 2);`);
 
 // Một vài đơn hàng mẫu cho dashboard
 const st = ['completed', 'completed', 'completed', 'shipping', 'pending', 'cancelled', 'completed', 'confirmed', 'completed', 'preparing'];

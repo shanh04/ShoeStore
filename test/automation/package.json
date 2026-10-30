@@ -1,0 +1,7 @@
+{
+  "name": "shoestore-testcases",
+  "private": true,
+  "description": "Chạy bộ test case ShoeStore và điền kết quả vào Template_testcase.xlsx",
+  "scripts": { "test": "node run-tests.js" },
+  "dependencies": { "exceljs": "^4.4.0", "playwright-core": "^1.50.0" }
+}

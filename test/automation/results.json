@@ -1,0 +1,1270 @@
+[
+  {
+    "sheet": "1. Xác thực & Tài khoản",
+    "prefix": "TC_AUTH",
+    "cases": [
+      {
+        "title": "Đăng ký tài khoản khách hàng thành công",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "HTTP 201, role=customer, verified=null, email gửi=1",
+        "ms": 81
+      },
+      {
+        "title": "Đăng nhập khách hàng với thông tin đúng",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "login 200, me 200 customer@shoestore.vn",
+        "ms": 102
+      },
+      {
+        "title": "Đăng xuất thu hồi token",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "logout 200, me sau logout 401",
+        "ms": 128
+      },
+      {
+        "title": "Xác thực email bằng liên kết",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "HTTP 200 \"Xác thực email thành công\", verified=1",
+        "ms": 112
+      },
+      {
+        "title": "Quên mật khẩu và đặt lại mật khẩu",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "forgot 200, reset 200, login mới 200, login cũ 401",
+        "ms": 364
+      },
+      {
+        "title": "Cập nhật thông tin tài khoản (không sửa được quyền)",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "HTTP 200; CSDL: Tên Đã Sửa | 0987654321 | customer | NULL | pf_mvuz7feqigpu@example.com",
+        "ms": 125
+      },
+      {
+        "title": "Đổi mật khẩu với mật khẩu cũ đúng",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "đổi MK 200; phiên A 200; phiên B 401",
+        "ms": 406
+      },
+      {
+        "title": "Quản lý sổ địa chỉ: thêm, sửa, đặt mặc định, xóa",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "địa chỉ đầu mặc định=true; sửa=200; đặt MĐ=200; còn 1 địa chỉ, mặc định=true",
+        "ms": 146
+      },
+      {
+        "title": "Đăng nhập trang quản trị bằng tài khoản nhân viên",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "HTTP 200, role=staff, mã NV=NV002",
+        "ms": 78
+      },
+      {
+        "title": "Đăng ký với dữ liệu không hợp lệ",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 422; lỗi: full_name: Tối thiểu 2 ký tự; email: Email không hợp lệ; phone: Số điện thoại không hợp lệ; password: Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số",
+        "ms": 6
+      },
+      {
+        "title": "Đăng ký với email đã tồn tại",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 422; Email đã được sử dụng",
+        "ms": 17
+      },
+      {
+        "title": "Đăng nhập sai mật khẩu",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 401; \"Email hoặc mật khẩu không đúng\"",
+        "ms": 67
+      },
+      {
+        "title": "Đổi mật khẩu khi nhập sai mật khẩu hiện tại",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 422; \"Mật khẩu hiện tại không đúng\"; MK cũ vẫn đăng nhập: 200",
+        "ms": 258
+      },
+      {
+        "title": "Mật khẩu mới trùng mật khẩu hiện tại",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 422; {\"new_password\":[\"Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số\"]}",
+        "ms": 93
+      },
+      {
+        "title": "Dùng lại liên kết đặt lại mật khẩu lần 2",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "lần 1: 200; lần 2: 400 \"Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn\"",
+        "ms": 184
+      },
+      {
+        "title": "Liên kết đặt lại mật khẩu đã hết hạn",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 400 \"Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn\"",
+        "ms": 118
+      },
+      {
+        "title": "Thêm địa chỉ với SĐT sai và thiếu trường",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 422; trường lỗi: phone, province, ward",
+        "ms": 91
+      },
+      {
+        "title": "Giới hạn tối đa 10 địa chỉ",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "mã trả về: 201,201,201,201,201,201,201,201,201,201,400",
+        "ms": 267
+      },
+      {
+        "title": "Trang đăng nhập hiển thị lỗi khi sai mật khẩu",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "thông báo hiển thị=true, URL=http://localhost:5173/login",
+        "ms": 2648
+      },
+      {
+        "title": "Đăng nhập thành công trên giao diện",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "header \"Xin chào, Ánh\" hiển thị=true, URL=http://localhost:5173/",
+        "ms": 1529
+      },
+      {
+        "title": "Form đăng ký kiểm tra nhập lại mật khẩu",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "thông báo hiển thị=true",
+        "ms": 1334
+      },
+      {
+        "title": "Khu tài khoản khách hàng hiển thị đủ các mục",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "menu: true/true/true/true, email chỉ đọc=true",
+        "ms": 1377
+      },
+      {
+        "title": "Mật khẩu được băm bằng password_hash (bcrypt)",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "hash = $2y$10$req02… (dài 60)",
+        "ms": 123
+      },
+      {
+        "title": "Token đăng nhập chỉ lưu dạng SHA-256",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "bản ghi chứa token gốc=0, chứa SHA-256=1",
+        "ms": 110
+      },
+      {
+        "title": "Khóa đăng nhập tạm thời sau 5 lần sai (chống dò mật khẩu)",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "mã trả về: 401,401,401,401,401,429; đúng MK: 429",
+        "ms": 491
+      },
+      {
+        "title": "Quên mật khẩu không tiết lộ email có tồn tại hay không",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "200/200, cùng thông báo=true",
+        "ms": 41
+      },
+      {
+        "title": "Tài khoản khách hàng không vào được trang quản trị",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "admin login 403; /admin/products 403",
+        "ms": 167
+      },
+      {
+        "title": "Không sửa/xóa được địa chỉ của người khác",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "PUT 404, DELETE 404, tên người nhận vẫn là \"Nguyễn Ngọc Ánh\"",
+        "ms": 146
+      },
+      {
+        "title": "Tài khoản bị khóa không đăng nhập được",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "HTTP 403 \"Tài khoản đã bị khóa, vui lòng liên hệ cửa hàng\"",
+        "ms": 177
+      },
+      {
+        "title": "Gửi dữ liệu sai kiểu (mảng) không gây lỗi máy chủ",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "HTTP 422; {\"email\":[\"Giá trị không hợp lệ\"],\"password\":[\"Giá trị không hợp lệ\"]}",
+        "ms": 7
+      },
+      {
+        "title": "Thời gian phản hồi đăng nhập",
+        "sec": "1.5",
+        "ok": true,
+        "actual": "trung bình 89 ms, lớn nhất 142 ms",
+        "ms": 892
+      },
+      {
+        "title": "Lưu và hiển thị đúng tiếng Việt có dấu (utf8mb4)",
+        "sec": "1.6",
+        "ok": true,
+        "actual": "API: \"Đặng Thị Hồng Nhung – Ỹ Ữ\", CSDL: \"Đặng Thị Hồng Nhung – Ỹ Ữ\"",
+        "ms": 143
+      },
+      {
+        "title": "Xóa địa chỉ mặc định tự chọn địa chỉ khác làm mặc định",
+        "sec": "1.6",
+        "ok": true,
+        "actual": "còn 1 địa chỉ, mặc định=true",
+        "ms": 131
+      }
+    ]
+  },
+  {
+    "sheet": "2. Sản phẩm (Khách hàng)",
+    "prefix": "TC_PROD",
+    "cases": [
+      {
+        "title": "Dữ liệu trang chủ",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "banner=3, danh mục nổi bật=4, mới=8 (đúng thứ tự=true), bán chạy=8 (đúng thứ tự=true)",
+        "ms": 37
+      },
+      {
+        "title": "Tìm kiếm sản phẩm theo tên",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "5 kết quả (CSDL: 5), tất cả chứa \"nike\"=true",
+        "ms": 43
+      },
+      {
+        "title": "Gợi ý tìm kiếm khi gõ từ khóa",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "6 gợi ý: Adidas Superstar, Adidas Stan Smith, Adidas Samba OG…",
+        "ms": 29
+      },
+      {
+        "title": "Lọc theo loại giày",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "4 sản phẩm, loại: Sandal",
+        "ms": 23
+      },
+      {
+        "title": "Lọc nhiều thương hiệu cùng lúc",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "hãng: Adidas,Nike; 11 sản phẩm (CSDL: 11)",
+        "ms": 36
+      },
+      {
+        "title": "Lọc kết hợp size + màu (cùng một biến thể còn hàng)",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "24 sản phẩm; khớp CSDL=true",
+        "ms": 35
+      },
+      {
+        "title": "Lọc theo khoảng giá",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "11 sản phẩm, giá từ 1190000 đến 1890000",
+        "ms": 12
+      },
+      {
+        "title": "Sắp xếp theo giá tăng dần / giảm dần",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "tăng dần đúng=true (329000→4200000), giảm dần đúng=true",
+        "ms": 35
+      },
+      {
+        "title": "Phân trang danh sách sản phẩm",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "trang1=5, trang2=5, trùng=0, total=32, last_page=7",
+        "ms": 24
+      },
+      {
+        "title": "Xem chi tiết sản phẩm",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "Nike Air Force 1 '07: 2 ảnh, 20 biến thể, 4 sp tương tự, chất liệu=\"Da thật, đế cao su\"",
+        "ms": 14
+      },
+      {
+        "title": "Sản phẩm bị ẩn không hiển thị với khách",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "chi tiết 404; có trong danh sách=false",
+        "ms": 110
+      },
+      {
+        "title": "Tham số phân trang không hợp lệ",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 200, page=1, per_page=48",
+        "ms": 13
+      },
+      {
+        "title": "Kiểu sắp xếp không hợp lệ",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 200, sắp xếp theo ngày tạo giảm dần=true",
+        "ms": 28
+      },
+      {
+        "title": "Xem sản phẩm không tồn tại",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 404 \"Sản phẩm không tồn tại hoặc đã ngừng kinh doanh\"",
+        "ms": 23
+      },
+      {
+        "title": "Từ khóa chứa ký tự đặc biệt % _",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "\"%\": 200 / 0 kq; \"_\": 200 / 0 kq",
+        "ms": 33
+      },
+      {
+        "title": "Gợi ý tìm kiếm với từ khóa quá ngắn",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 200, 0 gợi ý",
+        "ms": 6
+      },
+      {
+        "title": "Giao diện trang chủ",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "banner=true, mục=true/true/true, 22 thẻ sản phẩm, lỗi JS=0",
+        "ms": 1587
+      },
+      {
+        "title": "Bộ lọc trên giao diện cập nhật URL và kết quả",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "URL=/products?sizes=42; trước: \"32 sản phẩm\", sau: \"28 sản phẩm\"",
+        "ms": 2437
+      },
+      {
+        "title": "Chi tiết sản phẩm: size hết hàng bị vô hiệu hóa",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "size 40 disabled=true; chọn 41 hiện \"Còn hàng\"=true",
+        "ms": 1831
+      },
+      {
+        "title": "Ô tìm kiếm hiển thị gợi ý",
+        "sec": "1.3",
+        "ok": false,
+        "actual": "gợi ý Converse=true, \"Xem tất cả kết quả\"=false",
+        "ms": 2937
+      },
+      {
+        "title": "Giao diện responsive trên điện thoại (375px)",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "sidebar ẩn=true, ngăn kéo mở=true, không cuộn ngang=true",
+        "ms": 1454
+      },
+      {
+        "title": "Trang không tồn tại (404)",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "hiển thị trang 404=true",
+        "ms": 1114
+      },
+      {
+        "title": "Trang Liên hệ có bản đồ Google Maps",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "iframe=https://www.google.com/maps?q=136%20Xu%C3%A2n%20Th%E1%BB%A7y…; chỉ đường=true",
+        "ms": 3048
+      },
+      {
+        "title": "Chống SQL injection ở từ khóa tìm kiếm",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "HTTP 200, 0 kết quả",
+        "ms": 26
+      },
+      {
+        "title": "Chống SQL injection qua tham số sắp xếp và lọc",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "HTTP 200; bảng users còn 19 dòng",
+        "ms": 44
+      },
+      {
+        "title": "Không truy cập được file cấu hình, CSDL, mã nguồn qua trình duyệt",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "backend/.env=403, database/seed.sql=403, backend/src/routes.php=403, .git/config=403, backups/=403, frontend/.env=403; API=200",
+        "ms": 10
+      },
+      {
+        "title": "Thời gian tìm kiếm + lọc sản phẩm (NFR01)",
+        "sec": "1.5",
+        "ok": true,
+        "actual": "p95=37 ms, trung bình=17 ms, lớn nhất=41 ms",
+        "ms": 850
+      },
+      {
+        "title": "Chịu tải 20 người xem cùng lúc",
+        "sec": "1.5",
+        "ok": true,
+        "actual": "20/20 thành công, tổng 222 ms, chậm nhất 220 ms",
+        "ms": 222
+      },
+      {
+        "title": "Thời gian tải trang chủ trên trình duyệt",
+        "sec": "1.5",
+        "ok": true,
+        "actual": "1123 ms",
+        "ms": 1466
+      },
+      {
+        "title": "Tổng tồn kho hiển thị khớp CSDL",
+        "sec": "1.6",
+        "ok": true,
+        "actual": "32 sản phẩm kiểm tra, sai lệch 0",
+        "ms": 69
+      },
+      {
+        "title": "Giá biến thể dùng giá khuyến mãi khi có",
+        "sec": "1.6",
+        "ok": true,
+        "actual": "giá gốc=3519000, giá KM=3199000, giá biến thể=3199000",
+        "ms": 29
+      }
+    ]
+  },
+  {
+    "sheet": "3. Giỏ hàng & Đặt hàng",
+    "prefix": "TC_ORDER",
+    "cases": [
+      {
+        "title": "Thêm sản phẩm vào giỏ hàng",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "1 dòng, count=2, 2929000×2=5858000",
+        "ms": 177
+      },
+      {
+        "title": "Thêm cùng biến thể lần 2 thì cộng dồn số lượng",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "1 dòng, số lượng 3",
+        "ms": 181
+      },
+      {
+        "title": "Sửa số lượng trong giỏ",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "số lượng 1, tạm tính 2929000",
+        "ms": 743
+      },
+      {
+        "title": "Đổi size/màu ngay trong giỏ hàng",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "size 40 → 41, số lượng 2",
+        "ms": 245
+      },
+      {
+        "title": "Xóa sản phẩm khỏi giỏ",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "0 dòng, tổng 0",
+        "ms": 181
+      },
+      {
+        "title": "Giỏ hàng khách vãng lai và gộp giỏ khi đăng nhập",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "preview tạm tính 2929000; sau gộp có 1 dòng",
+        "ms": 144
+      },
+      {
+        "title": "Tính phí vận chuyển theo ngưỡng miễn phí",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "329000đ → phí 30000; 658000đ → phí 0",
+        "ms": 44
+      },
+      {
+        "title": "Đặt hàng COD thành công",
+        "sec": "1.1",
+        "ok": false,
+        "actual": "HTTP 201, mã DH261030D507, trạng thái pending, tồn 15→13, giỏ còn 0, email +2",
+        "ms": 226
+      },
+      {
+        "title": "Đặt hàng chuyển khoản hiển thị thông tin ngân hàng",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "PT=bank_transfer, TT=unpaid, bank_info=\"Vietcombank - STK 0123456789 - CTY SHOESTORE\"",
+        "ms": 595
+      },
+      {
+        "title": "Xem lịch sử đơn hàng và lọc theo trạng thái",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "6 đơn (CSDL: 6); lọc hoàn thành: 2 đơn đúng trạng thái",
+        "ms": 147
+      },
+      {
+        "title": "Xem chi tiết đơn hàng",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "Nguyễn Ngọc Ánh, Nike Air Force 1 '07 size 36 Đen ×2, tổng 5858000, lịch sử 1 mục",
+        "ms": 174
+      },
+      {
+        "title": "Khách hủy đơn đang chờ xác nhận",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "HTTP 200, trạng thái cancelled, tồn 8→10, lý do \"Khách hủy: Đổi ý\"",
+        "ms": 268
+      },
+      {
+        "title": "Không cho thêm vượt số lượng tồn kho",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 409 \"Size 36 – Đen chỉ còn 3 sản phẩm\"",
+        "ms": 155
+      },
+      {
+        "title": "Giới hạn tối đa 10 đôi mỗi sản phẩm",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 422 {\"quantity\":[\"Giá trị tối đa là 10\"]}",
+        "ms": 134
+      },
+      {
+        "title": "Không thêm được sản phẩm đã ngừng kinh doanh",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 400 \"Sản phẩm đã ngừng kinh doanh\"",
+        "ms": 158
+      },
+      {
+        "title": "Đặt hàng khi giỏ trống",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 400 \"Giỏ hàng trống\"",
+        "ms": 103
+      },
+      {
+        "title": "Đặt hàng thiếu Idempotency-Key",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 400 \"Thiếu hoặc sai Idempotency-Key\"",
+        "ms": 85
+      },
+      {
+        "title": "Thông tin nhận hàng không hợp lệ",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 422; trường lỗi: recipient_name, phone, address_text, payment_method",
+        "ms": 143
+      },
+      {
+        "title": "Không đổi sang biến thể của sản phẩm khác",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 400 \"Chỉ được đổi size/màu của cùng sản phẩm\"",
+        "ms": 177
+      },
+      {
+        "title": "Chưa xác thực email thì không được đặt hàng",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 403 \"Vui lòng xác thực email trước khi đặt hàng\"",
+        "ms": 131
+      },
+      {
+        "title": "Thêm vào giỏ từ trang chi tiết, số trên biểu tượng giỏ tăng",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "thông báo=true, số trên giỏ=\"1\"",
+        "ms": 2379
+      },
+      {
+        "title": "Trang giỏ hàng hiển thị tóm tắt đơn",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "các mục tổng tiền=true/true/true, nút đặt hàng bật=true",
+        "ms": 1398
+      },
+      {
+        "title": "Đặt hàng hoàn chỉnh trên giao diện",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "người nhận điền sẵn=\"Nguyễn Ngọc Ánh\", thông báo=true, URL=/account/orders/DH2610306110",
+        "ms": 1840
+      },
+      {
+        "title": "Trang “Đơn hàng của tôi” có tab trạng thái",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "tất cả: 9 đơn; tab Hoàn thành: 2 đơn",
+        "ms": 2333
+      },
+      {
+        "title": "Chưa đăng nhập không truy cập được giỏ/đơn trên server",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "mã: 401, 401, 401",
+        "ms": 20
+      },
+      {
+        "title": "Nhân viên không dùng được giỏ hàng/đặt hàng",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "mã: 403, 403",
+        "ms": 85
+      },
+      {
+        "title": "Không xem/hủy được đơn của khách khác",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "xem 404, hủy 404, trạng thái vẫn \"pending\"",
+        "ms": 307
+      },
+      {
+        "title": "Khách không hủy được đơn đã xác nhận",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "HTTP 403 \"Bạn chỉ có thể hủy đơn khi đơn đang chờ xác nhận\"",
+        "ms": 262
+      },
+      {
+        "title": "Giá do client gửi lên bị bỏ qua",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "giỏ 2929000đ; đơn subtotal=2929000, total=2929000",
+        "ms": 161
+      },
+      {
+        "title": "Thời gian xử lý đặt hàng",
+        "sec": "1.5",
+        "ok": true,
+        "actual": "thời gian: 15, 15, 13, 33, 13 ms",
+        "ms": 446
+      },
+      {
+        "title": "Hai khách cùng đặt sản phẩm chỉ còn 1 chiếc (đồng thời)",
+        "sec": "1.5",
+        "ok": true,
+        "actual": "kết quả: 409 / 201; tồn kho cuối = 0",
+        "ms": 303
+      },
+      {
+        "title": "Bấm đặt hàng nhiều lần cùng lúc (chống đơn trùng)",
+        "sec": "1.5",
+        "ok": true,
+        "actual": "mã HTTP: 201,200,200,200,200; số đơn=1; tồn 10→9",
+        "ms": 262
+      },
+      {
+        "title": "Đơn lưu bản chụp thông tin sản phẩm lúc đặt",
+        "sec": "1.6",
+        "ok": true,
+        "actual": "tên trong đơn \"Adidas Samba OG\", đơn giá 2800000",
+        "ms": 346
+      },
+      {
+        "title": "Nhật ký kho ghi nhận khi đặt và khi hủy",
+        "sec": "1.6",
+        "ok": true,
+        "actual": "nhật ký: order:-2,cancel:2",
+        "ms": 211
+      },
+      {
+        "title": "Tổng tiền đơn hàng tính đúng",
+        "sec": "1.6",
+        "ok": true,
+        "actual": "subtotal=2850000, Σline=2850000, phí=0, total=2850000, dòng sai=0",
+        "ms": 249
+      }
+    ]
+  },
+  {
+    "sheet": "4. QT Sản phẩm & Tồn kho",
+    "prefix": "TC_ADPROD",
+    "cases": [
+      {
+        "title": "Danh sách sản phẩm quản trị gồm cả sản phẩm ẩn",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "32 sản phẩm; sản phẩm 3 trạng thái=hidden",
+        "ms": 156
+      },
+      {
+        "title": "Tìm sản phẩm theo mã SKU (sản phẩm và biến thể)",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "SKU SP: Adidas Superstar; SKU biến thể: Adidas Superstar",
+        "ms": 98
+      },
+      {
+        "title": "Lọc theo tình trạng tồn kho “Hết hàng”",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "1 sản phẩm hết hàng, có SP 30=true",
+        "ms": 111
+      },
+      {
+        "title": "Thêm sản phẩm mới",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "HTTP 201, slug=giay-luoi-da-bo-cao-cap, sku=GL-01, trạng thái=active",
+        "ms": 89
+      },
+      {
+        "title": "Cập nhật thông tin sản phẩm",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "HTTP 200, Giày Đã Sửa Tên / giay-da-sua-ten / 750000 / Da lộn",
+        "ms": 118
+      },
+      {
+        "title": "Ẩn và hiện lại sản phẩm",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "khi ẩn: 404; khi hiện: 200",
+        "ms": 124
+      },
+      {
+        "title": "Tạo biến thể hàng loạt (size × màu)",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "lần 1: Đã tạo 6 biến thể mới (6); lần 2: Đã tạo 0 biến thể mới; VD SKU T-MVUZ8FOKRO6F-38-1",
+        "ms": 126
+      },
+      {
+        "title": "Cập nhật tồn kho theo từng biến thể",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "tồn mới 20,0; nhật ký adjust:16:Nhập hàng đợt 2,adjust:-4:Nhập hàng đợt 2",
+        "ms": 158
+      },
+      {
+        "title": "Upload nhiều ảnh sản phẩm",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "2 ảnh, đại diện=true/false, tải ảnh HTTP 200",
+        "ms": 146
+      },
+      {
+        "title": "Đổi ảnh đại diện và xóa ảnh",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "ảnh 2 đại diện=true; còn 1 ảnh, đại diện=true; file ảnh 2 HTTP 404",
+        "ms": 136
+      },
+      {
+        "title": "Xóa sản phẩm chưa phát sinh đơn hàng",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "HTTP 200 \"Đã xóa sản phẩm\"; còn lại SP/biến thể = 0/0",
+        "ms": 190
+      },
+      {
+        "title": "Xóa sản phẩm đã có trong đơn hàng (xóa mềm)",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "\"Sản phẩm đã có trong đơn hàng nên được chuyển vào lưu trữ (xóa mềm)\"; deleted/status/số dòng đơn: 1 / hidden / 17",
+        "ms": 148
+      },
+      {
+        "title": "Quản lý danh mục, thương hiệu, size, màu",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "categories: 201/200/200 slug=giay-tre-em; brands: 201/200/200 slug=new-balance; sizes: 201/200/200; colors: 201/200/200",
+        "ms": 202
+      },
+      {
+        "title": "Thêm sản phẩm thiếu trường bắt buộc",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 422; trường lỗi: name, sku, base_price",
+        "ms": 114
+      },
+      {
+        "title": "Mã SKU bị trùng",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 422 Mã SKU đã tồn tại",
+        "ms": 125
+      },
+      {
+        "title": "Giá khuyến mãi lớn hơn hoặc bằng giá gốc",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 422 Giá khuyến mãi phải nhỏ hơn giá gốc",
+        "ms": 86
+      },
+      {
+        "title": "Danh mục / thương hiệu không tồn tại",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 422; {\"category_id\":[\"Không tồn tại\"],\"brand_id\":[\"Không tồn tại\"]}",
+        "ms": 105
+      },
+      {
+        "title": "Tồn kho âm hoặc không phải số",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "−5: 422; \"abc\": 422; tồn 22→22",
+        "ms": 161
+      },
+      {
+        "title": "Mã màu sai định dạng",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 422 {\"hex_code\":[\"Tối thiểu 7 ký tự\"]}",
+        "ms": 95
+      },
+      {
+        "title": "Không xóa được thương hiệu/màu đang được sử dụng",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "thương hiệu: 409; màu: 409 \"Mục này đang được sản phẩm sử dụng, không thể xóa\"",
+        "ms": 119
+      },
+      {
+        "title": "Không xóa được biến thể đã bán",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 409 \"Biến thể đã có trong đơn hàng, không thể xóa. Hãy đặt tồn kho về 0.\"",
+        "ms": 100
+      },
+      {
+        "title": "Upload ảnh vượt dung lượng 3MB",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "HTTP 400 \"Ảnh big.png vượt quá 3MB\"",
+        "ms": 134
+      },
+      {
+        "title": "Menu quản trị theo vai trò nhân viên",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "mục có: true/true/true/true; mục ẩn (số lượng): 0/0",
+        "ms": 2047
+      },
+      {
+        "title": "Trang danh sách sản phẩm quản trị",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "cột: Sản phẩm, Danh mục, Giá bán, Tồn kho, Trạng thái, Thao tác; 3 dòng sau khi tìm \"vans\"",
+        "ms": 4295
+      },
+      {
+        "title": "Form thêm sản phẩm hiển thị lỗi theo trường",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "lỗi SKU hiển thị=true",
+        "ms": 1722
+      },
+      {
+        "title": "Chặn upload file độc hại giả dạng ảnh",
+        "sec": "1.4",
+        "ok": false,
+        "actual": "HTTP 500 \"finfo::file(C:\\xampp\\tmp\\php7E47.tmp): Failed to open stream: Invalid argument\"",
+        "ms": 131
+      },
+      {
+        "title": "Không thực thi được script trong thư mục uploads",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "HTTP 403, mã chạy=false",
+        "ms": 5
+      },
+      {
+        "title": "Khách hàng không gọi được API quản trị sản phẩm",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "mã: 403, 403, 403",
+        "ms": 117
+      },
+      {
+        "title": "Chống XSS: loại bỏ thẻ HTML trong nội dung sản phẩm",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "tên=\"Giày XSS\", mô tả=\"alert(1)An toàn\"",
+        "ms": 92
+      },
+      {
+        "title": "Chặn đường dẫn nguy hiểm trong banner",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "HTTP 422 {\"link\":[\"Chỉ chấp nhận đường dẫn bắt đầu bằng /, http(s):// hoặc ảnh đã tải lên\"]}",
+        "ms": 79
+      },
+      {
+        "title": "Không truy cập được bảng tùy ý qua API danh mục",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "users: 404; api_tokens: 404",
+        "ms": 83
+      },
+      {
+        "title": "Thời gian tải danh sách sản phẩm quản trị",
+        "sec": "1.5",
+        "ok": true,
+        "actual": "trung bình 23 ms, lớn nhất 35 ms",
+        "ms": 550
+      },
+      {
+        "title": "Nhật ký kho khớp với tồn kho thực tế",
+        "sec": "1.6",
+        "ok": true,
+        "actual": "tồn kho=12, Σ nhật ký=12",
+        "ms": 340
+      },
+      {
+        "title": "Ràng buộc duy nhất biến thể (sản phẩm, size, màu)",
+        "sec": "1.6",
+        "ok": true,
+        "actual": "CSDL báo: ERROR 1062 (23000) at line 1: Duplicate entry '1-1-1' for key 'uq_variant'\r",
+        "ms": 23
+      }
+    ]
+  },
+  {
+    "sheet": "5. QT Đơn hàng",
+    "prefix": "TC_ADORD",
+    "cases": [
+      {
+        "title": "Danh sách đơn hàng có số đếm theo trạng thái",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "đếm: {\"pending\":16,\"confirmed\":2,\"preparing\":1,\"shipping\":1,\"completed\":5,\"cancelled\":4}; mới nhất trước=true",
+        "ms": 105
+      },
+      {
+        "title": "Lọc đơn theo trạng thái",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "5 đơn (CSDL 5)",
+        "ms": 139
+      },
+      {
+        "title": "Tìm đơn theo mã đơn và số điện thoại",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "theo mã: DH2610304802; theo SĐT: 3 đơn",
+        "ms": 288
+      },
+      {
+        "title": "Lọc đơn theo khoảng thời gian",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "22 đơn (CSDL 22)",
+        "ms": 124
+      },
+      {
+        "title": "Xem chi tiết đơn hàng",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "Nguyễn Ngọc Ánh / 0912000001 / ghi chú \"Giao giờ hành chính\" / 1 SP / được chuyển: confirmed,cancelled",
+        "ms": 320
+      },
+      {
+        "title": "Xử lý đơn theo đầy đủ luồng đến Hoàn thành",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "mã: 200,200,200,200; trạng thái=completed, thanh toán=paid",
+        "ms": 425
+      },
+      {
+        "title": "Hoàn thành đơn cộng số lượng đã bán",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "sold_count 5 → 7",
+        "ms": 330
+      },
+      {
+        "title": "Xác nhận đã nhận chuyển khoản",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "HTTP 200, thanh toán=paid",
+        "ms": 330
+      },
+      {
+        "title": "Nhân viên hủy đơn đang chuẩn bị",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "HTTP 200, lý do \"Hết hàng tại kho\", tồn 6→9",
+        "ms": 468
+      },
+      {
+        "title": "Chuyển trạng thái sai luồng",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "→shipping: 409; →completed: 409 \"Không thể chuyển đơn từ \"Chờ xác nhận\" sang \"Hoàn thành\"\"",
+        "ms": 328
+      },
+      {
+        "title": "Không đổi được trạng thái đơn đã kết thúc",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "hủy→xác nhận: 409; đang giao→hủy: 409",
+        "ms": 617
+      },
+      {
+        "title": "Giá trị trạng thái không hợp lệ",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "status: 422; payment: 422",
+        "ms": 297
+      },
+      {
+        "title": "Tham số lọc ngày sai định dạng / đơn không tồn tại",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "ngày sai: 200; đơn không tồn tại: 404",
+        "ms": 137
+      },
+      {
+        "title": "Trang quản lý đơn hàng có tab trạng thái kèm số lượng",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "7 tab; sau lọc 20 đơn đều \"Chờ xác nhận\"",
+        "ms": 2605
+      },
+      {
+        "title": "Chi tiết đơn chỉ hiện nút trạng thái hợp lệ và cập nhật được",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "số nút [Xác nhận, Hủy, Chuẩn bị, Hoàn thành] = 1,1,0,0; cập nhật thành công=true",
+        "ms": 2164
+      },
+      {
+        "title": "Khách hàng không gọi được API quản lý đơn",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "danh sách: 403; đổi trạng thái: 403",
+        "ms": 100
+      },
+      {
+        "title": "Lịch sử lưu người thực hiện và thời điểm",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "pending→confirmed bởi Phạm Minh Tuấn Anh (staff) lúc 2026-10-30 19:57:29, ghi chú \"Đã gọi xác nhận\"",
+        "ms": 336
+      },
+      {
+        "title": "Thời gian tải danh sách và chi tiết đơn",
+        "sec": "1.5",
+        "ok": true,
+        "actual": "trung bình 11 ms, lớn nhất 31 ms",
+        "ms": 416
+      },
+      {
+        "title": "Lịch sử trạng thái đầy đủ và đúng thứ tự",
+        "sec": "1.6",
+        "ok": true,
+        "actual": "null>pending,pending>confirmed,confirmed>preparing,preparing>shipping,shipping>completed",
+        "ms": 366
+      },
+      {
+        "title": "Gửi email thông báo khi đổi trạng thái đơn",
+        "sec": "1.6",
+        "ok": true,
+        "actual": "số email \"Cập nhật trạng thái đơn hàng: Đã xác nhận – đơn DH2610307917\": 1",
+        "ms": 302
+      }
+    ]
+  },
+  {
+    "sheet": "6. QT KH, NV & Báo cáo",
+    "prefix": "TC_ADSYS",
+    "cases": [
+      {
+        "title": "Danh sách khách hàng kèm số đơn và tổng chi tiêu",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "17 khách (CSDL 17); chi tiêu khớp=true; sắp xếp=true",
+        "ms": 102
+      },
+      {
+        "title": "Tìm khách hàng theo số điện thoại",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "Lê Thị Cúc",
+        "ms": 79
+      },
+      {
+        "title": "Xem chi tiết khách hàng và lịch sử mua hàng",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "Nguyễn Ngọc Ánh, 1 địa chỉ, 31 đơn (CSDL 31)",
+        "ms": 179
+      },
+      {
+        "title": "Tạo tài khoản nhân viên (mã NV tự sinh)",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "HTTP 201, mã NV004 (mong đợi NV004), đăng nhập 200",
+        "ms": 275
+      },
+      {
+        "title": "Phân quyền: nâng nhân viên lên quản trị viên",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "đổi quyền 200 → admin; token cũ 401; báo cáo sau khi đăng nhập lại 200",
+        "ms": 367
+      },
+      {
+        "title": "Đặt lại mật khẩu cho nhân viên",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "reset 200; MK mới 200; MK cũ 401",
+        "ms": 402
+      },
+      {
+        "title": "Khóa và mở khóa tài khoản khách hàng",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "phiên cũ 401; đăng nhập khi khóa 403; sau mở khóa 200",
+        "ms": 382
+      },
+      {
+        "title": "Báo cáo tổng quan (dashboard)",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "doanh thu 21163000, HT 8, hủy 6, đang xử lý 29, tổng 43",
+        "ms": 85
+      },
+      {
+        "title": "Doanh thu theo ngày / tuần / tháng",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "ngày: 30 kỳ; tuần: 13 kỳ; tháng: 13 kỳ",
+        "ms": 101
+      },
+      {
+        "title": "Top sản phẩm bán chạy và hàng sắp hết",
+        "sec": "1.1",
+        "ok": true,
+        "actual": "top: Nike Air Force 1 '07 (5), Nike Revolution 7 (2), Adidas Superstar (1); sắp hết: 50 biến thể",
+        "ms": 121
+      },
+      {
+        "title": "Tạo nhân viên với email trùng / mật khẩu yếu / vai trò lạ",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "email trùng: 422 Email đã được sử dụng; MK yếu + vai trò lạ: 422 (password,role)",
+        "ms": 123
+      },
+      {
+        "title": "Quản trị viên không tự hạ quyền / tự khóa chính mình",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "hạ quyền: 403 \"Bạn không thể tự hạ quyền tài khoản của mình\"; tự khóa: 403",
+        "ms": 135
+      },
+      {
+        "title": "Hạ quyền quản trị viên khác khi vẫn còn quản trị viên hoạt động",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "hạ quyền 200; B gọi /admin/staff 403; số admin hoạt động 2",
+        "ms": 282
+      },
+      {
+        "title": "Khoảng ngày báo cáo đảo ngược / sai định dạng",
+        "sec": "1.2",
+        "ok": true,
+        "actual": "đảo ngược → from=2026-09-30, to=2026-10-30; \"abc\" → from=2026-10-01",
+        "ms": 122
+      },
+      {
+        "title": "Dashboard hiển thị thẻ số liệu và biểu đồ doanh thu",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "thẻ=true/true/true/true, cột biểu đồ=1, top=true, dòng bảng=13, lỗi JS=0",
+        "ms": 3553
+      },
+      {
+        "title": "Nhân viên truy cập trang Nhân viên bị chuyển hướng",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "URL cuối: /, trang NV hiển thị=false",
+        "ms": 2723
+      },
+      {
+        "title": "Trang Nhân viên & phân quyền của quản trị viên",
+        "sec": "1.3",
+        "ok": true,
+        "actual": "7 nhân viên, bảng phân quyền=true, trường form=true/true/true",
+        "ms": 1757
+      },
+      {
+        "title": "Nhân viên không gọi được API dành riêng quản trị viên",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "mã: 403, 403, 403, 403",
+        "ms": 139
+      },
+      {
+        "title": "Nhân viên không tự nâng quyền qua API tài khoản",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "vai trò / mã NV sau khi gửi: staff / NV002",
+        "ms": 139
+      },
+      {
+        "title": "Khóa nhân viên thu hồi phiên đăng nhập ngay",
+        "sec": "1.4",
+        "ok": true,
+        "actual": "HTTP 401",
+        "ms": 243
+      },
+      {
+        "title": "Thời gian tải dashboard",
+        "sec": "1.5",
+        "ok": true,
+        "actual": "các lượt: 34, 11, 23, 18, 13 ms",
+        "ms": 172
+      },
+      {
+        "title": "Doanh thu báo cáo khớp với CSDL",
+        "sec": "1.6",
+        "ok": true,
+        "actual": "summary=21163000, Σ theo tháng=21163000, CSDL=21163000",
+        "ms": 149
+      },
+      {
+        "title": "Số đơn theo trạng thái trong báo cáo khớp CSDL",
+        "sec": "1.6",
+        "ok": true,
+        "actual": "báo cáo {\"pending\":21,\"confirmed\":5,\"preparing\":1,\"shipping\":2,\"completed\":8,\"cancelled\":6}; CSDL {\"pending\":21,\"confirmed\":5,\"preparing\":1,\"shipping\":2,\"completed\":8,\"cancelled\":6}",
+        "ms": 135
+      }
+    ]
+  }
+]

@@ -1,0 +1,371 @@
+Nạp lại CSDL mẫu…
+
+=== 1. Xác thực & Tài khoản (33 test case)
+PASS  TC_AUTH_1  Đăng ký tài khoản khách hàng thành công
+      HTTP 201, role=customer, verified=null, email gửi=1
+PASS  TC_AUTH_2  Đăng nhập khách hàng với thông tin đúng
+      login 200, me 200 customer@shoestore.vn
+PASS  TC_AUTH_3  Đăng xuất thu hồi token
+      logout 200, me sau logout 401
+PASS  TC_AUTH_4  Xác thực email bằng liên kết
+      HTTP 200 "Xác thực email thành công", verified=1
+PASS  TC_AUTH_5  Quên mật khẩu và đặt lại mật khẩu
+      forgot 200, reset 200, login mới 200, login cũ 401
+PASS  TC_AUTH_6  Cập nhật thông tin tài khoản (không sửa được quyền)
+      HTTP 200; CSDL: Tên Đã Sửa | 0987654321 | customer | NULL | pf_mvuz7feqigpu@example.com
+PASS  TC_AUTH_7  Đổi mật khẩu với mật khẩu cũ đúng
+      đổi MK 200; phiên A 200; phiên B 401
+PASS  TC_AUTH_8  Quản lý sổ địa chỉ: thêm, sửa, đặt mặc định, xóa
+      địa chỉ đầu mặc định=true; sửa=200; đặt MĐ=200; còn 1 địa chỉ, mặc định=true
+PASS  TC_AUTH_9  Đăng nhập trang quản trị bằng tài khoản nhân viên
+      HTTP 200, role=staff, mã NV=NV002
+PASS  TC_AUTH_10  Đăng ký với dữ liệu không hợp lệ
+      HTTP 422; lỗi: full_name: Tối thiểu 2 ký tự; email: Email không hợp lệ; phone: Số điện thoại không hợp lệ; password: Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số
+PASS  TC_AUTH_11  Đăng ký với email đã tồn tại
+      HTTP 422; Email đã được sử dụng
+PASS  TC_AUTH_12  Đăng nhập sai mật khẩu
+      HTTP 401; "Email hoặc mật khẩu không đúng"
+PASS  TC_AUTH_13  Đổi mật khẩu khi nhập sai mật khẩu hiện tại
+      HTTP 422; "Mật khẩu hiện tại không đúng"; MK cũ vẫn đăng nhập: 200
+PASS  TC_AUTH_14  Mật khẩu mới trùng mật khẩu hiện tại
+      HTTP 422; {"new_password":["Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số"]}
+PASS  TC_AUTH_15  Dùng lại liên kết đặt lại mật khẩu lần 2
+      lần 1: 200; lần 2: 400 "Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn"
+PASS  TC_AUTH_16  Liên kết đặt lại mật khẩu đã hết hạn
+      HTTP 400 "Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn"
+PASS  TC_AUTH_17  Thêm địa chỉ với SĐT sai và thiếu trường
+      HTTP 422; trường lỗi: phone, province, ward
+PASS  TC_AUTH_18  Giới hạn tối đa 10 địa chỉ
+      mã trả về: 201,201,201,201,201,201,201,201,201,201,400
+PASS  TC_AUTH_19  Trang đăng nhập hiển thị lỗi khi sai mật khẩu
+      thông báo hiển thị=true, URL=http://localhost:5173/login
+PASS  TC_AUTH_20  Đăng nhập thành công trên giao diện
+      header "Xin chào, Ánh" hiển thị=true, URL=http://localhost:5173/
+PASS  TC_AUTH_21  Form đăng ký kiểm tra nhập lại mật khẩu
+      thông báo hiển thị=true
+PASS  TC_AUTH_22  Khu tài khoản khách hàng hiển thị đủ các mục
+      menu: true/true/true/true, email chỉ đọc=true
+PASS  TC_AUTH_23  Mật khẩu được băm bằng password_hash (bcrypt)
+      hash = $2y$10$req02… (dài 60)
+PASS  TC_AUTH_24  Token đăng nhập chỉ lưu dạng SHA-256
+      bản ghi chứa token gốc=0, chứa SHA-256=1
+PASS  TC_AUTH_25  Khóa đăng nhập tạm thời sau 5 lần sai (chống dò mật khẩu)
+      mã trả về: 401,401,401,401,401,429; đúng MK: 429
+PASS  TC_AUTH_26  Quên mật khẩu không tiết lộ email có tồn tại hay không
+      200/200, cùng thông báo=true
+PASS  TC_AUTH_27  Tài khoản khách hàng không vào được trang quản trị
+      admin login 403; /admin/products 403
+PASS  TC_AUTH_28  Không sửa/xóa được địa chỉ của người khác
+      PUT 404, DELETE 404, tên người nhận vẫn là "Nguyễn Ngọc Ánh"
+PASS  TC_AUTH_29  Tài khoản bị khóa không đăng nhập được
+      HTTP 403 "Tài khoản đã bị khóa, vui lòng liên hệ cửa hàng"
+PASS  TC_AUTH_30  Gửi dữ liệu sai kiểu (mảng) không gây lỗi máy chủ
+      HTTP 422; {"email":["Giá trị không hợp lệ"],"password":["Giá trị không hợp lệ"]}
+PASS  TC_AUTH_31  Thời gian phản hồi đăng nhập
+      trung bình 89 ms, lớn nhất 142 ms
+PASS  TC_AUTH_32  Lưu và hiển thị đúng tiếng Việt có dấu (utf8mb4)
+      API: "Đặng Thị Hồng Nhung – Ỹ Ữ", CSDL: "Đặng Thị Hồng Nhung – Ỹ Ữ"
+PASS  TC_AUTH_33  Xóa địa chỉ mặc định tự chọn địa chỉ khác làm mặc định
+      còn 1 địa chỉ, mặc định=true
+
+=== 2. Sản phẩm (Khách hàng) (31 test case)
+PASS  TC_PROD_1  Dữ liệu trang chủ
+      banner=3, danh mục nổi bật=4, mới=8 (đúng thứ tự=true), bán chạy=8 (đúng thứ tự=true)
+PASS  TC_PROD_2  Tìm kiếm sản phẩm theo tên
+      5 kết quả (CSDL: 5), tất cả chứa "nike"=true
+PASS  TC_PROD_3  Gợi ý tìm kiếm khi gõ từ khóa
+      6 gợi ý: Adidas Superstar, Adidas Stan Smith, Adidas Samba OG…
+PASS  TC_PROD_4  Lọc theo loại giày
+      4 sản phẩm, loại: Sandal
+PASS  TC_PROD_5  Lọc nhiều thương hiệu cùng lúc
+      hãng: Adidas,Nike; 11 sản phẩm (CSDL: 11)
+PASS  TC_PROD_6  Lọc kết hợp size + màu (cùng một biến thể còn hàng)
+      24 sản phẩm; khớp CSDL=true
+PASS  TC_PROD_7  Lọc theo khoảng giá
+      11 sản phẩm, giá từ 1190000 đến 1890000
+PASS  TC_PROD_8  Sắp xếp theo giá tăng dần / giảm dần
+      tăng dần đúng=true (329000→4200000), giảm dần đúng=true
+PASS  TC_PROD_9  Phân trang danh sách sản phẩm
+      trang1=5, trang2=5, trùng=0, total=32, last_page=7
+PASS  TC_PROD_10  Xem chi tiết sản phẩm
+      Nike Air Force 1 '07: 2 ảnh, 20 biến thể, 4 sp tương tự, chất liệu="Da thật, đế cao su"
+PASS  TC_PROD_11  Sản phẩm bị ẩn không hiển thị với khách
+      chi tiết 404; có trong danh sách=false
+PASS  TC_PROD_12  Tham số phân trang không hợp lệ
+      HTTP 200, page=1, per_page=48
+PASS  TC_PROD_13  Kiểu sắp xếp không hợp lệ
+      HTTP 200, sắp xếp theo ngày tạo giảm dần=true
+PASS  TC_PROD_14  Xem sản phẩm không tồn tại
+      HTTP 404 "Sản phẩm không tồn tại hoặc đã ngừng kinh doanh"
+PASS  TC_PROD_15  Từ khóa chứa ký tự đặc biệt % _
+      "%": 200 / 0 kq; "_": 200 / 0 kq
+PASS  TC_PROD_16  Gợi ý tìm kiếm với từ khóa quá ngắn
+      HTTP 200, 0 gợi ý
+PASS  TC_PROD_17  Giao diện trang chủ
+      banner=true, mục=true/true/true, 22 thẻ sản phẩm, lỗi JS=0
+PASS  TC_PROD_18  Bộ lọc trên giao diện cập nhật URL và kết quả
+      URL=/products?sizes=42; trước: "32 sản phẩm", sau: "28 sản phẩm"
+PASS  TC_PROD_19  Chi tiết sản phẩm: size hết hàng bị vô hiệu hóa
+      size 40 disabled=true; chọn 41 hiện "Còn hàng"=true
+FAIL  TC_PROD_20  Ô tìm kiếm hiển thị gợi ý
+      gợi ý Converse=true, "Xem tất cả kết quả"=false
+PASS  TC_PROD_21  Giao diện responsive trên điện thoại (375px)
+      sidebar ẩn=true, ngăn kéo mở=true, không cuộn ngang=true
+PASS  TC_PROD_22  Trang không tồn tại (404)
+      hiển thị trang 404=true
+PASS  TC_PROD_23  Trang Liên hệ có bản đồ Google Maps
+      iframe=https://www.google.com/maps?q=136%20Xu%C3%A2n%20Th%E1%BB%A7y…; chỉ đường=true
+PASS  TC_PROD_24  Chống SQL injection ở từ khóa tìm kiếm
+      HTTP 200, 0 kết quả
+PASS  TC_PROD_25  Chống SQL injection qua tham số sắp xếp và lọc
+      HTTP 200; bảng users còn 19 dòng
+PASS  TC_PROD_26  Không truy cập được file cấu hình, CSDL, mã nguồn qua trình duyệt
+      backend/.env=403, database/seed.sql=403, backend/src/routes.php=403, .git/config=403, backups/=403, frontend/.env=403; API=200
+PASS  TC_PROD_27  Thời gian tìm kiếm + lọc sản phẩm (NFR01)
+      p95=37 ms, trung bình=17 ms, lớn nhất=41 ms
+PASS  TC_PROD_28  Chịu tải 20 người xem cùng lúc
+      20/20 thành công, tổng 222 ms, chậm nhất 220 ms
+PASS  TC_PROD_29  Thời gian tải trang chủ trên trình duyệt
+      1123 ms
+PASS  TC_PROD_30  Tổng tồn kho hiển thị khớp CSDL
+      32 sản phẩm kiểm tra, sai lệch 0
+PASS  TC_PROD_31  Giá biến thể dùng giá khuyến mãi khi có
+      giá gốc=3519000, giá KM=3199000, giá biến thể=3199000
+
+=== 3. Giỏ hàng & Đặt hàng (35 test case)
+PASS  TC_ORDER_1  Thêm sản phẩm vào giỏ hàng
+      1 dòng, count=2, 2929000×2=5858000
+PASS  TC_ORDER_2  Thêm cùng biến thể lần 2 thì cộng dồn số lượng
+      1 dòng, số lượng 3
+PASS  TC_ORDER_3  Sửa số lượng trong giỏ
+      số lượng 1, tạm tính 2929000
+PASS  TC_ORDER_4  Đổi size/màu ngay trong giỏ hàng
+      size 40 → 41, số lượng 2
+PASS  TC_ORDER_5  Xóa sản phẩm khỏi giỏ
+      0 dòng, tổng 0
+PASS  TC_ORDER_6  Giỏ hàng khách vãng lai và gộp giỏ khi đăng nhập
+      preview tạm tính 2929000; sau gộp có 1 dòng
+PASS  TC_ORDER_7  Tính phí vận chuyển theo ngưỡng miễn phí
+      329000đ → phí 30000; 658000đ → phí 0
+FAIL  TC_ORDER_8  Đặt hàng COD thành công
+      HTTP 201, mã DH261030D507, trạng thái pending, tồn 15→13, giỏ còn 0, email +2
+PASS  TC_ORDER_9  Đặt hàng chuyển khoản hiển thị thông tin ngân hàng
+      PT=bank_transfer, TT=unpaid, bank_info="Vietcombank - STK 0123456789 - CTY SHOESTORE"
+PASS  TC_ORDER_10  Xem lịch sử đơn hàng và lọc theo trạng thái
+      6 đơn (CSDL: 6); lọc hoàn thành: 2 đơn đúng trạng thái
+PASS  TC_ORDER_11  Xem chi tiết đơn hàng
+      Nguyễn Ngọc Ánh, Nike Air Force 1 '07 size 36 Đen ×2, tổng 5858000, lịch sử 1 mục
+PASS  TC_ORDER_12  Khách hủy đơn đang chờ xác nhận
+      HTTP 200, trạng thái cancelled, tồn 8→10, lý do "Khách hủy: Đổi ý"
+PASS  TC_ORDER_13  Không cho thêm vượt số lượng tồn kho
+      HTTP 409 "Size 36 – Đen chỉ còn 3 sản phẩm"
+PASS  TC_ORDER_14  Giới hạn tối đa 10 đôi mỗi sản phẩm
+      HTTP 422 {"quantity":["Giá trị tối đa là 10"]}
+PASS  TC_ORDER_15  Không thêm được sản phẩm đã ngừng kinh doanh
+      HTTP 400 "Sản phẩm đã ngừng kinh doanh"
+PASS  TC_ORDER_16  Đặt hàng khi giỏ trống
+      HTTP 400 "Giỏ hàng trống"
+PASS  TC_ORDER_17  Đặt hàng thiếu Idempotency-Key
+      HTTP 400 "Thiếu hoặc sai Idempotency-Key"
+PASS  TC_ORDER_18  Thông tin nhận hàng không hợp lệ
+      HTTP 422; trường lỗi: recipient_name, phone, address_text, payment_method
+PASS  TC_ORDER_19  Không đổi sang biến thể của sản phẩm khác
+      HTTP 400 "Chỉ được đổi size/màu của cùng sản phẩm"
+PASS  TC_ORDER_20  Chưa xác thực email thì không được đặt hàng
+      HTTP 403 "Vui lòng xác thực email trước khi đặt hàng"
+PASS  TC_ORDER_21  Thêm vào giỏ từ trang chi tiết, số trên biểu tượng giỏ tăng
+      thông báo=true, số trên giỏ="1"
+PASS  TC_ORDER_22  Trang giỏ hàng hiển thị tóm tắt đơn
+      các mục tổng tiền=true/true/true, nút đặt hàng bật=true
+PASS  TC_ORDER_23  Đặt hàng hoàn chỉnh trên giao diện
+      người nhận điền sẵn="Nguyễn Ngọc Ánh", thông báo=true, URL=/account/orders/DH2610306110
+PASS  TC_ORDER_24  Trang “Đơn hàng của tôi” có tab trạng thái
+      tất cả: 9 đơn; tab Hoàn thành: 2 đơn
+PASS  TC_ORDER_25  Chưa đăng nhập không truy cập được giỏ/đơn trên server
+      mã: 401, 401, 401
+PASS  TC_ORDER_26  Nhân viên không dùng được giỏ hàng/đặt hàng
+      mã: 403, 403
+PASS  TC_ORDER_27  Không xem/hủy được đơn của khách khác
+      xem 404, hủy 404, trạng thái vẫn "pending"
+PASS  TC_ORDER_28  Khách không hủy được đơn đã xác nhận
+      HTTP 403 "Bạn chỉ có thể hủy đơn khi đơn đang chờ xác nhận"
+PASS  TC_ORDER_29  Giá do client gửi lên bị bỏ qua
+      giỏ 2929000đ; đơn subtotal=2929000, total=2929000
+PASS  TC_ORDER_30  Thời gian xử lý đặt hàng
+      thời gian: 15, 15, 13, 33, 13 ms
+PASS  TC_ORDER_31  Hai khách cùng đặt sản phẩm chỉ còn 1 chiếc (đồng thời)
+      kết quả: 409 / 201; tồn kho cuối = 0
+PASS  TC_ORDER_32  Bấm đặt hàng nhiều lần cùng lúc (chống đơn trùng)
+      mã HTTP: 201,200,200,200,200; số đơn=1; tồn 10→9
+PASS  TC_ORDER_33  Đơn lưu bản chụp thông tin sản phẩm lúc đặt
+      tên trong đơn "Adidas Samba OG", đơn giá 2800000
+PASS  TC_ORDER_34  Nhật ký kho ghi nhận khi đặt và khi hủy
+      nhật ký: order:-2,cancel:2
+PASS  TC_ORDER_35  Tổng tiền đơn hàng tính đúng
+      subtotal=2850000, Σline=2850000, phí=0, total=2850000, dòng sai=0
+
+=== 4. QT Sản phẩm & Tồn kho (34 test case)
+PASS  TC_ADPROD_1  Danh sách sản phẩm quản trị gồm cả sản phẩm ẩn
+      32 sản phẩm; sản phẩm 3 trạng thái=hidden
+PASS  TC_ADPROD_2  Tìm sản phẩm theo mã SKU (sản phẩm và biến thể)
+      SKU SP: Adidas Superstar; SKU biến thể: Adidas Superstar
+PASS  TC_ADPROD_3  Lọc theo tình trạng tồn kho “Hết hàng”
+      1 sản phẩm hết hàng, có SP 30=true
+PASS  TC_ADPROD_4  Thêm sản phẩm mới
+      HTTP 201, slug=giay-luoi-da-bo-cao-cap, sku=GL-01, trạng thái=active
+PASS  TC_ADPROD_5  Cập nhật thông tin sản phẩm
+      HTTP 200, Giày Đã Sửa Tên / giay-da-sua-ten / 750000 / Da lộn
+PASS  TC_ADPROD_6  Ẩn và hiện lại sản phẩm
+      khi ẩn: 404; khi hiện: 200
+PASS  TC_ADPROD_7  Tạo biến thể hàng loạt (size × màu)
+      lần 1: Đã tạo 6 biến thể mới (6); lần 2: Đã tạo 0 biến thể mới; VD SKU T-MVUZ8FOKRO6F-38-1
+PASS  TC_ADPROD_8  Cập nhật tồn kho theo từng biến thể
+      tồn mới 20,0; nhật ký adjust:16:Nhập hàng đợt 2,adjust:-4:Nhập hàng đợt 2
+PASS  TC_ADPROD_9  Upload nhiều ảnh sản phẩm
+      2 ảnh, đại diện=true/false, tải ảnh HTTP 200
+PASS  TC_ADPROD_10  Đổi ảnh đại diện và xóa ảnh
+      ảnh 2 đại diện=true; còn 1 ảnh, đại diện=true; file ảnh 2 HTTP 404
+PASS  TC_ADPROD_11  Xóa sản phẩm chưa phát sinh đơn hàng
+      HTTP 200 "Đã xóa sản phẩm"; còn lại SP/biến thể = 0/0
+PASS  TC_ADPROD_12  Xóa sản phẩm đã có trong đơn hàng (xóa mềm)
+      "Sản phẩm đã có trong đơn hàng nên được chuyển vào lưu trữ (xóa mềm)"; deleted/status/số dòng đơn: 1 / hidden / 17
+PASS  TC_ADPROD_13  Quản lý danh mục, thương hiệu, size, màu
+      categories: 201/200/200 slug=giay-tre-em; brands: 201/200/200 slug=new-balance; sizes: 201/200/200; colors: 201/200/200
+PASS  TC_ADPROD_14  Thêm sản phẩm thiếu trường bắt buộc
+      HTTP 422; trường lỗi: name, sku, base_price
+PASS  TC_ADPROD_15  Mã SKU bị trùng
+      HTTP 422 Mã SKU đã tồn tại
+PASS  TC_ADPROD_16  Giá khuyến mãi lớn hơn hoặc bằng giá gốc
+      HTTP 422 Giá khuyến mãi phải nhỏ hơn giá gốc
+PASS  TC_ADPROD_17  Danh mục / thương hiệu không tồn tại
+      HTTP 422; {"category_id":["Không tồn tại"],"brand_id":["Không tồn tại"]}
+PASS  TC_ADPROD_18  Tồn kho âm hoặc không phải số
+      −5: 422; "abc": 422; tồn 22→22
+PASS  TC_ADPROD_19  Mã màu sai định dạng
+      HTTP 422 {"hex_code":["Tối thiểu 7 ký tự"]}
+PASS  TC_ADPROD_20  Không xóa được thương hiệu/màu đang được sử dụng
+      thương hiệu: 409; màu: 409 "Mục này đang được sản phẩm sử dụng, không thể xóa"
+PASS  TC_ADPROD_21  Không xóa được biến thể đã bán
+      HTTP 409 "Biến thể đã có trong đơn hàng, không thể xóa. Hãy đặt tồn kho về 0."
+PASS  TC_ADPROD_22  Upload ảnh vượt dung lượng 3MB
+      HTTP 400 "Ảnh big.png vượt quá 3MB"
+PASS  TC_ADPROD_23  Menu quản trị theo vai trò nhân viên
+      mục có: true/true/true/true; mục ẩn (số lượng): 0/0
+PASS  TC_ADPROD_24  Trang danh sách sản phẩm quản trị
+      cột: Sản phẩm, Danh mục, Giá bán, Tồn kho, Trạng thái, Thao tác; 3 dòng sau khi tìm "vans"
+PASS  TC_ADPROD_25  Form thêm sản phẩm hiển thị lỗi theo trường
+      lỗi SKU hiển thị=true
+FAIL  TC_ADPROD_26  Chặn upload file độc hại giả dạng ảnh
+      HTTP 500 "finfo::file(C:\xampp\tmp\php7E47.tmp): Failed to open stream: Invalid argument"
+PASS  TC_ADPROD_27  Không thực thi được script trong thư mục uploads
+      HTTP 403, mã chạy=false
+PASS  TC_ADPROD_28  Khách hàng không gọi được API quản trị sản phẩm
+      mã: 403, 403, 403
+PASS  TC_ADPROD_29  Chống XSS: loại bỏ thẻ HTML trong nội dung sản phẩm
+      tên="Giày XSS", mô tả="alert(1)An toàn"
+PASS  TC_ADPROD_30  Chặn đường dẫn nguy hiểm trong banner
+      HTTP 422 {"link":["Chỉ chấp nhận đường dẫn bắt đầu bằng /, http(s):// hoặc ảnh đã tải lên"]}
+PASS  TC_ADPROD_31  Không truy cập được bảng tùy ý qua API danh mục
+      users: 404; api_tokens: 404
+PASS  TC_ADPROD_32  Thời gian tải danh sách sản phẩm quản trị
+      trung bình 23 ms, lớn nhất 35 ms
+PASS  TC_ADPROD_33  Nhật ký kho khớp với tồn kho thực tế
+      tồn kho=12, Σ nhật ký=12
+ERROR 1062 (23000) at line 1: Duplicate entry '1-1-1' for key 'uq_variant'
+PASS  TC_ADPROD_34  Ràng buộc duy nhất biến thể (sản phẩm, size, màu)
+      CSDL báo: ERROR 1062 (23000) at line 1: Duplicate entry '1-1-1' for key 'uq_variant'
+
+=== 5. QT Đơn hàng (20 test case)
+PASS  TC_ADORD_1  Danh sách đơn hàng có số đếm theo trạng thái
+      đếm: {"pending":16,"confirmed":2,"preparing":1,"shipping":1,"completed":5,"cancelled":4}; mới nhất trước=true
+PASS  TC_ADORD_2  Lọc đơn theo trạng thái
+      5 đơn (CSDL 5)
+PASS  TC_ADORD_3  Tìm đơn theo mã đơn và số điện thoại
+      theo mã: DH2610304802; theo SĐT: 3 đơn
+PASS  TC_ADORD_4  Lọc đơn theo khoảng thời gian
+      22 đơn (CSDL 22)
+PASS  TC_ADORD_5  Xem chi tiết đơn hàng
+      Nguyễn Ngọc Ánh / 0912000001 / ghi chú "Giao giờ hành chính" / 1 SP / được chuyển: confirmed,cancelled
+PASS  TC_ADORD_6  Xử lý đơn theo đầy đủ luồng đến Hoàn thành
+      mã: 200,200,200,200; trạng thái=completed, thanh toán=paid
+PASS  TC_ADORD_7  Hoàn thành đơn cộng số lượng đã bán
+      sold_count 5 → 7
+PASS  TC_ADORD_8  Xác nhận đã nhận chuyển khoản
+      HTTP 200, thanh toán=paid
+PASS  TC_ADORD_9  Nhân viên hủy đơn đang chuẩn bị
+      HTTP 200, lý do "Hết hàng tại kho", tồn 6→9
+PASS  TC_ADORD_10  Chuyển trạng thái sai luồng
+      →shipping: 409; →completed: 409 "Không thể chuyển đơn từ "Chờ xác nhận" sang "Hoàn thành""
+PASS  TC_ADORD_11  Không đổi được trạng thái đơn đã kết thúc
+      hủy→xác nhận: 409; đang giao→hủy: 409
+PASS  TC_ADORD_12  Giá trị trạng thái không hợp lệ
+      status: 422; payment: 422
+PASS  TC_ADORD_13  Tham số lọc ngày sai định dạng / đơn không tồn tại
+      ngày sai: 200; đơn không tồn tại: 404
+PASS  TC_ADORD_14  Trang quản lý đơn hàng có tab trạng thái kèm số lượng
+      7 tab; sau lọc 20 đơn đều "Chờ xác nhận"
+PASS  TC_ADORD_15  Chi tiết đơn chỉ hiện nút trạng thái hợp lệ và cập nhật được
+      số nút [Xác nhận, Hủy, Chuẩn bị, Hoàn thành] = 1,1,0,0; cập nhật thành công=true
+PASS  TC_ADORD_16  Khách hàng không gọi được API quản lý đơn
+      danh sách: 403; đổi trạng thái: 403
+PASS  TC_ADORD_17  Lịch sử lưu người thực hiện và thời điểm
+      pending→confirmed bởi Phạm Minh Tuấn Anh (staff) lúc 2026-10-30 19:57:29, ghi chú "Đã gọi xác nhận"
+PASS  TC_ADORD_18  Thời gian tải danh sách và chi tiết đơn
+      trung bình 11 ms, lớn nhất 31 ms
+PASS  TC_ADORD_19  Lịch sử trạng thái đầy đủ và đúng thứ tự
+      null>pending,pending>confirmed,confirmed>preparing,preparing>shipping,shipping>completed
+PASS  TC_ADORD_20  Gửi email thông báo khi đổi trạng thái đơn
+      số email "Cập nhật trạng thái đơn hàng: Đã xác nhận – đơn DH2610307917": 1
+
+=== 6. QT KH, NV & Báo cáo (23 test case)
+PASS  TC_ADSYS_1  Danh sách khách hàng kèm số đơn và tổng chi tiêu
+      17 khách (CSDL 17); chi tiêu khớp=true; sắp xếp=true
+PASS  TC_ADSYS_2  Tìm khách hàng theo số điện thoại
+      Lê Thị Cúc
+PASS  TC_ADSYS_3  Xem chi tiết khách hàng và lịch sử mua hàng
+      Nguyễn Ngọc Ánh, 1 địa chỉ, 31 đơn (CSDL 31)
+PASS  TC_ADSYS_4  Tạo tài khoản nhân viên (mã NV tự sinh)
+      HTTP 201, mã NV004 (mong đợi NV004), đăng nhập 200
+PASS  TC_ADSYS_5  Phân quyền: nâng nhân viên lên quản trị viên
+      đổi quyền 200 → admin; token cũ 401; báo cáo sau khi đăng nhập lại 200
+PASS  TC_ADSYS_6  Đặt lại mật khẩu cho nhân viên
+      reset 200; MK mới 200; MK cũ 401
+PASS  TC_ADSYS_7  Khóa và mở khóa tài khoản khách hàng
+      phiên cũ 401; đăng nhập khi khóa 403; sau mở khóa 200
+PASS  TC_ADSYS_8  Báo cáo tổng quan (dashboard)
+      doanh thu 21163000, HT 8, hủy 6, đang xử lý 29, tổng 43
+PASS  TC_ADSYS_9  Doanh thu theo ngày / tuần / tháng
+      ngày: 30 kỳ; tuần: 13 kỳ; tháng: 13 kỳ
+PASS  TC_ADSYS_10  Top sản phẩm bán chạy và hàng sắp hết
+      top: Nike Air Force 1 '07 (5), Nike Revolution 7 (2), Adidas Superstar (1); sắp hết: 50 biến thể
+PASS  TC_ADSYS_11  Tạo nhân viên với email trùng / mật khẩu yếu / vai trò lạ
+      email trùng: 422 Email đã được sử dụng; MK yếu + vai trò lạ: 422 (password,role)
+PASS  TC_ADSYS_12  Quản trị viên không tự hạ quyền / tự khóa chính mình
+      hạ quyền: 403 "Bạn không thể tự hạ quyền tài khoản của mình"; tự khóa: 403
+PASS  TC_ADSYS_13  Hạ quyền quản trị viên khác khi vẫn còn quản trị viên hoạt động
+      hạ quyền 200; B gọi /admin/staff 403; số admin hoạt động 2
+PASS  TC_ADSYS_14  Khoảng ngày báo cáo đảo ngược / sai định dạng
+      đảo ngược → from=2026-09-30, to=2026-10-30; "abc" → from=2026-10-01
+PASS  TC_ADSYS_15  Dashboard hiển thị thẻ số liệu và biểu đồ doanh thu
+      thẻ=true/true/true/true, cột biểu đồ=1, top=true, dòng bảng=13, lỗi JS=0
+PASS  TC_ADSYS_16  Nhân viên truy cập trang Nhân viên bị chuyển hướng
+      URL cuối: /, trang NV hiển thị=false
+PASS  TC_ADSYS_17  Trang Nhân viên & phân quyền của quản trị viên
+      7 nhân viên, bảng phân quyền=true, trường form=true/true/true
+PASS  TC_ADSYS_18  Nhân viên không gọi được API dành riêng quản trị viên
+      mã: 403, 403, 403, 403
+PASS  TC_ADSYS_19  Nhân viên không tự nâng quyền qua API tài khoản
+      vai trò / mã NV sau khi gửi: staff / NV002
+PASS  TC_ADSYS_20  Khóa nhân viên thu hồi phiên đăng nhập ngay
+      HTTP 401
+PASS  TC_ADSYS_21  Thời gian tải dashboard
+      các lượt: 34, 11, 23, 18, 13 ms
+PASS  TC_ADSYS_22  Doanh thu báo cáo khớp với CSDL
+      summary=21163000, Σ theo tháng=21163000, CSDL=21163000
+PASS  TC_ADSYS_23  Số đơn theo trạng thái trong báo cáo khớp CSDL
+      báo cáo {"pending":21,"confirmed":5,"preparing":1,"shipping":2,"completed":8,"cancelled":6}; CSDL {"pending":21,"confirmed":5,"preparing":1,"shipping":2,"completed":8,"cancelled":6}
+
+Nạp lại CSDL mẫu sạch…
+
+TỔNG: 173/176 Pass, 3 Fail – 1 phút
+Đã ghi kết quả: C:\Users\ADMIN\Desktop\SportSell\test\Testcase_ShoeStore.xlsx

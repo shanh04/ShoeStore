@@ -3,7 +3,10 @@ declare(strict_types=1);
 
 use App\Controllers\AccountController;
 use App\Controllers\Admin\CatalogController as AdminCatalogController;
+use App\Controllers\Admin\CustomerController as AdminCustomerController;
 use App\Controllers\Admin\OrderController as AdminOrderController;
+use App\Controllers\Admin\ReportController;
+use App\Controllers\Admin\StaffController;
 use App\Controllers\Admin\ProductController as AdminProductController;
 use App\Controllers\AuthController;
 use App\Controllers\CartController;
@@ -88,12 +91,31 @@ return function (Router $r): void {
             $r->patch('/orders/{id}/status', [AdminOrderController::class, 'updateStatus']);
             $r->patch('/orders/{id}/payment', [AdminOrderController::class, 'updatePayment']);
 
+            // Khách hàng & lịch sử mua
+            $r->get('/customers', [AdminCustomerController::class, 'index']);
+            $r->get('/customers/{id}', [AdminCustomerController::class, 'show']);
+            $r->get('/customers/{id}/orders', [AdminCustomerController::class, 'orders']);
+
             // Danh mục, thương hiệu, size, màu, banner
             $r->post('/uploads', [AdminCatalogController::class, 'upload']);
             $r->get('/catalog/{type}', [AdminCatalogController::class, 'index']);
             $r->post('/catalog/{type}', [AdminCatalogController::class, 'store']);
             $r->put('/catalog/{type}/{id}', [AdminCatalogController::class, 'update']);
             $r->delete('/catalog/{type}/{id}', [AdminCatalogController::class, 'destroy']);
+        });
+
+        // Chỉ quản trị viên: nhân viên, phân quyền, khóa tài khoản, báo cáo
+        $r->group('/admin', ['auth', 'role:admin'], function (Router $r) {
+            $r->get('/staff', [StaffController::class, 'index']);
+            $r->post('/staff', [StaffController::class, 'store']);
+            $r->put('/staff/{id}', [StaffController::class, 'update']);
+            $r->post('/staff/{id}/reset-password', [StaffController::class, 'resetPassword']);
+            $r->patch('/users/{id}/status', [StaffController::class, 'setStatus']);
+
+            $r->get('/reports/summary', [ReportController::class, 'summary']);
+            $r->get('/reports/revenue', [ReportController::class, 'revenue']);
+            $r->get('/reports/top-products', [ReportController::class, 'topProducts']);
+            $r->get('/reports/low-stock', [ReportController::class, 'lowStock']);
         });
     });
 };

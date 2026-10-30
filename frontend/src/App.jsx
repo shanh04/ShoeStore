@@ -23,6 +23,9 @@ import ProductListPage from './pages/ProductListPage'
 import CatalogPage from './pages/admin/CatalogPage'
 import ProductFormPage from './pages/admin/ProductFormPage'
 import ProductsPage from './pages/admin/ProductsPage'
+import CustomerDetailPage from './pages/admin/CustomerDetailPage'
+import CustomersPage from './pages/admin/CustomersPage'
+import StaffPage from './pages/admin/StaffPage'
 import AdminOrderDetailPage from './pages/admin/OrderDetailPage'
 import AdminOrdersPage from './pages/admin/OrdersPage'
 import OrderDetailPage from './pages/account/OrderDetailPage'
@@ -77,6 +80,9 @@ export default function App() {
         <Route path="catalog" element={<CatalogPage />} />
         <Route path="orders" element={<AdminOrdersPage />} />
         <Route path="orders/:id" element={<AdminOrderDetailPage />} />
+        <Route path="customers" element={<CustomersPage />} />
+        <Route path="customers/:id" element={<CustomerDetailPage />} />
+        <Route path="staff" element={<RequireRole roles={['admin']}><StaffPage /></RequireRole>} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import SearchBox from '../components/SearchBox'
 import { useAuth } from '../context/AuthContext'
+import { useCart } from '../context/CartContext'
 
 const nav = [
   { to: '/', label: 'Trang chủ', end: true },
@@ -11,6 +12,7 @@ const nav = [
 
 export default function ShopLayout() {
   const { user, isStaff } = useAuth()
+  const { count } = useCart()
   const [open, setOpen] = useState(false)
   const linkCls = ({ isActive }) => `py-2 text-sm font-medium ${isActive ? 'text-brand-600' : 'text-gray-700 hover:text-gray-900'}`
 
@@ -35,7 +37,10 @@ export default function ShopLayout() {
             ) : (
               <Link to="/login" className="font-medium">Đăng nhập</Link>
             )}
-            <Link to="/cart" className="relative font-medium">Giỏ hàng</Link>
+            <Link to="/cart" className="relative font-medium">
+              Giỏ hàng
+              {count > 0 && <span className="absolute -right-4 -top-2 rounded-full bg-brand-500 px-1.5 text-xs text-white">{count}</span>}
+            </Link>
           </div>
         </div>
         {open && (

@@ -4,6 +4,7 @@ import api, { imageUrl } from '../api/client'
 import ProductCard, { PriceTag } from '../components/ProductCard'
 import Spinner from '../components/Spinner'
 import { Alert } from '../components/ui'
+import { useCart } from '../context/CartContext'
 
 export default function ProductDetailPage() {
   const { slug } = useParams()
@@ -15,10 +16,12 @@ export default function ProductDetailPage() {
   const [imgIdx, setImgIdx] = useState(0)
   const [zoom, setZoom] = useState(false)
   const [tab, setTab] = useState('desc')
-  const [notice, setNotice] = useState('')
+  const [notice, setNotice] = useState({ type: 'info', text: '' })
+  const [adding, setAdding] = useState(false)
+  const { add, canShop, MAX_QTY } = useCart()
 
   useEffect(() => {
-    setP(null); setError(''); setSizeId(null); setQty(1); setImgIdx(0); setNotice('')
+    setP(null); setError(''); setSizeId(null); setQty(1); setImgIdx(0); setNotice({ text: '' })
     api.get(`/products/${slug}`)
       .then((r) => {
         setP(r.data)
@@ -56,9 +59,18 @@ export default function ProductDetailPage() {
   if (!p) return <Spinner full />
 
   const chooseColor = (id) => { setColorId(id); setSizeId(null); setImgIdx(0); setQty(1) }
-  const addToCart = () => {
-    if (!variant) return setNotice('Vui lòng chọn size')
-    setNotice('Chức năng giỏ hàng sẽ hoàn thiện ở giai đoạn 4.')
+  const addToCart = async () => {
+    if (!canShop) return setNotice({ type: 'warning', text: 'Tài khoản quản trị/nhân viên không thể mua hàng.' })
+    if (!variant) return setNotice({ type: 'warning', text: 'Vui lòng chọn size' })
+    setAdding(true)
+    try {
+      await add(variant.id, qty)
+      setNotice({ type: 'success', text: 'Đã thêm vào giỏ hàng!' })
+    } catch (e) {
+      setNotice({ type: 'error', text: e.message })
+    } finally {
+      setAdding(false)
+    }
   }
 
   return (
@@ -113,7 +125,7 @@ export default function ProductDetailPage() {
             </div>
             <div className="grid grid-cols-5 gap-2 sm:grid-cols-6">
               {sizes.map((v) => (
-                <button key={v.id} disabled={v.stock === 0} onClick={() => { setSizeId(v.size_id); setQty(1); setNotice('') }}
+                <button key={v.id} disabled={v.stock === 0} onClick={() => { setSizeId(v.size_id); setQty(1); setNotice({ text: '' }) }}
                   className={`rounded-lg border py-2 text-sm ${v.size_id === sizeId ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-300 hover:border-gray-900'} disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:line-through`}>
                   {v.size}
                 </button>
@@ -132,13 +144,13 @@ export default function ProductDetailPage() {
             <div className="flex items-center rounded-lg border border-gray-300">
               <button className="px-3 py-2" onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Giảm">−</button>
               <span className="w-10 text-center">{qty}</span>
-              <button className="px-3 py-2" onClick={() => setQty(Math.min(variant?.stock || 1, qty + 1))} aria-label="Tăng">+</button>
+              <button className="px-3 py-2" onClick={() => setQty(Math.min(variant?.stock || 1, MAX_QTY, qty + 1))} aria-label="Tăng">+</button>
             </div>
-            <button className="btn-accent flex-1 py-3" disabled={p.total_stock === 0} onClick={addToCart}>
+            <button className="btn-accent flex-1 py-3" disabled={p.total_stock === 0 || adding} onClick={addToCart}>
               {p.total_stock === 0 ? 'Hết hàng' : 'Thêm vào giỏ hàng'}
             </button>
           </div>
-          <Alert type="info">{notice}</Alert>
+          {notice.text && <Alert type={notice.type}>{notice.text}{notice.type === 'success' && <Link to="/cart" className="ml-2 font-semibold underline">Xem giỏ hàng</Link>}</Alert>}
 
           {p.material && <p className="text-sm"><span className="font-medium">Chất liệu:</span> {p.material}</p>}
         </div>

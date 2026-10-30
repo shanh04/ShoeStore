@@ -23,6 +23,11 @@ import ProductListPage from './pages/ProductListPage'
 import CatalogPage from './pages/admin/CatalogPage'
 import ProductFormPage from './pages/admin/ProductFormPage'
 import ProductsPage from './pages/admin/ProductsPage'
+import AdminOrderDetailPage from './pages/admin/OrderDetailPage'
+import AdminOrdersPage from './pages/admin/OrdersPage'
+import OrderDetailPage from './pages/account/OrderDetailPage'
+import CartPage from './pages/CartPage'
+import CheckoutPage from './pages/CheckoutPage'
 
 /** Dashboard chỉ dành cho admin; staff vào /admin thấy danh sách sản phẩm. */
 function AdminHome() {
@@ -38,6 +43,8 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="products" element={<ProductListPage />} />
         <Route path="products/:slug" element={<ProductDetailPage />} />
+        <Route path="cart" element={<CartPage />} />
+        <Route path="checkout" element={<RequireRole roles={['customer']}><CheckoutPage /></RequireRole>} />
         <Route path="login" element={<GuestOnly><LoginPage /></GuestOnly>} />
         <Route path="register" element={<GuestOnly><RegisterPage /></GuestOnly>} />
         <Route path="forgot-password" element={<GuestOnly><ForgotPasswordPage /></GuestOnly>} />
@@ -48,6 +55,7 @@ export default function App() {
           <Route path="password" element={<PasswordPage />} />
           <Route path="addresses" element={<RequireRole roles={['customer']}><AddressesPage /></RequireRole>} />
           <Route path="orders" element={<RequireRole roles={['customer']}><OrdersPage /></RequireRole>} />
+          <Route path="orders/:code" element={<RequireRole roles={['customer']}><OrderDetailPage /></RequireRole>} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
@@ -67,6 +75,8 @@ export default function App() {
         <Route path="products" element={<ProductsPage />} />
         <Route path="products/:id" element={<ProductFormPage />} />
         <Route path="catalog" element={<CatalogPage />} />
+        <Route path="orders" element={<AdminOrdersPage />} />
+        <Route path="orders/:id" element={<AdminOrderDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

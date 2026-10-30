@@ -3,10 +3,13 @@ declare(strict_types=1);
 
 use App\Controllers\AccountController;
 use App\Controllers\Admin\CatalogController as AdminCatalogController;
+use App\Controllers\Admin\OrderController as AdminOrderController;
 use App\Controllers\Admin\ProductController as AdminProductController;
 use App\Controllers\AuthController;
+use App\Controllers\CartController;
 use App\Controllers\CatalogController;
 use App\Controllers\HealthController;
+use App\Controllers\OrderController;
 use App\Core\Router;
 
 /** Khai báo toàn bộ endpoint. Tất cả có tiền tố /api. */
@@ -45,6 +48,21 @@ return function (Router $r): void {
         $r->get('/products/suggest', [CatalogController::class, 'suggest']);   // phải đứng trước {slug}
         $r->get('/products/{slug}', [CatalogController::class, 'show']);
 
+        // ---------- Giỏ hàng & đơn hàng (khách hàng) ----------
+        $r->post('/cart/preview', [CartController::class, 'preview']);
+        $r->group('', ['auth', 'role:customer'], function (Router $r) {
+            $r->get('/cart', [CartController::class, 'show']);
+            $r->post('/cart/items', [CartController::class, 'add']);
+            $r->put('/cart/items/{id}', [CartController::class, 'update']);
+            $r->delete('/cart/items/{id}', [CartController::class, 'remove']);
+            $r->post('/cart/merge', [CartController::class, 'merge']);
+
+            $r->post('/orders', [OrderController::class, 'store']);
+            $r->get('/orders', [OrderController::class, 'index']);
+            $r->get('/orders/{code}', [OrderController::class, 'show']);
+            $r->post('/orders/{code}/cancel', [OrderController::class, 'cancel']);
+        });
+
         // ---------- Quản trị ----------
         $r->post('/admin/auth/login', [AuthController::class, 'adminLogin']);
 
@@ -63,6 +81,12 @@ return function (Router $r): void {
             $r->patch('/products/{id}/stock', [AdminProductController::class, 'updateStock']);
             $r->delete('/variants/{id}', [AdminProductController::class, 'deleteVariant']);
             $r->get('/stock-movements', [AdminProductController::class, 'stockMovements']);
+
+            // Đơn hàng
+            $r->get('/orders', [AdminOrderController::class, 'index']);
+            $r->get('/orders/{id}', [AdminOrderController::class, 'show']);
+            $r->patch('/orders/{id}/status', [AdminOrderController::class, 'updateStatus']);
+            $r->patch('/orders/{id}/payment', [AdminOrderController::class, 'updatePayment']);
 
             // Danh mục, thương hiệu, size, màu, banner
             $r->post('/uploads', [AdminCatalogController::class, 'upload']);

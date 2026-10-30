@@ -1,0 +1,4 @@
+# Dự án nằm trong htdocs: CHẶN toàn bộ (mã nguồn, .env, database/, backups/, docs/...)
+# Chỉ thư mục backend/public được mở lại (xem backend/public/.htaccess).
+Require all denied
+Options -Indexes

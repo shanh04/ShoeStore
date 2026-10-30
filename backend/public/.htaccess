@@ -1,3 +1,11 @@
+# Thư mục duy nhất được truy cập từ web (thư mục gốc dự án đã chặn tất cả)
+Require all granted
+
+# Chặn file ẩn (.env, .git...) nếu lỡ đặt vào đây
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
 # Mọi request không phải file tĩnh đều đi vào index.php
 Options -Indexes
 RewriteEngine On

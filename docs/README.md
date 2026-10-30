@@ -166,7 +166,7 @@ Khi vận hành thật nên copy thêm thư mục `backups` sang ổ/máy khác 
 | Không lộ thông tin | Quên mật khẩu trả cùng thông báo dù email có tồn tại hay không; đăng nhập có thời gian xử lý tương đương |
 | CORS | Chỉ cho phép origin trong `CORS_ALLOWED_ORIGINS` |
 | Toàn vẹn đơn hàng | Transaction; khóa giỏ + `SELECT … FOR UPDATE` tồn kho; trừ tồn có điều kiện `stock >= qty`; giá tính lại ở server; `Idempotency-Key` + `UNIQUE(user_id, key)` chống đơn trùng; hủy đơn hoàn kho trong transaction |
-| Bí mật | `.env` không commit (`.gitignore`); thư mục `src/`, `storage/` chặn truy cập web |
+| Bí mật | `.env` không commit (`.gitignore`); `.htaccess` ở thư mục gốc chặn toàn bộ truy cập web, chỉ mở `backend/public` (đã kiểm tra: `.env`, `database/`, `backups/`, `.git/` đều trả 403) |
 
 Lưu ý khi triển khai thật: bật HTTPS, `APP_DEBUG=false`, đổi mật khẩu các tài khoản mẫu, đặt mật khẩu MySQL, chỉ public thư mục `backend/public`.
 

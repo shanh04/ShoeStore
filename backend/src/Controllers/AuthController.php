@@ -8,6 +8,7 @@ use App\Core\Request;
 use App\Core\Response;
 use App\Helpers\Env;
 use App\Helpers\Mailer;
+use App\Helpers\RateLimiter;
 use App\Helpers\Validator;
 use App\Models\OneTimeToken;
 use App\Models\Token;
@@ -26,9 +27,12 @@ final class AuthController
             'phone' => 'nullable|phone',
             'password' => 'required|password|max:72',
         ]);
+        $rlKey = 'register|' . RateLimiter::ip();
+        RateLimiter::check($rlKey, 5, 60, 'Bạn đã đăng ký quá nhiều lần, vui lòng thử lại sau');
         if (User::emailExists($d['email'])) {
             throw HttpException::validation(['email' => ['Email đã được sử dụng']]);
         }
+        RateLimiter::hit($rlKey);
         $id = User::createCustomer(strip_tags($d['full_name']), $d['email'], $d['phone'] ?? null, $d['password']);
         $this->sendVerification($id, $d['email'], $d['full_name']);
 
@@ -70,6 +74,9 @@ final class AuthController
     public function forgotPassword(Request $req): void
     {
         $d = Validator::make($req->body(), ['email' => 'required|email']);
+        $rlKey = 'forgot|' . $d['email'] . '|' . RateLimiter::ip();
+        RateLimiter::check($rlKey, 3, 15, 'Bạn đã yêu cầu quá nhiều lần, vui lòng thử lại sau 15 phút');
+        RateLimiter::hit($rlKey);
         $user = User::findByEmailWithPassword($d['email']);
         if ($user && $user['status'] === 'active') {
             $ttl = Env::int('PASSWORD_RESET_TTL_MINUTES', 60);
@@ -120,6 +127,9 @@ final class AuthController
         if ($req->user['email_verified_at']) {
             Response::ok(null, 'Email đã được xác thực');
         }
+        $rlKey = 'resend|' . $req->user['id'];
+        RateLimiter::check($rlKey, 3, 15, 'Bạn đã gửi lại quá nhiều lần, vui lòng thử lại sau 15 phút');
+        RateLimiter::hit($rlKey);
         $this->sendVerification((int) $req->user['id'], $req->user['email'], $req->user['full_name']);
         Response::ok(null, 'Đã gửi lại email xác thực');
     }
@@ -132,15 +142,20 @@ final class AuthController
             'email' => 'required|email',
             'password' => 'required|string|max:72',
         ]);
+        // Sai quá 5 lần / 15 phút cho cùng email + IP -> tạm khóa đăng nhập
+        $rlKey = 'login|' . $d['email'] . '|' . RateLimiter::ip();
+        RateLimiter::check($rlKey, 5, 15, 'Bạn đã nhập sai quá nhiều lần, vui lòng thử lại sau 15 phút');
         $user = User::findByEmailWithPassword($d['email']);
         // Không có user vẫn tốn thời gian băm tương đương -> không dò được email nào tồn tại
         $hash = $user['password_hash'] ?? password_hash('dummy-password', PASSWORD_DEFAULT);
         if (!password_verify($d['password'], $hash) || !$user) {
+            RateLimiter::hit($rlKey);
             throw HttpException::unauthorized('Email hoặc mật khẩu không đúng');
         }
         if ($user['status'] !== 'active') {
             throw HttpException::forbidden('Tài khoản đã bị khóa, vui lòng liên hệ cửa hàng');
         }
+        RateLimiter::clear($rlKey);
         if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
             User::setPassword((int) $user['id'], $d['password']);
         }

@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import Spinner from '../components/Spinner'
 import { useAuth } from '../context/AuthContext'
 
 // adminOnly: chỉ hiển thị với admin (server vẫn kiểm tra lại quyền)
@@ -58,7 +59,7 @@ export default function AdminLayout() {
           </div>
         </header>
         <main className="flex-1 p-4 md:p-6">
-          <Outlet />
+          <Suspense fallback={<Spinner full />}><Outlet /></Suspense>
         </main>
       </div>
     </div>

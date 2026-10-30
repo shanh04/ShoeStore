@@ -153,7 +153,15 @@ final class CatalogController
         if ($table === 'colors' && !preg_match('/^#[0-9A-Fa-f]{6}$/', $d['hex_code'])) {
             throw HttpException::validation(['hex_code' => ['Mã màu dạng #RRGGBB']]);
         }
-        if ($table === 'categories' && $d['parent_id'] !== null && $d['parent_id'] === $id) {
+        // Chặn URL kiểu javascript:/data: trong banner
+        if ($table === 'banners') {
+            foreach (['link', 'image'] as $f) {
+                if ($d[$f] !== null && $d[$f] !== '' && !preg_match('#^(/|https?://|uploads/)#i', $d[$f])) {
+                    throw HttpException::validation([$f => ['Chỉ chấp nhận đường dẫn bắt đầu bằng /, http(s):// hoặc ảnh đã tải lên']]);
+                }
+            }
+        }
+        if ($table === 'categories' &&$d['parent_id'] !== null && $d['parent_id'] === $id) {
             throw HttpException::validation(['parent_id' => ['Danh mục cha không hợp lệ']]);
         }
         // Tên / giá trị không được trùng

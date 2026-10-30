@@ -12,6 +12,7 @@ backend/storage/logs/*
 backend/public/uploads/products/*
 !backend/public/uploads/products/.gitkeep
 backups/*.sql
+!backups/.gitkeep
 
 # Hệ điều hành / IDE
 .DS_Store

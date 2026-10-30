@@ -47,7 +47,7 @@ final class Product
             $args[] = $f['status'];
         }
 
-        if (($q = trim((string) ($f['q'] ?? ''))) !== '') {
+        if (($q = is_string($f['q'] ?? null) ? trim($f['q']) : '') !== '') {
             $like = '%' . addcslashes($q, '%_\\') . '%';
             if (!empty($f['admin'])) {
                 // Admin: tìm theo tên, SKU sản phẩm hoặc SKU biến thể

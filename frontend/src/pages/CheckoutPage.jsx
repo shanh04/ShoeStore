@@ -5,6 +5,7 @@ import Spinner from '../components/Spinner'
 import { Alert, Field, useSubmit } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
+import { trackEvent } from '../utils/analytics'
 import { formatPrice, PAYMENT_METHOD } from '../utils/format'
 
 const addrText = (a) => `${a.street}, ${a.ward}, ${a.district}, ${a.province}`
@@ -42,6 +43,9 @@ export default function CheckoutPage() {
     const r = await submit.run(() => api.post('/orders', form, { headers: { 'Idempotency-Key': idemKey.current } }))
     if (r) {
       placed.current = true
+      if (r.message === 'Đặt hàng thành công') { // không đếm lại đơn trả về do trùng Idempotency-Key
+        trackEvent('purchase', { transaction_id: r.data.code, value: r.data.total, currency: 'VND', shipping: r.data.shipping_fee })
+      }
       await refresh()
       navigate(`/account/orders/${r.data.code}`, { replace: true, state: { placed: true } })
     } else {

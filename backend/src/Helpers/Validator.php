@@ -40,6 +40,11 @@ final class Validator
                 continue;
             }
 
+            // Chặn mảng/object gửi vào field kiểu đơn (tránh lỗi "Array to string")
+            if (is_array($value) !== in_array('array', $rules_, true)) {
+                $errors[$field][] = 'Giá trị không hợp lệ';
+                continue;
+            }
             $isNumeric = (bool) array_intersect(['int', 'numeric'], $rules_);
             foreach ($rules_ as $rule) {
                 [$name, $arg] = array_pad(explode(':', $rule, 2), 2, null);

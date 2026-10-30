@@ -258,3 +258,11 @@ CREATE TABLE banners (
   sort_order INT NOT NULL DEFAULT 0,
   is_active TINYINT(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB;
+
+-- Giới hạn số lần thử (đăng nhập sai, quên mật khẩu, đăng ký...)
+CREATE TABLE rate_limits (
+  id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  key_hash CHAR(64) NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_rl_key_time (key_hash, created_at)
+) ENGINE=InnoDB;

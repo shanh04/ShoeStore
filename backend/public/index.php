@@ -19,6 +19,7 @@ use App\Middleware\RoleMiddleware;
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: same-origin');
+header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
 
 Cors::apply();
 

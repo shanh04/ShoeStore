@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import api from '../api/client'
+import { trackEvent } from '../utils/analytics'
 import { useAuth } from './AuthContext'
 
 /**
@@ -60,6 +61,7 @@ export function CartProvider({ children }) {
   }
 
   const add = async (variantId, quantity) => {
+    trackEvent('add_to_cart', { items: [{ item_id: String(variantId), quantity }] })
     if (isCustomer) {
       const r = await api.post('/cart/items', { variant_id: variantId, quantity })
       setCart(r.data)

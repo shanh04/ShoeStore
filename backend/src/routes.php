@@ -11,6 +11,7 @@ use App\Controllers\Admin\ProductController as AdminProductController;
 use App\Controllers\AuthController;
 use App\Controllers\CartController;
 use App\Controllers\CatalogController;
+use App\Controllers\ChatController;
 use App\Controllers\HealthController;
 use App\Controllers\OrderController;
 use App\Core\Router;
@@ -50,6 +51,9 @@ return function (Router $r): void {
         $r->get('/products', [CatalogController::class, 'index']);
         $r->get('/products/suggest', [CatalogController::class, 'suggest']);   // phải đứng trước {slug}
         $r->get('/products/{slug}', [CatalogController::class, 'show']);
+
+        // ---------- Trợ lý ảo AI ----------
+        $r->post('/chat', [ChatController::class, 'send']);
 
         // ---------- Giỏ hàng & đơn hàng (khách hàng) ----------
         $r->post('/cart/preview', [CartController::class, 'preview']);

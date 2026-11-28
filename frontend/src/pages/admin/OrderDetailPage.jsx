@@ -38,7 +38,7 @@ export default function AdminOrderDetailPage() {
     <div className="space-y-5">
       <div>
         <Link to="/admin/orders" className="text-sm text-gray-500 hover:underline">← Đơn hàng</Link>
-        <h1 className="text-2xl font-bold">Đơn #{o.code} <StatusBadge status={o.status} /></h1>
+        <h1 className="page-title">Đơn #{o.code} <StatusBadge status={o.status} /></h1>
         <p className="text-sm text-gray-500">Đặt lúc {formatDate(o.created_at)} bởi {o.customer_name} ({o.customer_email})</p>
       </div>
       <Alert>{act.error}</Alert>
@@ -69,7 +69,7 @@ export default function AdminOrderDetailPage() {
           <div className="card grid gap-4 p-4 text-sm sm:grid-cols-2">
             <div>
               <h3 className="mb-1 font-semibold">Người nhận</h3>
-              <p>{o.recipient_name} · <a href={`tel:${o.phone}`} className="text-blue-600">{o.phone}</a></p>
+              <p>{o.recipient_name} · <a href={`tel:${o.phone}`} className="text-brand-600">{o.phone}</a></p>
               <p className="text-gray-600">{o.address_text}</p>
               {o.note && <p className="mt-2"><b>Ghi chú:</b> {o.note}</p>}
               {o.cancelled_reason && <p className="mt-2 text-red-600">{o.cancelled_reason}</p>}

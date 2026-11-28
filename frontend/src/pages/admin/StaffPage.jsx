@@ -51,7 +51,7 @@ export default function StaffPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Nhân viên & phân quyền</h1>
+        <h1 className="page-title">Nhân viên & phân quyền</h1>
         {!editing && <button className="btn-primary" onClick={() => open(null)}>+ Thêm nhân viên</button>}
       </div>
       <Alert type={msg.type}>{msg.text}</Alert>
@@ -97,7 +97,7 @@ export default function StaffPage() {
                   <td className="p-3">{s.last_active_at ? formatDate(s.last_active_at) : '—'}</td>
                   <td className="p-3">{s.status === 'active' ? <span className="text-green-700">Hoạt động</span> : <span className="text-red-600">Đã khóa</span>}</td>
                   <td className="space-x-3 whitespace-nowrap p-3 text-right">
-                    <button className="text-blue-600 hover:underline" onClick={() => open(s)}>Sửa / phân quyền</button>
+                    <button className="text-brand-600 hover:underline" onClick={() => open(s)}>Sửa / phân quyền</button>
                     {s.id !== user.id && <>
                       <button className="text-gray-700 hover:underline" onClick={() => resetPw(s)}>Đặt lại MK</button>
                       <button className="text-red-600 hover:underline" onClick={() => toggleLock(s)}>{s.status === 'active' ? 'Khóa' : 'Mở khóa'}</button>

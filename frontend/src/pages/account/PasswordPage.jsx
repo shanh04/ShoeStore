@@ -3,7 +3,7 @@ import PasswordForm from '../../components/account/PasswordForm'
 export default function PasswordPage() {
   return (
     <div>
-      <h2 className="mb-4 text-lg font-semibold">Đổi mật khẩu</h2>
+      <h2 className="mb-4 card-title">Đổi mật khẩu</h2>
       <PasswordForm />
     </div>
   )

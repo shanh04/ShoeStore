@@ -6,7 +6,8 @@ import { useAuth } from './AuthContext'
 /**
  * Giỏ hàng:
  *  - Khách hàng đã đăng nhập: lưu trên server (/cart)
- *  - Khách vãng lai: lưu [{variant_id, quantity}] ở localStorage, server tính giá/tồn qua /cart/preview
+ *  - Thêm vào giỏ: BẮT BUỘC đăng nhập (khách vãng lai sẽ được chuyển sang trang đăng nhập)
+ *  - Khách vãng lai: giỏ cũ (nếu có) ở localStorage vẫn được xem/sửa qua /cart/preview
  *  - Khi khách đăng nhập: gộp giỏ localStorage vào server (/cart/merge)
  */
 const CartContext = createContext(null)
@@ -61,18 +62,13 @@ export function CartProvider({ children }) {
   }
 
   const add = async (variantId, quantity) => {
+    // Chỉ khách hàng đã đăng nhập mới được thêm vào giỏ
+    if (!user) throw new Error('Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng')
+    if (!isCustomer) throw new Error('Tài khoản quản trị/nhân viên không thể mua hàng.')
     trackEvent('add_to_cart', { items: [{ item_id: String(variantId), quantity }] })
-    if (isCustomer) {
-      const r = await api.post('/cart/items', { variant_id: variantId, quantity })
-      setCart(r.data)
-      return r
-    }
-    return updateLocal((items) => {
-      const ex = items.find((x) => x.variant_id === variantId)
-      const total = (ex?.quantity || 0) + quantity
-      if (total > MAX_QTY) throw new Error(`Mỗi sản phẩm chỉ được đặt tối đa ${MAX_QTY} đôi`)
-      return ex ? items.map((x) => (x === ex ? { ...x, quantity: total } : x)) : [...items, { variant_id: variantId, quantity }]
-    })
+    const r = await api.post('/cart/items', { variant_id: variantId, quantity })
+    setCart(r.data)
+    return r
   }
 
   /** changes: {quantity?, variant_id?} */

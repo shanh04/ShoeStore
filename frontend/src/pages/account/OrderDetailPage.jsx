@@ -33,7 +33,7 @@ export default function OrderDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <Link to="/account/orders" className="text-sm text-gray-500 hover:underline">← Đơn hàng của tôi</Link>
-          <h2 className="text-lg font-semibold">Đơn #{o.code} <StatusBadge status={o.status} /></h2>
+          <h2 className="card-title">Đơn #{o.code} <StatusBadge status={o.status} /></h2>
           <p className="text-xs text-gray-500">Đặt lúc {formatDate(o.created_at)}</p>
         </div>
         {o.status === 'pending' && <button className="btn-danger" disabled={cancel.loading} onClick={doCancel}>Hủy đơn hàng</button>}
@@ -47,17 +47,17 @@ export default function OrderDetailPage() {
       )}
 
       <div className="grid gap-5 md:grid-cols-2">
-        <div className="rounded-lg border border-gray-200 p-4 text-sm">
+        <div className="rounded-[10px] border border-gray-900/[0.08] p-4 text-sm">
           <h3 className="mb-2 font-semibold">Người nhận</h3>
           <p>{o.recipient_name} · {o.phone}</p>
           <p className="text-gray-600">{o.address_text}</p>
           {o.note && <p className="mt-2 text-gray-600">Ghi chú: {o.note}</p>}
           {o.cancelled_reason && <p className="mt-2 text-red-600">{o.cancelled_reason}</p>}
         </div>
-        <div className="rounded-lg border border-gray-200 p-4"><OrderSummary o={o} /></div>
+        <div className="rounded-[10px] border border-gray-900/[0.08] p-4"><OrderSummary o={o} /></div>
       </div>
-      <div className="rounded-lg border border-gray-200 px-4"><OrderItems items={o.items} /></div>
-      <div className="rounded-lg border border-gray-200 p-4">
+      <div className="rounded-[10px] border border-gray-900/[0.08] px-4"><OrderItems items={o.items} /></div>
+      <div className="rounded-[10px] border border-gray-900/[0.08] p-4">
         <h3 className="mb-3 font-semibold">Lịch sử đơn hàng</h3>
         <OrderHistory history={o.history} />
       </div>

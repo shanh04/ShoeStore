@@ -28,7 +28,7 @@ export default function CustomersPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Khách hàng</h1>
+      <h1 className="page-title">Khách hàng</h1>
       <div className="card grid gap-3 p-4 sm:grid-cols-3">
         <form onSubmit={(e) => { e.preventDefault(); update({ q }) }}>
           <input className="input" placeholder="Tên, email hoặc SĐT…" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -54,7 +54,7 @@ export default function CustomersPage() {
               {res.data.map((c) => (
                 <tr key={c.id} className="hover:bg-gray-50">
                   <td className="p-3">
-                    <Link to={`/admin/customers/${c.id}`} className="font-medium text-blue-600 hover:underline">{c.full_name}</Link>
+                    <Link to={`/admin/customers/${c.id}`} className="font-medium text-brand-600 hover:underline">{c.full_name}</Link>
                     {c.status === 'locked' && <span className="ml-2 rounded bg-red-100 px-1.5 text-xs text-red-700">Đã khóa</span>}
                     <p className="text-xs text-gray-500">Từ {formatDate(c.created_at, false)}</p>
                   </td>

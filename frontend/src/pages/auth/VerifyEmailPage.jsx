@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import api from '../../api/client'
-import { Alert } from '../../components/ui'
+import { Alert, AuthCard } from '../../components/ui'
 import Spinner from '../../components/Spinner'
 import { useAuth } from '../../context/AuthContext'
 
@@ -20,12 +20,11 @@ export default function VerifyEmailPage() {
   }, [params, reload])
 
   return (
-    <div className="flex justify-center px-4 py-12">
-      <div className="card w-full max-w-md space-y-4 p-6 text-center sm:p-8">
-        <h1 className="text-2xl font-bold">Xác thực email</h1>
+    <AuthCard eyebrow="Tài khoản" title="Xác thực email">
+      <div className="mt-6 space-y-4">
         {!result ? <Spinner full /> : <Alert type={result.ok ? 'success' : 'error'}>{result.msg}</Alert>}
-        <Link to="/" className="btn-primary">Về trang chủ</Link>
+        <Link to="/" className="btn-primary w-full">Về trang chủ</Link>
       </div>
-    </div>
+    </AuthCard>
   )
 }

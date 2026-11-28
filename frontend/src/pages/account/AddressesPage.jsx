@@ -50,13 +50,13 @@ export default function AddressesPage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">Sổ địa chỉ</h2>
+        <h2 className="card-title">Sổ địa chỉ</h2>
         {editing === null && <button className="btn-primary" onClick={() => open(null)}>+ Thêm địa chỉ</button>}
       </div>
       <div className="mt-3"><Alert>{action.error}</Alert></div>
 
       {editing !== null && (
-        <form onSubmit={submit} className="mt-4 space-y-4 rounded-lg border border-gray-200 p-4">
+        <form onSubmit={submit} className="mt-4 space-y-4 rounded-[10px] border border-gray-900/[0.08] p-4">
           <Alert>{save.error}</Alert>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Họ tên người nhận" value={form.recipient_name} onChange={set('recipient_name')} error={save.errors.recipient_name} required />
@@ -90,7 +90,7 @@ export default function AddressesPage() {
             </div>
             <div className="flex gap-3 text-sm">
               {!a.is_default && <button className="text-gray-700 hover:underline" onClick={() => makeDefault(a.id)}>Đặt mặc định</button>}
-              <button className="text-blue-600 hover:underline" onClick={() => open(a)}>Sửa</button>
+              <button className="text-brand-600 hover:underline" onClick={() => open(a)}>Sửa</button>
               <button className="text-red-600 hover:underline" onClick={() => remove(a.id)}>Xóa</button>
             </div>
           </li>

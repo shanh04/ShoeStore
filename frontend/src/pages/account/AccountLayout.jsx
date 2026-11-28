@@ -1,13 +1,13 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import api from '../../api/client'
-import { Alert, useSubmit } from '../../components/ui'
+import { Alert, Icon, PageHeader, useSubmit } from '../../components/ui'
 import { useAuth } from '../../context/AuthContext'
 
 const tabs = [
-  { to: '/account', label: 'Thông tin tài khoản', end: true },
-  { to: '/account/orders', label: 'Đơn hàng của tôi', customerOnly: true },
-  { to: '/account/addresses', label: 'Sổ địa chỉ', customerOnly: true },
-  { to: '/account/password', label: 'Đổi mật khẩu' },
+  { to: '/account', label: 'Thông tin tài khoản', icon: 'person', end: true },
+  { to: '/account/orders', label: 'Đơn hàng của tôi', icon: 'inventory_2', customerOnly: true },
+  { to: '/account/addresses', label: 'Sổ địa chỉ', icon: 'home_pin', customerOnly: true },
+  { to: '/account/password', label: 'Đổi mật khẩu', icon: 'lock' },
 ]
 
 export default function AccountLayout() {
@@ -17,8 +17,8 @@ export default function AccountLayout() {
   const resend = useSubmit()
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-2xl font-bold">Tài khoản của tôi</h1>
+    <div className="container-page py-8">
+      <PageHeader eyebrow={`Xin chào, ${user.full_name.split(' ').pop()}`} title="Tài khoản của tôi" />
       <div className="mt-4 space-y-3">
         <Alert type="success">{flash}</Alert>
         {!user.email_verified_at && (
@@ -32,20 +32,20 @@ export default function AccountLayout() {
           </Alert>
         )}
       </div>
-      <div className="mt-6 grid gap-6 md:grid-cols-[220px_1fr]">
-        <nav className="flex gap-2 overflow-x-auto md:flex-col">
+      <div className="mt-8 grid gap-6 md:grid-cols-[260px_1fr]">
+        <nav className="flex h-fit gap-1 overflow-x-auto rounded-[10px] bg-white p-2 shadow-soft md:flex-col">
           {tabs.filter((t) => !t.customerOnly || user.role === 'customer').map((t) => (
             <NavLink key={t.to} to={t.to} end={t.end}
-              className={({ isActive }) => `whitespace-nowrap rounded-lg px-3 py-2 text-sm ${isActive ? 'bg-gray-900 text-white' : 'hover:bg-gray-200'}`}>
-              {t.label}
+              className={({ isActive }) => `flex items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2.5 font-display text-xs font-bold uppercase tracking-[0.1em] transition-colors ${isActive ? 'bg-gray-900 text-white' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'}`}>
+              <Icon name={t.icon} className="text-lg" />{t.label}
             </NavLink>
           ))}
           <button onClick={async () => { await logout(); navigate('/') }}
-            className="whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50">
-            Đăng xuất
+            className="flex items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2.5 text-left font-display text-xs font-bold uppercase tracking-[0.1em] text-red-700 hover:bg-red-50 md:mt-2 md:border-t md:border-gray-100 md:pt-3">
+            <Icon name="logout" className="text-lg" />Đăng xuất
           </button>
         </nav>
-        <section className="card p-4 sm:p-6"><Outlet /></section>
+        <section className="card min-w-0 p-5 sm:p-8"><Outlet /></section>
       </div>
     </div>
   )

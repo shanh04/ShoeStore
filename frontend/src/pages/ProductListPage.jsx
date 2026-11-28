@@ -4,7 +4,7 @@ import api from '../api/client'
 import Pagination from '../components/Pagination'
 import ProductCard from '../components/ProductCard'
 import Spinner from '../components/Spinner'
-import { Alert } from '../components/ui'
+import { Alert, Icon, PageHeader } from '../components/ui'
 
 const SORTS = [
   ['newest', 'Mới nhất'],
@@ -63,12 +63,13 @@ export default function ProductListPage() {
     [queryKey],
   )
 
-  const chip = (active) => `rounded-lg border px-3 py-1.5 text-sm ${active ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-300 bg-white hover:border-gray-900'}`
+  const chip = (active) => (active ? 'chip-active' : 'chip')
+  const groupTitle = 'mb-3 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-gray-900'
 
   const filterPanel = filters && (
     <div className="space-y-6">
       <div>
-        <h3 className="mb-2 font-semibold">Loại giày</h3>
+        <h3 className={groupTitle}>Loại giày</h3>
         <div className="flex flex-wrap gap-2">
           {filters.categories.map((c) => (
             <button key={c.id} className={chip(listOf('categories').includes(c.slug))} onClick={() => toggle('categories', c.slug)}>{c.name}</button>
@@ -76,34 +77,34 @@ export default function ProductListPage() {
         </div>
       </div>
       <div>
-        <h3 className="mb-2 font-semibold">Size</h3>
-        <div className="grid grid-cols-5 gap-2">
+        <h3 className={groupTitle}>Size (EU)</h3>
+        <div className="grid grid-cols-5 gap-1.5">
           {filters.sizes.map((s) => (
-            <button key={s.id} className={chip(listOf('sizes').includes(s.value))} onClick={() => toggle('sizes', s.value)}>{s.value}</button>
+            <button key={s.id} className={`${chip(listOf('sizes').includes(s.value))} h-11 px-0 text-sm tracking-normal`} onClick={() => toggle('sizes', s.value)}>{s.value}</button>
           ))}
         </div>
       </div>
       <div>
-        <h3 className="mb-2 font-semibold">Màu sắc</h3>
+        <h3 className={groupTitle}>Màu sắc</h3>
         <div className="flex flex-wrap gap-2">
           {filters.colors.map((c) => {
             const active = listOf('colors').includes(String(c.id))
             return (
               <button key={c.id} title={c.name} onClick={() => toggle('colors', String(c.id))}
-                className={`flex items-center gap-2 rounded-lg border px-2 py-1 text-sm ${active ? 'border-gray-900 ring-1 ring-gray-900' : 'border-gray-300'}`}>
-                <span className="h-4 w-4 rounded-full border border-gray-300" style={{ background: c.hex_code }} />{c.name}
+                className={`flex items-center gap-2 rounded-lg border bg-white px-2.5 py-1.5 text-[13px] transition-colors ${active ? 'border-gray-900 ring-1 ring-gray-900' : 'border-gray-900/10 hover:border-gray-900'}`}>
+                <span className="h-3.5 w-3.5 rounded-full ring-1 ring-gray-900/15" style={{ background: c.hex_code }} />{c.name}
               </button>
             )
           })}
         </div>
       </div>
       <div>
-        <h3 className="mb-2 font-semibold">Khoảng giá</h3>
-        <div className="space-y-1">
+        <h3 className={groupTitle}>Khoảng giá</h3>
+        <div className="space-y-2">
           {PRICE_PRESETS.map(([min, max, label]) => {
             const active = (params.get('min_price') || '') === min && (params.get('max_price') || '') === max
             return (
-              <label key={label} className="flex cursor-pointer items-center gap-2 text-sm">
+              <label key={label} className="flex cursor-pointer items-center gap-2.5 text-sm">
                 <input type="radio" name="price" checked={active} onChange={() => update({ min_price: min, max_price: max })} />{label}
               </label>
             )
@@ -112,47 +113,56 @@ export default function ProductListPage() {
         <PriceRange params={params} onApply={(min, max) => update({ min_price: min, max_price: max })} />
       </div>
       <div>
-        <h3 className="mb-2 font-semibold">Thương hiệu</h3>
-        <div className="space-y-1">
+        <h3 className={groupTitle}>Thương hiệu</h3>
+        <div className="space-y-2">
           {filters.brands.map((b) => (
-            <label key={b.id} className="flex cursor-pointer items-center gap-2 text-sm">
+            <label key={b.id} className="flex cursor-pointer items-center gap-2.5 text-sm">
               <input type="checkbox" checked={listOf('brands').includes(b.slug)} onChange={() => toggle('brands', b.slug)} />{b.name}
             </label>
           ))}
         </div>
       </div>
       {activeCount > 0 && (
-        <button className="btn-outline w-full" onClick={() => setParams(params.get('q') ? { q: params.get('q') } : {})}>Xóa bộ lọc</button>
+        <button className="btn-outline w-full" onClick={() => setParams(params.get('q') ? { q: params.get('q') } : {})}>
+          <Icon name="filter_alt_off" className="text-base" /> Xóa bộ lọc
+        </button>
       )}
     </div>
   )
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold">{params.get('q') ? `Kết quả cho “${params.get('q')}”` : 'Tất cả sản phẩm'}</h1>
-          {result && <p className="text-sm text-gray-500">{result.meta.total} sản phẩm</p>}
-        </div>
+    <div className="container-page py-8">
+      <PageHeader
+        eyebrow={result ? `${result.meta.total} sản phẩm` : 'Cửa hàng'}
+        title={params.get('q') ? `Kết quả cho “${params.get('q')}”` : 'Tất cả sản phẩm'}
+      >
         <div className="flex items-center gap-2">
-          <button className="btn-outline lg:hidden" onClick={() => setShowFilter(true)}>Bộ lọc {activeCount > 0 && `(${activeCount})`}</button>
-          <select className="input w-auto" value={params.get('sort') || 'newest'} onChange={(e) => update({ sort: e.target.value })}>
-            {SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-          </select>
+          <button className="btn-outline lg:hidden" onClick={() => setShowFilter(true)}>
+            <Icon name="tune" className="text-base" /> Bộ lọc {activeCount > 0 && `(${activeCount})`}
+          </button>
+          <div className="relative">
+            <select className="appearance-none rounded-lg bg-sand py-2.5 pl-3 pr-9 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-gray-900 outline-none focus:ring-1 focus:ring-gray-900"
+              value={params.get('sort') || 'newest'} onChange={(e) => update({ sort: e.target.value })} aria-label="Sắp xếp">
+              {SORTS.map(([v, l]) => <option key={v} value={v}>Sắp xếp: {l}</option>)}
+            </select>
+            <Icon name="expand_more" className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-base" />
+          </div>
         </div>
-      </div>
+      </PageHeader>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[260px_1fr]">
-        <aside className="hidden lg:block">{filterPanel}</aside>
+      <div className="mt-8 grid gap-6 lg:grid-cols-[280px_1fr]">
+        <aside className="hidden h-fit rounded-[10px] bg-white p-5 shadow-soft lg:sticky lg:top-32 lg:block">{filterPanel}</aside>
 
         {/* Bộ lọc dạng ngăn kéo trên mobile/tablet */}
         {showFilter && (
           <div className="fixed inset-0 z-50 flex lg:hidden">
-            <div className="flex-1 bg-black/40" onClick={() => setShowFilter(false)} />
-            <div className="h-full w-80 max-w-[85%] overflow-y-auto bg-white p-4">
-              <div className="mb-4 flex items-center justify-between">
-                <h2 className="text-lg font-bold">Bộ lọc</h2>
-                <button onClick={() => setShowFilter(false)} className="text-2xl leading-none" aria-label="Đóng">×</button>
+            <div className="flex-1 bg-gray-900/60 backdrop-blur-sm" onClick={() => setShowFilter(false)} />
+            <div className="h-full w-80 max-w-[85%] overflow-y-auto bg-white/95 p-5 shadow-[-10px_0_40px_rgba(18,18,18,0.12)] backdrop-blur-xl">
+              <div className="mb-5 flex items-center justify-between">
+                <h2 className="font-display text-xl font-bold uppercase">Bộ lọc</h2>
+                <button onClick={() => setShowFilter(false)} className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 hover:bg-gray-900 hover:text-white" aria-label="Đóng">
+                  <Icon name="close" className="text-lg" />
+                </button>
               </div>
               {filterPanel}
             </div>
@@ -163,11 +173,14 @@ export default function ProductListPage() {
           <Alert>{error}</Alert>
           {!result && !error && <Spinner full />}
           {result && result.data.length === 0 && (
-            <p className="py-16 text-center text-gray-500">Không tìm thấy sản phẩm phù hợp. Hãy thử bỏ bớt bộ lọc.</p>
+            <div className="flex flex-col items-center gap-3 rounded-[10px] bg-white py-16 text-center shadow-soft">
+              <Icon name="search_off" className="text-5xl text-gray-300" />
+              <p className="text-gray-600">Không tìm thấy sản phẩm phù hợp. Hãy thử bỏ bớt bộ lọc.</p>
+            </div>
           )}
           {result && (
             <>
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3">
                 {result.data.map((p) => <ProductCard key={p.id} p={p} />)}
               </div>
               <Pagination meta={result.meta} onChange={(page) => update({ page })} />
@@ -184,10 +197,10 @@ function PriceRange({ params, onApply }) {
   const [max, setMax] = useState(params.get('max_price') || '')
   return (
     <form className="mt-3 flex items-center gap-2" onSubmit={(e) => { e.preventDefault(); onApply(min, max) }}>
-      <input className="input" type="number" min="0" step="10000" placeholder="Từ" value={min} onChange={(e) => setMin(e.target.value)} />
-      <span>–</span>
-      <input className="input" type="number" min="0" step="10000" placeholder="Đến" value={max} onChange={(e) => setMax(e.target.value)} />
-      <button className="btn-outline px-3">OK</button>
+      <input className="input min-h-10 px-3 text-sm" type="number" min="0" step="10000" placeholder="Từ" value={min} onChange={(e) => setMin(e.target.value)} />
+      <span className="text-gray-400">–</span>
+      <input className="input min-h-10 px-3 text-sm" type="number" min="0" step="10000" placeholder="Đến" value={max} onChange={(e) => setMax(e.target.value)} />
+      <button className="btn-primary min-h-10 px-3">OK</button>
     </form>
   )
 }

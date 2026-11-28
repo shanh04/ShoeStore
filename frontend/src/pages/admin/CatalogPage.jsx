@@ -106,7 +106,7 @@ export default function CatalogPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Danh mục & thuộc tính</h1>
+      <h1 className="page-title">Danh mục & thuộc tính</h1>
       <div className="flex flex-wrap gap-2">
         {Object.entries(TYPES).map(([k, t]) => (
           <button key={k} onClick={() => setType(k)} className={`rounded-lg px-4 py-2 text-sm ${k === type ? 'bg-gray-900 text-white' : 'bg-white hover:bg-gray-200'}`}>{t.label}</button>
@@ -121,7 +121,7 @@ export default function CatalogPage() {
         </div>
 
         {editing !== null && (
-          <form onSubmit={submit} className="mb-4 space-y-3 rounded-lg border border-gray-200 p-4">
+          <form onSubmit={submit} className="mb-4 space-y-3 rounded-[10px] border border-gray-900/[0.08] p-4">
             <Alert>{save.error}</Alert>
             <div className="grid gap-3 md:grid-cols-2">{cfg.fields.map(input)}</div>
             <div className="flex gap-2">
@@ -140,7 +140,7 @@ export default function CatalogPage() {
                     {cfg.cols(r).map((c, i) => <td key={i} className="p-2">{c}</td>)}
                     <td className="p-2 text-xs text-gray-500">{type !== 'banners' && `${r.usage_count} đang dùng`}</td>
                     <td className="space-x-3 p-2 text-right whitespace-nowrap">
-                      <button className="text-blue-600 hover:underline" onClick={() => open(r)}>Sửa</button>
+                      <button className="text-brand-600 hover:underline" onClick={() => open(r)}>Sửa</button>
                       <button className="text-red-600 hover:underline" onClick={() => remove(r)}>Xóa</button>
                     </td>
                   </tr>

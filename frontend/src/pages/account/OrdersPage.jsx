@@ -19,11 +19,11 @@ export default function OrdersPage() {
 
   return (
     <div>
-      <h2 className="mb-4 text-lg font-semibold">Đơn hàng của tôi</h2>
+      <h2 className="mb-4 card-title">Đơn hàng của tôi</h2>
       <div className="mb-4 flex gap-2 overflow-x-auto">
         {[['', 'Tất cả'], ...Object.entries(ORDER_STATUS).map(([k, v]) => [k, v.label])].map(([k, l]) => (
           <button key={k} onClick={() => { setStatus(k); setPage(1) }}
-            className={`whitespace-nowrap rounded-full px-3 py-1 text-sm ${status === k ? 'bg-gray-900 text-white' : 'bg-gray-100 hover:bg-gray-200'}`}>{l}</button>
+            className={`${status === k ? 'chip-active' : 'chip'} whitespace-nowrap`}>{l}</button>
         ))}
       </div>
       {!res ? <Spinner full /> : res.data.length === 0 ? (
@@ -32,14 +32,14 @@ export default function OrdersPage() {
         <ul className="space-y-3">
           {res.data.map((o) => (
             <li key={o.id}>
-              <Link to={`/account/orders/${o.code}`} className="flex gap-3 rounded-lg border border-gray-200 p-3 hover:border-gray-900">
-                <img src={imageUrl(o.image)} alt="" className="h-16 w-16 rounded object-cover" />
+              <Link to={`/account/orders/${o.code}`} className="flex gap-3 rounded-[10px] border border-gray-900/[0.08] p-3 hover:border-gray-900">
+                <img src={imageUrl(o.image)} alt="" className="h-16 w-16 rounded-lg bg-gray-100 object-cover" />
                 <div className="min-w-0 flex-1 text-sm">
-                  <div className="flex flex-wrap items-center gap-2"><b>#{o.code}</b><StatusBadge status={o.status} /></div>
+                  <div className="flex flex-wrap items-center gap-2"><b className="font-display">#{o.code}</b><StatusBadge status={o.status} /></div>
                   <p className="truncate text-gray-600">{o.first_product}{o.item_count > 1 && ` và ${o.item_count - 1} sản phẩm khác`}</p>
                   <p className="text-xs text-gray-500">{formatDate(o.created_at)}</p>
                 </div>
-                <span className="font-semibold">{formatPrice(o.total)}</span>
+                <span className="font-display font-bold">{formatPrice(o.total)}</span>
               </Link>
             </li>
           ))}

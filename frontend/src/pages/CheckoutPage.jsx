@@ -2,13 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import api, { imageUrl } from '../api/client'
 import Spinner from '../components/Spinner'
-import { Alert, Field, useSubmit } from '../components/ui'
+import { Alert, Field, Icon, PageHeader, useSubmit } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import { trackEvent } from '../utils/analytics'
 import { formatPrice, PAYMENT_METHOD } from '../utils/format'
 
 const addrText = (a) => `${a.street}, ${a.ward}, ${a.district}, ${a.province}`
+
+const StepNo = ({ n }) => <span className="font-display text-xs font-bold text-brand-600">{n}</span>
 
 export default function CheckoutPage() {
   const { user } = useAuth()
@@ -57,24 +59,24 @@ export default function CheckoutPage() {
   if (cart.items.length === 0 && !submit.loading && !placed.current) return <Navigate to="/cart" replace />
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-2xl font-bold">Đặt hàng</h1>
+    <div className="container-page py-8">
+      <PageHeader eyebrow="Thanh toán" title="Đặt hàng" />
       {!user.email_verified_at && (
         <div className="mt-4"><Alert type="warning">Bạn cần xác thực email trước khi đặt hàng. Vào <Link to="/account" className="underline">Tài khoản</Link> để gửi lại email xác thực.</Alert></div>
       )}
-      <form onSubmit={placeOrder} className="mt-6 grid gap-6 lg:grid-cols-[1fr_380px]">
+      <form onSubmit={placeOrder} className="mt-8 grid gap-6 lg:grid-cols-[1fr_400px]">
         <div className="space-y-6">
-          <section className="card space-y-4 p-5">
-            <h2 className="text-lg font-semibold">Thông tin nhận hàng</h2>
+          <section className="card space-y-4 p-5 sm:p-6">
+            <h2 className="card-title flex items-center gap-2"><StepNo n="01" />Thông tin nhận hàng</h2>
             {addresses.length > 0 && (
               <div className="space-y-2">
                 {addresses.map((a) => (
-                  <label key={a.id} className={`flex cursor-pointer gap-3 rounded-lg border p-3 text-sm ${addrId === a.id ? 'border-gray-900' : 'border-gray-200'}`}>
+                  <label key={a.id} className={`flex cursor-pointer gap-3 rounded-[10px] border p-3.5 text-sm transition ${addrId === a.id ? 'border-gray-900 bg-gray-50 ring-1 ring-gray-900' : 'border-gray-900/10 hover:border-gray-900/40'}`}>
                     <input type="radio" name="addr" checked={addrId === a.id} onChange={() => choose(a)} />
                     <span><b>{a.recipient_name}</b> · {a.phone}<br /><span className="text-gray-600">{addrText(a)}</span></span>
                   </label>
                 ))}
-                <label className={`flex cursor-pointer gap-3 rounded-lg border p-3 text-sm ${addrId === 'new' ? 'border-gray-900' : 'border-gray-200'}`}>
+                <label className={`flex cursor-pointer gap-3 rounded-[10px] border p-3.5 text-sm transition ${addrId === 'new' ? 'border-gray-900 bg-gray-50 ring-1 ring-gray-900' : 'border-gray-900/10 hover:border-gray-900/40'}`}>
                   <input type="radio" name="addr" checked={addrId === 'new'} onChange={() => choose(null)} />Nhập địa chỉ khác
                 </label>
               </div>
@@ -90,11 +92,12 @@ export default function CheckoutPage() {
             </div>
           </section>
 
-          <section className="card space-y-3 p-5">
-            <h2 className="text-lg font-semibold">Phương thức thanh toán</h2>
+          <section className="card space-y-3 p-5 sm:p-6">
+            <h2 className="card-title flex items-center gap-2"><StepNo n="02" />Phương thức thanh toán</h2>
             {Object.entries(PAYMENT_METHOD).map(([k, label]) => (
-              <label key={k} className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 text-sm ${form.payment_method === k ? 'border-gray-900' : 'border-gray-200'}`}>
-                <input type="radio" name="pm" checked={form.payment_method === k} onChange={() => setForm({ ...form, payment_method: k })} />{label}
+              <label key={k} className={`flex cursor-pointer items-center gap-3 rounded-[10px] border p-3.5 text-sm transition ${form.payment_method === k ? 'border-gray-900 bg-gray-50 ring-1 ring-gray-900' : 'border-gray-900/10 hover:border-gray-900/40'}`}>
+                <input type="radio" name="pm" checked={form.payment_method === k} onChange={() => setForm({ ...form, payment_method: k })} />
+                <Icon name={k === 'cod' ? 'payments' : 'account_balance'} className="text-xl text-gray-700" />{label}
               </label>
             ))}
             {form.payment_method === 'bank_transfer' && (
@@ -103,32 +106,35 @@ export default function CheckoutPage() {
           </section>
         </div>
 
-        <aside className="card h-fit space-y-3 p-5 lg:sticky lg:top-20">
-          <h2 className="text-lg font-semibold">Đơn hàng ({cart.count} sản phẩm)</h2>
+        <aside className="card h-fit space-y-4 p-6 lg:sticky lg:top-32">
+          <h2 className="card-title">Đơn hàng ({cart.count} sản phẩm)</h2>
           <ul className="max-h-72 space-y-3 overflow-y-auto">
             {cart.items.map((it) => (
               <li key={it.variant_id} className="flex gap-3 text-sm">
-                <img src={imageUrl(it.image)} alt="" className="h-14 w-14 rounded object-cover" />
+                <img src={imageUrl(it.image)} alt="" className="h-14 w-14 rounded-lg bg-gray-100 object-cover" />
                 <div className="min-w-0 flex-1">
-                  <p className="line-clamp-1">{it.product_name}</p>
+                  <p className="line-clamp-1 font-display font-semibold uppercase tracking-tight">{it.product_name}</p>
                   <p className="text-xs text-gray-500">{it.color_name} / {it.size} × {it.quantity}</p>
-                  {it.problem && <p className="text-xs text-red-600">{it.problem}</p>}
+                  {it.problem && <p className="text-xs text-red-700">{it.problem}</p>}
                 </div>
-                <span>{formatPrice(it.line_total)}</span>
+                <span className="font-display font-semibold">{formatPrice(it.line_total)}</span>
               </li>
             ))}
           </ul>
-          <div className="space-y-1 border-t border-gray-200 pt-3 text-sm">
-            <div className="flex justify-between"><span>Tạm tính</span><span>{formatPrice(cart.subtotal)}</span></div>
-            <div className="flex justify-between"><span>Phí vận chuyển</span><span>{cart.shipping_fee ? formatPrice(cart.shipping_fee) : 'Miễn phí'}</span></div>
-            <div className="flex justify-between pt-2 text-lg font-bold"><span>Tổng cộng</span><span className="text-red-600">{formatPrice(cart.total)}</span></div>
+          <div className="space-y-2 border-t border-gray-200 pt-4 text-sm">
+            <div className="flex justify-between"><span className="text-gray-600">Tạm tính</span><span className="font-display font-semibold">{formatPrice(cart.subtotal)}</span></div>
+            <div className="flex justify-between"><span className="text-gray-600">Phí vận chuyển</span><span className="font-display font-semibold">{cart.shipping_fee ? formatPrice(cart.shipping_fee) : 'Miễn phí'}</span></div>
+            <div className="flex items-baseline justify-between pt-2">
+              <span className="font-display text-sm font-bold uppercase tracking-wider">Tổng cộng</span>
+              <span className="font-display text-2xl font-bold tracking-tight">{formatPrice(cart.total)}</span>
+            </div>
           </div>
           <Alert>{submit.error}</Alert>
-          {submit.errors.cart && <ul className="list-disc pl-5 text-sm text-red-600">{submit.errors.cart.map((m) => <li key={m}>{m}</li>)}</ul>}
-          <button className="btn-accent w-full py-3" disabled={submit.loading || cart.has_problem || !user.email_verified_at}>
-            {submit.loading ? 'Đang đặt hàng…' : 'Xác nhận đặt hàng'}
+          {submit.errors.cart && <ul className="list-disc pl-5 text-sm text-red-700">{submit.errors.cart.map((m) => <li key={m}>{m}</li>)}</ul>}
+          <button className="btn-accent h-[52px] w-full text-sm" disabled={submit.loading || cart.has_problem || !user.email_verified_at}>
+            <Icon name="lock" className="text-lg" /> {submit.loading ? 'Đang đặt hàng…' : 'Xác nhận đặt hàng'}
           </button>
-          <Link to="/cart" className="block text-center text-sm text-gray-600 hover:underline">← Quay lại giỏ hàng</Link>
+          <Link to="/cart" className="link-more w-full justify-center">← Quay lại giỏ hàng</Link>
         </aside>
       </form>
     </div>

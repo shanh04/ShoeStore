@@ -35,7 +35,7 @@ export default function CustomerDetailPage() {
       <div>
         <Link to="/admin/customers" className="text-sm text-gray-500 hover:underline">← Khách hàng</Link>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold">{c.full_name}</h1>
+          <h1 className="page-title">{c.full_name}</h1>
           {user.role === 'admin' && (
             <button className={c.status === 'active' ? 'btn-danger' : 'btn-primary'} disabled={lock.loading} onClick={toggleLock}>
               {c.status === 'active' ? 'Khóa tài khoản' : 'Mở khóa tài khoản'}
@@ -74,7 +74,7 @@ export default function CustomerDetailPage() {
                 <tbody className="divide-y divide-gray-100">
                   {orders.data.map((o) => (
                     <tr key={o.id}>
-                      <td className="p-2"><Link to={`/admin/orders/${o.id}`} className="text-blue-600 hover:underline">{o.code}</Link></td>
+                      <td className="p-2"><Link to={`/admin/orders/${o.id}`} className="text-brand-600 hover:underline">{o.code}</Link></td>
                       <td className="p-2">{formatDate(o.created_at, false)}</td>
                       <td className="max-w-xs truncate p-2 text-gray-600" title={o.items_text}>{o.items_text}</td>
                       <td className="p-2 text-right">{formatPrice(o.total)}</td>

@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-fixed-dim":"#cbc6bd","on-primary-container":"#858383","primary-fixed":"#e5e2e1","on-primary-fixed-variant":"#474646","tertiary-fixed":"#ffdbd0","inverse-primary":"#c8c6c5","on-secondary-container":"#67645d","surface-variant":"#e1e3e4","surface-container-lowest":"#ffffff","inverse-surface":"#2e3132","on-secondary":"#ffffff","tertiary":"#000000","primary":"#000000","error-container":"#ffdad6","background":"#f8f9fa","on-primary-fixed":"#1c1b1b","primary-container":"#1c1b1b","on-secondary-fixed":"#1d1b16","surface-container":"#edeeef","error":"#ba1a1a","surface-container-highest":"#e1e3e4","on-error-container":"#93000a","surface-tint":"#5f5e5e","on-surface-variant":"#444748","on-tertiary-fixed":"#390c00","on-tertiary-fixed-variant":"#832700","on-primary":"#ffffff","outline":"#747878","surface":"#f8f9fa","secondary-container":"#e8e2d9","tertiary-fixed-dim":"#ffb59d","surface-container-low":"#f3f4f5","surface-dim":"#d9dadb","on-secondary-fixed-variant":"#494640","on-background":"#191c1d","on-surface":"#191c1d","outline-variant":"#c4c7c7","on-error":"#ffffff","surface-container-high":"#e7e8e9","on-tertiary-container":"#e94f0b","tertiary-container":"#390c00","secondary":"#615e57","on-tertiary":"#ffffff","primary-fixed-dim":"#c8c6c5","surface-bright":"#f8f9fa","secondary-fixed":"#e8e2d9","inverse-on-surface":"#f0f1f2"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"margin":"3rem","space-xl":"2.5rem","space-md":"1rem","space-xs":"0.25rem","gutter":"1.5rem","space-sm":"0.5rem","margin-mobile":"1.25rem","space-lg":"1.5rem","gutter-mobile":"1rem"},fontFamily:{"display-hero":["Space Grotesk"],"headline-xl":["Space Grotesk"],"body-sm":["Hanken Grotesk"],"display-hero-mobile":["Space Grotesk"],"headline-xl-mobile":["Space Grotesk"],"body-lg":["Hanken Grotesk"],"headline-sm":["Space Grotesk"],"caption":["Hanken Grotesk"],"body-md":["Hanken Grotesk"],"label-uppercase":["Space Grotesk"],"headline-md":["Space Grotesk"],"headline-lg":["Space Grotesk"],"label-numeric":["Space Grotesk"]},fontSize:{"display-hero":["84px",{"lineHeight":"88px","letterSpacing":"-0.04em","fontWeight":"700"}],"headline-xl":["56px",{"lineHeight":"60px","letterSpacing":"-0.03em","fontWeight":"700"}],"body-sm":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"400"}],"display-hero-mobile":["44px",{"lineHeight":"48px","letterSpacing":"-0.03em","fontWeight":"700"}],"headline-xl-mobile":["32px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["18px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"600"}],"caption":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"body-md":["15px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"400"}],"label-uppercase":["12px",{"lineHeight":"16px","letterSpacing":"0.12em","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"42px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-numeric":["14px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="bg-primary text-on-primary py-space-xs px-margin-mobile lg:px-margin"><div class="max-w-[1440px] mx-auto flex items-center justify-between font-label-uppercase text-label-uppercase tracking-wider"><div class="flex-1 text-center lg:text-left truncate"><span class="inline-block mr-space-xs">⚡</span><span>Free Express Shipping &amp; 30-Day Free Returns on all footwear drops | Use code <span class="text-tertiary-fixed">STEPFIRST</span> for 15% off</span></div><div class="hidden md:flex items-center gap-space-sm pl-space-md shrink-0 text-on-primary-fixed-variant"><span class="text-on-primary text-caption font-caption">REGION / CURRENCY:</span><select class="bg-transparent text-on-primary text-caption font-caption focus:outline-none cursor-pointer py-0 px-1"><option class="text-on-surface bg-surface-container-lowest" value="USD">USD ($)</option><option class="text-on-surface bg-surface-container-lowest" value="EUR">EUR (€)</option><option class="text-on-surface bg-surface-container-lowest" value="VND">VND (đ)</option></select></div></div></div><div class="h-20 max-w-[1440px] mx-auto px-margin-mobile lg:px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-lg shrink-0"><a class="flex items-center gap-space-sm group" data-path="sneakers" href="#"><img alt="STEPUP Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WmvIj4UAIFOcDQeefMKPsJjFcT6iroW4kkbghvRReYjmH_S356vnQ2Uoo6BYN7BDdafL_vgs_YqcT3i42tuZjjwAjKS11AEggZ-webC_IDixUEALSEAcSiqr47LOJauu_9XsyBJD4roBxg_wXTmeXRzl0pc-n5aOC0lxfg0-b8262y1bKKhis7xFj38bFwAM1Qo1ZNWJo4G4-EsDHHfslBE-3AMrYADEbKqI3hkmzUib2wG-ppu2m4MA"/><span class="font-headline-md text-headline-md tracking-tighter text-on-surface uppercase">STEPUP</span></a></div><nav class="hidden xl:flex items-center gap-space-md" data-active-classes="bg-primary-container text-on-primary font-headline-sm"><a aria-current="page" class="transition-colors py-space-xs px-space-sm rounded bg-primary-container text-on-primary font-headline-sm" data-path="sneakers" href="#">Sneakers</a><a class="font-label-uppercase text-label-uppercase text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm rounded" data-path="running" href="#">Running</a><a class="font-label-uppercase text-label-uppercase text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm rounded" data-path="boots" href="#">Boots</a><a class="font-label-uppercase text-label-uppercase text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm rounded" data-path="sandals" href="#">Sandals</a><a class="font-label-uppercase text-label-uppercase text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm rounded flex items-center gap-1.5" data-path="limited-edition" href="#"><span>Limited Edition</span><span class="bg-on-tertiary-container text-on-tertiary text-caption font-caption px-1.5 py-0.5 rounded-full uppercase tracking-widest shadow-[0_0_8px_rgba(233,79,11,0.6)]">Hot</span></a><a class="font-label-uppercase text-label-uppercase text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm rounded" data-path="sale" href="#">Sale</a></nav><div class="flex-1 max-w-md hidden md:block mx-space-sm"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none text-xl">search</span><input class="w-full pl-10 pr-4 py-2.5 bg-surface-container-low rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all duration-200" placeholder="Search by size (EU 38-46), color, style..." type="text"/></div></div><div class="flex items-center gap-space-sm shrink-0"><button class="md:hidden p-2 text-on-surface hover:text-on-surface-variant focus:outline-none"><span class="material-symbols-outlined text-2xl">search</span></button><a class="relative p-2 text-on-surface hover:text-on-surface-variant transition-colors" data-path="wishlist" href="#"><span class="material-symbols-outlined text-2xl">favorite</span><span class="absolute top-1 right-1 w-4 h-4 bg-primary text-on-primary font-caption text-caption rounded-full flex items-center justify-center font-bold">2</span></a><a class="relative p-2 text-on-surface hover:text-on-surface-variant transition-colors" data-path="cart-drawer" href="#"><span class="material-symbols-outlined text-2xl">shopping_bag</span><span class="absolute top-1 right-1 w-4 h-4 bg-on-tertiary-container text-on-tertiary font-caption text-caption rounded-full flex items-center justify-center font-bold">3</span></a><a class="p-1 ml-1 rounded-full hover:ring-2 hover:ring-primary/20 transition-all" data-path="customer-account" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZROKL9oj3p-nzhlpIxuCbWXMDfnkF5X2Ey0NpIJdVWoFY0S8a1yljRG7CVr1z-TCW9e8iXUXa5e5-hjliFg_Vbf-kZPijBqScrTlGQxOyNCTgnjfw52BM9ZkcoHy25WMmc9sL51D1F4213UnhfZGBYJ_NS_Cj_NZJ7XOFqMfGZ6cFl5PQhyaGeaGkbTdzX1DDj4OCWnTudT7loztKDjiMdJ9sJCltHpS3PsQvqfC_uzY5OPk2O1So"/></a></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- HERO SECTION -->
+<section class="relative w-full overflow-hidden bg-surface-container-lowest">
+<!-- Subtle architectural grid lines and ambient glow -->
+<div class="absolute inset-0 pointer-events-none opacity-40">
+<div class="absolute -top-32 right-1/4 w-[500px] h-[500px] rounded-full bg-gradient-to-br from-on-tertiary-container/10 via-tertiary-fixed/20 to-transparent blur-3xl"></div>
+<div class="absolute bottom-0 left-10 w-96 h-96 rounded-full bg-surface-container/60 blur-2xl"></div>
+</div>
+<div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin pt-space-lg pb-space-xl relative z-10">
+<!-- Breadcrumb / Overline Category Stamp -->
+<div class="flex items-center gap-space-sm mb-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-primary text-on-primary font-label-uppercase text-caption tracking-widest uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span>
+          Flagship Drop 04
+        </span>
+<span class="font-label-uppercase text-caption text-on-surface-variant uppercase tracking-wider">Fall / Winter 2025 Propulsion Series</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Hero Text Column -->
+<div class="lg:col-span-6 flex flex-col justify-center">
+<h1 class="font-display-hero text-headline-xl lg:text-display-hero text-primary uppercase tracking-tighter leading-[0.92] mb-space-md">
+            Engineered <br/>
+<span class="text-on-surface-variant">For Comfort.</span><br/>
+            Styled For <br/>
+<span class="text-on-tertiary-container">The Street.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-space-lg leading-relaxed">
+            Introducing the <strong class="text-primary font-headline-sm">Quantum Strider V2</strong>. Featuring kinetic carbon plate propulsion and micro-adaptive knit upper for all-day comfort and street-ready posture.
+          </p>
+<!-- CTAs -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm sm:gap-space-md mb-space-xl">
+<a class="inline-flex items-center justify-center gap-space-sm h-[52px] px-space-lg rounded-lg bg-on-tertiary-container hover:bg-primary text-on-tertiary font-label-uppercase text-label-numeric tracking-wider uppercase transition-all duration-200 shadow-md hover:shadow-xl group" href="#trending-drops">
+<span>Shop Latest Drop</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<button class="inline-flex items-center justify-center gap-space-sm h-[52px] px-space-lg rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-uppercase text-label-numeric tracking-wider uppercase transition-colors" onclick="document.getElementById('size-guide-modal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-lg">view_in_ar</span>
+<span>Find Your Fit (3D Tool)</span>
+</button>
+</div>
+<!-- Micro specs strip -->
+<div class="grid grid-cols-3 gap-space-md py-space-sm border-t-0 bg-surface-container-low/70 rounded-lg p-space-md">
+<div>
+<p class="font-caption text-caption text-on-surface-variant uppercase">Mass Displacement</p>
+<p class="font-headline-sm text-headline-sm text-primary tracking-tight">240 Grams</p>
+</div>
+<div>
+<p class="font-caption text-caption text-on-surface-variant uppercase">Energy Return</p>
+<p class="font-headline-sm text-headline-sm text-on-tertiary-container tracking-tight">+78% K-Rate</p>
+</div>
+<div>
+<p class="font-caption text-caption text-on-surface-variant uppercase">Release Status</p>
+<p class="font-headline-sm text-headline-sm text-primary tracking-tight">500 Pairs</p>
+</div>
+</div>
+</div>
+<!-- Hero Visual Showcase -->
+<div class="lg:col-span-6 relative flex items-center justify-center min-h-[460px] lg:min-h-[580px]">
+<!-- Geometric Background Plate -->
+<div class="absolute inset-4 rounded-xl bg-surface-container-low shadow-[0_4px_30px_rgba(18,18,18,0.03)] flex items-center justify-center overflow-hidden">
+<span class="font-display-hero text-[140px] lg:text-[220px] font-bold text-surface-container-highest/60 select-none tracking-tighter uppercase pointer-events-none">STRIDER</span>
+</div>
+<!-- Floating Main Shoe Image -->
+<div class="relative z-10 w-full max-w-[540px] px-space-md group cursor-pointer transition-transform duration-500 hover:scale-[1.02]">
+<img class="w-full h-auto object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.18)]" data-alt="Editorial product hero photograph of the high-tech STEPUP Quantum Strider V2 sneaker floating dynamically on pure light grey background. Sharp studio lighting highlights electric orange carbon plate accents, textured micro-adaptive dark obsidian engineered knit mesh, aerodynamic sculpted hypercell midsole, and minimal futuristic luxury footwear styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUzooiyS0Iso3fkQunc9B9q3ZqOiOius6fdQkhHgo5PyI65rXHfbQg5kn-PST55TucMeNx-KsAruMoRt8iHrqtP5UK_EroL8O3sg-boX7hKY7l_rYbSdW_xqyPRT7jz3oVOjWeXVWVP7RF1RVxP1V1RPN-qcv6e7tupah9nbX3RrfNI3U2B493guz6SOcVnu2RztotI9XHNMd3uqU_FYcTC7Hfjik2truR-r3Nm7xkrN0CgL3FfU1_"/>
+</div>
+<!-- Floating Metric Badge 1: Weight -->
+<div class="absolute top-10 left-4 lg:left-8 z-20 bg-surface-container-lowest/95 backdrop-blur-md p-space-sm rounded-lg shadow-md flex items-center gap-space-sm hover:translate-y-[-2px] transition-transform">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">fitness_center</span>
+</div>
+<div>
+<p class="font-caption text-caption text-on-surface-variant uppercase">Featherweight</p>
+<p class="font-label-numeric text-label-numeric text-primary font-bold">240g Net Mass</p>
+</div>
+</div>
+<!-- Floating Metric Badge 2: Energy Return -->
+<div class="absolute bottom-8 left-6 lg:left-12 z-20 bg-primary text-on-primary p-space-sm rounded-lg shadow-xl flex items-center gap-space-sm hover:translate-y-[-2px] transition-transform">
+<div class="w-8 h-8 rounded-lg bg-on-tertiary-container text-on-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">bolt</span>
+</div>
+<div>
+<p class="font-caption text-caption text-on-primary-fixed-variant uppercase">Propulsion Index</p>
+<p class="font-label-numeric text-label-numeric text-on-primary font-bold">+78% Kinetic Snap</p>
+</div>
+</div>
+<!-- Floating Metric Badge 3: Scarcity Pill -->
+<div class="absolute top-16 right-4 lg:right-6 z-20 bg-surface-container-lowest/95 backdrop-blur-md px- space-md py-2 px-3 rounded-lg shadow-md flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+<span class="font-label-uppercase text-caption text-error font-bold uppercase tracking-wider">Limited Run • 500 Pairs Worldwide</span>
+</div>
+</div>
+</div>
+<!-- Trust Badges Bar -->
+<div class="mt-space-xl pt-space-lg bg-surface-container-low rounded-xl px-space-lg py-space-md grid grid-cols-1 md:grid-cols-3 gap-gutter items-center">
+<div class="flex items-center gap-space-md justify-start md:justify-center">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-xl">verified</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary uppercase">100% Verified Authentic</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dual-scan cryptographic NFC chip built in every left tongue</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md justify-start md:justify-center">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-xl">eco</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary uppercase">Carbon-Neutral Shipping</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Plastic-free recyclable molded pulp box, zero net flight emissions</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md justify-start md:justify-center">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-xl">stars</span>
+</div>
+<div>
+<div class="flex items-center gap-1">
+<span class="font-headline-sm text-headline-sm text-primary uppercase">4.9 / 5.0 Rating</span>
+<span class="text-on-tertiary-container font-caption text-caption">★★★★★</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">From 12,400+ verified athletic runners &amp; collectors</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE CATEGORY SELECTOR -->
+<section class="w-full py-space-xl bg-background">
+<div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg">
+<div>
+<div class="flex items-center gap-2 mb-space-xs">
+<span class="font-label-uppercase text-caption text-on-tertiary-container uppercase tracking-widest">Discipline Matrix</span>
+<span class="w-8 h-[2px] bg-on-tertiary-container"></span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase tracking-tight">Curated Collections</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Browse by engineered silhouette, material weight &amp; environmental discipline.</p>
+</div>
+<div class="mt-space-md md:mt-0 flex items-center gap-space-xs">
+<button class="w-10 h-10 rounded-lg bg-surface-container-lowest hover:bg-primary hover:text-on-primary text-primary flex items-center justify-center transition-colors shadow-sm" id="cat-prev-btn">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container-lowest hover:bg-primary hover:text-on-primary text-primary flex items-center justify-center transition-colors shadow-sm" id="cat-next-btn">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Category 5-Card Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Cat 1 -->
+<a class="group relative rounded-xl overflow-hidden bg-surface-container-lowest p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[360px] hover:-translate-y-1" href="#">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-on-tertiary-container font-bold tracking-widest uppercase">28 Models</span>
+<span class="w-7 h-7 rounded-full bg-surface-container group-hover:bg-primary group-hover:text-on-primary flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">arrow_outward</span>
+</span>
+</div>
+<div class="my-space-md flex items-center justify-center h-44 overflow-hidden rounded-lg bg-surface-container-low group-hover:bg-surface-container-high transition-colors">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Modern ultra-lightweight performance road running shoe with aerodynamic profile and carbon fiber plate accents on minimalist clean grey studio surface, commercial product lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA29PIoq7zhwZ1fVxgQWab2jV-2UQI-CGFvNfQq7wolPNIx19gdA_4GuZrN0R4lLhhtJUNjEJkJTfkITup2NMW0SoBCEGycWadrKxm-edm3L2wEmeIfrBBJaC2KTX_ms82r2zSQlNJ4IbNtb2pvMqE1RBSWRrO0SjfSbybKc1ycNUto1v-mcDxnRPHwTw18stwj1EjA-IyUVOvBhQwUfZ7KvwEoKKL2rRhXXREJaxNsBLqFmjbvBWjW"/>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary uppercase group-hover:text-on-tertiary-container transition-colors">Performance Sneakers</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Road &amp; Track, Responsive Carbon</p>
+</div>
+</a>
+<!-- Cat 2 -->
+<a class="group relative rounded-xl overflow-hidden bg-surface-container-lowest p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[360px] hover:-translate-y-1" href="#">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-secondary font-bold tracking-widest uppercase">14 Models</span>
+<span class="w-7 h-7 rounded-full bg-surface-container group-hover:bg-primary group-hover:text-on-primary flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">arrow_outward</span>
+</span>
+</div>
+<div class="my-space-md flex items-center justify-center h-44 overflow-hidden rounded-lg bg-surface-container-low group-hover:bg-surface-container-high transition-colors">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Luxury handcrafted Italian leather casual slip-on loafer in deep mocha brown, elegant modern silhouette on neutral stone plinth, studio fashion lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWQLg3TFWdxfU02xy4RlasiIsWyuajAB2tf2sc8cG3Ajr9uLYU52d2-EZGKxZjHIZmzPuPPFyVzBvYxh0JdWjVtp3cgsvqnOuu-CrS8i3axfkvakk7TlJGEMc_ODLNMF7TVKtmhszpCifufE4BeRKkJcIVYU5VagiO6eJ9uj0GI9wZU2GnVNrcyb9g2qFytjpMfVoUSnHVuuEtwylupQYIe6O3NLmId9J335eXo9omFfgj2QP6DRkh"/>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary uppercase group-hover:text-on-tertiary-container transition-colors">Casual Loafers</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Minimalist Slip-on, Italian Calf</p>
+</div>
+</a>
+<!-- Cat 3 -->
+<a class="group relative rounded-xl overflow-hidden bg-surface-container-lowest p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[360px] hover:-translate-y-1" href="#">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-secondary font-bold tracking-widest uppercase">19 Models</span>
+<span class="w-7 h-7 rounded-full bg-surface-container group-hover:bg-primary group-hover:text-on-primary flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">arrow_outward</span>
+</span>
+</div>
+<div class="my-space-md flex items-center justify-center h-44 overflow-hidden rounded-lg bg-surface-container-low group-hover:bg-surface-container-high transition-colors">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Tactical weatherproof Chelsea leather combat hybrid boot in matte black full-grain leather with rugged lug outsole, studio product photo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsZ8eoM_X0JVrXED2EBhkh0XpAh97xLvnOLjc1FH03XmOF78aUlpK1eCgUrZjgGWQsL0FvHPbWMH19Gl-_B_7XWi4Bb5aXKnufQyNRkYRyip_fH6TUtocx0ncqUzyya-MBkHKalKAGGNNB3sFU6AYrWjEkgWS2oahkVOiGOSxNy-VRVqqKx4Zmv50OkA8pa9WA4gflHalLahDjUpSYBWSmLgWwLwJd0p9VfZesHwjTlBc-06NrZ6Am"/>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary uppercase group-hover:text-on-tertiary-container transition-colors">Leather Boots</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Weatherproof Combat &amp; Chelsea</p>
+</div>
+</a>
+<!-- Cat 4 -->
+<a class="group relative rounded-xl overflow-hidden bg-surface-container-lowest p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[360px] hover:-translate-y-1" href="#">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-secondary font-bold tracking-widest uppercase">12 Models</span>
+<span class="w-7 h-7 rounded-full bg-surface-container group-hover:bg-primary group-hover:text-on-primary flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">arrow_outward</span>
+</span>
+</div>
+<div class="my-space-md flex items-center justify-center h-44 overflow-hidden rounded-lg bg-surface-container-low group-hover:bg-surface-container-high transition-colors">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Architectural black sculptural high heel pump with engineered ergonomic biomechanical arch support and patent leather finish, minimalist high-end editorial display." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpnef_5lgHTPQWwfRkxyAErwlLNika252t9KsalNaWuFS2J-U9RHt5pUaVyr5Zp8ONYiNmZXtCGga1Wh7tp-eTx25R4Je4BjI1r6U16Cch_HxoitZn_tm_j63LcSRgRIeZ7Lr-LefvT5jWQqcS7WX5HLSJ9J27Mu5B4stEhwb-8i_qzYflkkrGOfeJwbfKVpQLxsnnGBBQenfJYIPPK6MvHBKzPwQPS2sSk8UX9bLt8USL3wqQ3GbB"/>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary uppercase group-hover:text-on-tertiary-container transition-colors">High Heels &amp; Pumps</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ergonomic Arch, Gala Ready</p>
+</div>
+</a>
+<!-- Cat 5 -->
+<a class="group relative rounded-xl overflow-hidden bg-surface-container-lowest p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[360px] hover:-translate-y-1" href="#">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-on-tertiary-container font-bold tracking-widest uppercase">16 Models</span>
+<span class="w-7 h-7 rounded-full bg-surface-container group-hover:bg-primary group-hover:text-on-primary flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">arrow_outward</span>
+</span>
+</div>
+<div class="my-space-md flex items-center justify-center h-44 overflow-hidden rounded-lg bg-surface-container-low group-hover:bg-surface-container-high transition-colors">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High-density post-run recovery slide sandal in warm bone white sculpted EVA foam with ergonomic deep footbed and architectural minimal brutalist profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpD_Pr7WWkQRgAN9dJheewHhhdQIUS0kW1BE3TX7IZtZilBD3oq-BC9lzAcQWlAh1siPk1aWqUC4Soi4_v49tz5jXQat7yB-aLq3FLkeFfcDmfsefuy8ZbkR7cPnl0a0Z_GULcqI5d2ldhfTLbd2l8xyqA2LJugeF9aOszIK9pMWb32Z3AoALapFFxiHpCihUuWTTxlN_r44eYVZsRO7xMO1nCUv-5H_8rhSPFoswxOSXNdCKHW39j"/>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary uppercase group-hover:text-on-tertiary-container transition-colors">Everyday Sandals</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Recovery Slides &amp; Molded Foam</p>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- PRODUCT GRID: TRENDING FOOTWEAR -->
+<section class="w-full py-space-xl bg-surface-container-low" id="trending-drops">
+<div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
+<!-- Section Header & Dynamic Filter Toolbar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md mb-space-lg">
+<div>
+<div class="flex items-center gap-2 mb-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container"></span>
+<p class="font-label-uppercase text-caption text-on-surface-variant uppercase tracking-widest">Inventory Synchronized Live</p>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase tracking-tight">Trending Footwear</h2>
+</div>
+<!-- Filter Chips + Size Quick Filter Dropdown -->
+<div class="flex flex-wrap items-center gap-space-xs sm:gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary font-label-uppercase text-caption uppercase tracking-wider transition-colors">
+            All Drops (42)
+          </button>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant font-label-uppercase text-caption uppercase tracking-wider transition-colors">
+            Running
+          </button>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant font-label-uppercase text-caption uppercase tracking-wider transition-colors">
+            Retro Streetwear
+          </button>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant font-label-uppercase text-caption uppercase tracking-wider transition-colors">
+            Collabs
+          </button>
+<!-- Size Quick Pill Dropdown -->
+<div class="relative inline-block">
+<select class="appearance-none pl-3 pr-8 py-2 rounded-lg bg-secondary-container text-on-secondary-fixed font-label-uppercase text-caption uppercase tracking-wider focus:outline-none cursor-pointer font-bold">
+<option selected="" value="EU 42">Size: EU 42 (Selected)</option>
+<option value="EU 38">Size: EU 38</option>
+<option value="EU 39">Size: EU 39</option>
+<option value="EU 40">Size: EU 40</option>
+<option value="EU 41">Size: EU 41</option>
+<option value="EU 43">Size: EU 43</option>
+<option value="EU 44">Size: EU 44</option>
+<option value="EU 45">Size: EU 45</option>
+<option value="EU 46">Size: EU 46</option>
+</select>
+<span class="material-symbols-outlined text-sm absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-on-secondary-fixed">expand_more</span>
+</div>
+</div>
+</div>
+<!-- 4-Column Product Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- CARD 1 -->
+<div class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
+<div>
+<!-- Image Frame with Badges -->
+<div class="relative w-full aspect-square bg-surface-container-low rounded-lg overflow-hidden flex items-center justify-center mb-space-md p-space-sm">
+<span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded bg-primary text-on-primary font-label-uppercase text-caption uppercase tracking-wider">
+                New Release
+              </span>
+<button class="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm text-primary hover:text-error flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="STEPUP Apex Proto 01 performance running shoe in Onyx Black colorway with electric volt accents, isolated studio product shot with carbon plate sole visible." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkQocSnH72Oaep8xh-IAW9K-Pju6I0D49jGKaCdYPA-pUPIJ8d-EYxsCoc0A2bBrcRfcKW4putPdiMm6vGC7J5IO8eKtBynJ-ZuTlxcsH7giJFFojVhIGHa3ZTG4I93gazzj2GHTM6L3n2mGBadZcqZyT4tf4x78rlms-bYLlx_v8ktnYIQMpgUGVnz77K03b43BlrVjlXOIivAvfquFHKaVYLNnXmZd1GnaZrwGEim_GAqe9ftAzG"/>
+<!-- Hover Perspective Switcher Pill -->
+<div class="absolute bottom-2 inset-x-2 hidden group-hover:flex items-center justify-center gap-1 bg-surface-container-lowest/90 backdrop-blur-md py-1 rounded text-caption font-label-uppercase text-[10px] text-primary">
+<span class="px-1.5 py-0.5 bg-primary text-on-primary rounded">Side</span>
+<span class="px-1.5 py-0.5 hover:bg-surface-container rounded cursor-pointer">Top</span>
+<span class="px-1.5 py-0.5 hover:bg-surface-container rounded cursor-pointer">On-Feet</span>
+</div>
+</div>
+<!-- Header Info -->
+<div class="flex items-start justify-between gap-2 mb-1">
+<h3 class="font-headline-sm text-headline-sm text-primary uppercase tracking-tight">Apex Proto 01</h3>
+<span class="font-label-numeric text-headline-sm text-primary font-bold">$220</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Performance Runner / Speed Series</p>
+<!-- Color Swatches -->
+<div class="flex items-center gap-1.5 mb-space-sm">
+<span class="text-caption font-caption text-on-surface-variant mr-1">3 Colors:</span>
+<button class="w-3.5 h-3.5 rounded-full bg-primary ring-2 ring-primary ring-offset-1" title="Onyx Black"></button>
+<button class="w-3.5 h-3.5 rounded-full bg-surface-container-highest" title="Glacier White"></button>
+<button class="w-3.5 h-3.5 rounded-full bg-on-tertiary-container" title="Volt Orange"></button>
+</div>
+<!-- Size Selector Pills -->
+<div class="mb-space-md">
+<p class="font-caption text-caption text-on-surface-variant uppercase mb-1">Available EU Sizes:</p>
+<div class="flex flex-wrap gap-1">
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">40</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">41</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-primary text-on-primary font-bold">42</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">43</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">44</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">45</span>
+</div>
+</div>
+</div>
+<!-- Quick Action Button -->
+<button class="w-full h-11 rounded-lg bg-primary hover:bg-on-tertiary-container text-on-primary font-label-uppercase text-caption uppercase tracking-wider flex items-center justify-center gap-2 transition-colors duration-200">
+<span class="material-symbols-outlined text-base">shopping_bag</span>
+<span>Quick Add</span>
+</button>
+</div>
+<!-- CARD 2 -->
+<div class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
+<div>
+<div class="relative w-full aspect-square bg-surface-container-low rounded-lg overflow-hidden flex items-center justify-center mb-space-md p-space-sm">
+<span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded bg-on-tertiary-container text-on-tertiary font-label-uppercase text-caption uppercase tracking-wider">
+                Best Seller
+              </span>
+<button class="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm text-primary hover:text-error flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="STEPUP AeroGlide Knit Luxe streetwear sneaker in warm sand beige knit texture with sculpted architectural thick white outsole on light background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxpBP_Ize6MlEebQ-4HZ57ATaIJqbrpIwXbyGB2gw34jheWJsiP2V_AJypFPk5KbV-_5o2zITfa17zf4RzniKKRVpYQIs5z-_cY6jtatWJ1HDxmzFJbnruOpbfXrV0CgVhmd011jYdJOBZMT6O_F3cGJ8AkifgdD4qSO0E5NpDDcOOIrcPWU_QT5yLD7flTQcoFXkz6hSyDyt8wpfyjdj_2xsmsd1GqMX8O2Ayl2HwG9G_g-LOU4K8"/>
+</div>
+<div class="flex items-start justify-between gap-2 mb-1">
+<h3 class="font-headline-sm text-headline-sm text-primary uppercase tracking-tight">AeroGlide Knit Luxe</h3>
+<span class="font-label-numeric text-headline-sm text-primary font-bold">$185</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Streetwear Sneaker / Adaptive Fit</p>
+<div class="flex items-center gap-1.5 mb-space-sm">
+<span class="text-caption font-caption text-on-surface-variant mr-1">3 Colors:</span>
+<button class="w-3.5 h-3.5 rounded-full bg-secondary-fixed ring-2 ring-primary ring-offset-1" title="Sand Beige"></button>
+<button class="w-3.5 h-3.5 rounded-full bg-secondary" title="Slate Grey"></button>
+<button class="w-3.5 h-3.5 rounded-full bg-surface-tint" title="Forest Green"></button>
+</div>
+<div class="mb-space-md">
+<p class="font-caption text-caption text-on-surface-variant uppercase mb-1">Available EU Sizes:</p>
+<div class="flex flex-wrap gap-1">
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">38</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">39</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">40</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">41</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-primary text-on-primary font-bold">42</span>
+</div>
+</div>
+</div>
+<button class="w-full h-11 rounded-lg bg-primary hover:bg-on-tertiary-container text-on-primary font-label-uppercase text-caption uppercase tracking-wider flex items-center justify-center gap-2 transition-colors duration-200">
+<span class="material-symbols-outlined text-base">shopping_bag</span>
+<span>Quick Add</span>
+</button>
+</div>
+<!-- CARD 3 -->
+<div class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
+<div>
+<div class="relative w-full aspect-square bg-surface-container-low rounded-lg overflow-hidden flex items-center justify-center mb-space-md p-space-sm">
+<span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded bg-surface-container text-primary font-label-uppercase text-caption uppercase tracking-wider font-bold">
+                Waterproof
+              </span>
+<button class="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm text-primary hover:text-error flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="STEPUP Vanguard Chelsea Hybrid boot in dark espresso oiled leather with aggressive modern lug sole, studio product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnGXDYRO8AdEhPnt2xAMyIy3xlNtLy8KkrXt-EEkIrZthq78_vAjD1diGzbO75FezZou9l7dMP960aPsEnQaBZ87-92p_M5z39NfEVRy6EVw2pvhmgaSjuAi5Mf7o9vAJ8fQVBNEM1sQIIm55RvxMpsuNEoC3CHXN3xMfg7EPm8zIeiFeHtgzlTKvRXnXWMqvlCAltaFVJN-YMjsN5EemlZOD2XgLmneklhk5a152rDkyK8G09aNuN"/>
+</div>
+<div class="flex items-start justify-between gap-2 mb-1">
+<h3 class="font-headline-sm text-headline-sm text-primary uppercase tracking-tight">Vanguard Chelsea</h3>
+<span class="font-label-numeric text-headline-sm text-primary font-bold">$260</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Water-resistant Boot / Urban Utility</p>
+<div class="flex items-center gap-1.5 mb-space-sm">
+<span class="text-caption font-caption text-on-surface-variant mr-1">2 Colors:</span>
+<button class="w-3.5 h-3.5 rounded-full bg-[#4A3728] ring-2 ring-primary ring-offset-1" title="Espresso Leather"></button>
+<button class="w-3.5 h-3.5 rounded-full bg-primary" title="Matte Black"></button>
+</div>
+<div class="mb-space-md">
+<p class="font-caption text-caption text-on-surface-variant uppercase mb-1">Available EU Sizes:</p>
+<div class="flex flex-wrap gap-1">
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">41</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-primary text-on-primary font-bold">42</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">43</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">44</span>
+</div>
+</div>
+</div>
+<button class="w-full h-11 rounded-lg bg-primary hover:bg-on-tertiary-container text-on-primary font-label-uppercase text-caption uppercase tracking-wider flex items-center justify-center gap-2 transition-colors duration-200">
+<span class="material-symbols-outlined text-base">shopping_bag</span>
+<span>Quick Add</span>
+</button>
+</div>
+<!-- CARD 4 -->
+<div class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
+<div>
+<div class="relative w-full aspect-square bg-surface-container-low rounded-lg overflow-hidden flex items-center justify-center mb-space-md p-space-sm">
+<span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded bg-error text-on-error font-label-uppercase text-caption uppercase tracking-wider">
+                Low Stock (9 Left)
+              </span>
+<button class="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm text-primary hover:text-error flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="STEPUP Pulse React Slip-On urban recovery footwear in bone white molded aesthetic with neon cyber accents and anatomical arch support, clean studio backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwVBSfa-Kj5MiGYJa0atXGMba40g3PJ_W2WbbDDKin4xRi5CXb2M48lRw5vSsL87uQ4deQZ6mRtT8_wIWlnkmt_2S4zmdz8vFk4zF9j8E4-ElPg-CBw8uf2M8x7IFuD_CORQPBLmEb9FEM-cVejJCkKQB5vPtziX340wnvgib4n19c1eYAJbFofpZL61lirv5onCYms1VIxRskdR3Z-HQmU2mDsUXsaE4drqBTCy59NqGOnVsraH-q"/>
+</div>
+<div class="flex items-start justify-between gap-2 mb-1">
+<h3 class="font-headline-sm text-headline-sm text-primary uppercase tracking-tight">Pulse React Slip-On</h3>
+<span class="font-label-numeric text-headline-sm text-primary font-bold">$140</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Urban Recovery / Post-Workout Foam</p>
+<div class="flex items-center gap-1.5 mb-space-sm">
+<span class="text-caption font-caption text-on-surface-variant mr-1">2 Colors:</span>
+<button class="w-3.5 h-3.5 rounded-full bg-surface-container-highest ring-2 ring-primary ring-offset-1" title="Bone White"></button>
+<button class="w-3.5 h-3.5 rounded-full bg-[#39FF14]" title="Neon Cyber"></button>
+</div>
+<div class="mb-space-md">
+<p class="font-caption text-caption text-on-surface-variant uppercase mb-1">Available EU Sizes:</p>
+<div class="flex flex-wrap gap-1">
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">38</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">39</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">40</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">41</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-primary text-on-primary font-bold">42</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">43</span>
+<span class="px-1.5 py-1 rounded text-caption font-label-numeric bg-surface-container text-on-surface">44</span>
+</div>
+</div>
+</div>
+<button class="w-full h-11 rounded-lg bg-primary hover:bg-on-tertiary-container text-on-primary font-label-uppercase text-caption uppercase tracking-wider flex items-center justify-center gap-2 transition-colors duration-200">
+<span class="material-symbols-outlined text-base">shopping_bag</span>
+<span>Quick Add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- FEATURE HIGHLIGHT / TECH & COMFORT SECTION (SOLE ARCHITECTURE) -->
+<section class="w-full py-space-xl bg-surface-container-lowest relative overflow-hidden">
+<div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
+<div class="text-center max-w-3xl mx-auto mb-space-xl">
+<span class="font-label-uppercase text-caption text-on-tertiary-container tracking-widest uppercase">Laboratory Biomechanics</span>
+<h2 class="font-headline-lg text-headline-lg lg:text-headline-xl text-primary uppercase tracking-tight mt-1 mb-space-xs">
+          Anatomy of Kinetic Comfort
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Inside The Apex Sole: Four architectural layers meticulously calibrated to eliminate foot fatigue across marathon distances and all-day city pavements.
+        </p>
+</div>
+<!-- Exploded Diagram Interactive Area -->
+<div class="relative bg-surface-container-low rounded-xl p-space-md lg:p-space-xl overflow-hidden shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center min-h-[500px]">
+<!-- Central Cutaway Graphic Showcase -->
+<div class="lg:col-span-8 relative flex items-center justify-center p-space-sm">
+<div class="relative w-full max-w-[620px]">
+<!-- Sneaker Technical Cutaway Render -->
+<img class="w-full h-auto object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.12)]" data-alt="Technical exploded diagram cutaway illustration of a high-performance running sneaker sole architecture showing hypercell dual-density foam layer, kinetic carbon fiber stabilizer plate, aeroknit breathable upper, and enduragrip lug outsole on clean blueprint style studio backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_t6_DZVGYUJAAJbiSUINYGv4kAudcGLGsyBoxewFUUIHt4S2r6akfCgGOE2YhcWN0RczqL5FVHDA8AG60NvXs_vzDuyuXfa2AIXcbRM04PAUYh60BwPHal2H-poJ9dDhZfrVx2jl9QlcPpWh7oOA_hx9qgdx8PzDZIMZCMRRHEWM-_BSDy7LS6nrL5OG_NqrUZrfEaj5DdLKNWdPelUN4tJPHYhiwY1dGnDgmuj62MpRyQK4jMDAT"/>
+<!-- Hotspot 1 (Forefoot Upper) -->
+<div class="absolute top-[28%] left-[22%] group cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-on-tertiary-container text-on-tertiary flex items-center justify-center font-label-numeric text-xs font-bold shadow-lg ring-4 ring-on-tertiary-container/30 animate-bounce">
+                  01
+                </div>
+<!-- Tooltip Popup -->
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-primary text-on-primary rounded-lg text-caption opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl z-30">
+<span class="font-bold uppercase block text-on-tertiary-container">AeroKnit™ Upper</span>
+                  360° micro-pores regulate internal foot climate below 24°C.
+                </div>
+</div>
+<!-- Hotspot 2 (Midfoot Carbon) -->
+<div class="absolute top-[52%] left-[48%] group cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-numeric text-xs font-bold shadow-lg ring-4 ring-primary/20">
+                  02
+                </div>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-primary text-on-primary rounded-lg text-caption opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl z-30">
+<span class="font-bold uppercase block text-on-tertiary-container">Kinetic Carbon Stabilizer</span>
+                  Eliminates foot rollover and returns 78% energy with zero flex loss.
+                </div>
+</div>
+<!-- Hotspot 3 (Heel Foam) -->
+<div class="absolute top-[48%] right-[18%] group cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-numeric text-xs font-bold shadow-lg ring-4 ring-primary/20">
+                  03
+                </div>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-primary text-on-primary rounded-lg text-caption opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl z-30">
+<span class="font-bold uppercase block text-on-tertiary-container">HyperCell™ Foam</span>
+                  Supercritical nitrogen-infused nitrogen bead dampening.
+                </div>
+</div>
+<!-- Hotspot 4 (Outsole Base) -->
+<div class="absolute bottom-[16%] left-[40%] group cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-numeric text-xs font-bold shadow-lg ring-4 ring-primary/20">
+                  04
+                </div>
+<div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 p-3 bg-primary text-on-primary rounded-lg text-caption opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl z-30">
+<span class="font-bold uppercase block text-on-tertiary-container">EnduraGrip™ Rubber</span>
+                  Wet asphalt friction coefficient improved by +42%.
+                </div>
+</div>
+</div>
+</div>
+<!-- Technical Explanatory Cards Column -->
+<div class="lg:col-span-4 space-y-space-sm">
+<!-- Point 1 -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest hover:bg-surface-container transition-colors shadow-sm">
+<div class="flex items-center gap-space-sm mb-1">
+<span class="font-label-numeric text-caption font-bold text-on-tertiary-container">01</span>
+<h4 class="font-headline-sm text-headline-sm text-primary uppercase">AeroKnit™ Breathable Mesh</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                360-degree thermal venting channels prevent moisture and heat buildup during extended 10,000+ step urban wear.
+              </p>
+</div>
+<!-- Point 2 -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest hover:bg-surface-container transition-colors shadow-sm border-l-4 border-on-tertiary-container">
+<div class="flex items-center gap-space-sm mb-1">
+<span class="font-label-numeric text-caption font-bold text-on-tertiary-container">02</span>
+<h4 class="font-headline-sm text-headline-sm text-primary uppercase">Kinetic Carbon Stabilizer</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                High torsional rigidity for natural arch posture and explosive energy transfer that pushes you into your next gait cycle.
+              </p>
+</div>
+<!-- Point 3 -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest hover:bg-surface-container transition-colors shadow-sm">
+<div class="flex items-center gap-space-sm mb-1">
+<span class="font-label-numeric text-caption font-bold text-on-tertiary-container">03</span>
+<h4 class="font-headline-sm text-headline-sm text-primary uppercase">HyperCell™ Dual-Density Foam</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Dampens ground shock by 65% on concrete impact, preventing joint strain and lumbar fatigue during high-impact loading.
+              </p>
+</div>
+<!-- Point 4 -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest hover:bg-surface-container transition-colors shadow-sm">
+<div class="flex items-center gap-space-sm mb-1">
+<span class="font-label-numeric text-caption font-bold text-on-tertiary-container">04</span>
+<h4 class="font-headline-sm text-headline-sm text-primary uppercase">EnduraGrip™ Rubber Outsole</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Geodesic multi-directional lug pattern designed specifically for grip on rain-slicked city stone and wet asphalt.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE SIZE & FIT GUIDE BANNER -->
+<section class="w-full py-space-xl bg-background">
+<div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
+<div class="relative bg-primary text-on-primary rounded-xl overflow-hidden p-space-lg lg:p-space-xl shadow-xl">
+<!-- Ambient Background Glow -->
+<div class="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-on-tertiary-container/30 blur-3xl pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center relative z-10">
+<div class="lg:col-span-7">
+<span class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container/20 text-on-tertiary-container font-label-uppercase text-caption tracking-widest uppercase mb-space-sm">
+<span class="material-symbols-outlined text-sm">straighten</span>
+              Zero-Risk Sizing Guarantee
+            </span>
+<h2 class="font-headline-lg text-headline-lg lg:text-headline-xl text-on-primary uppercase tracking-tight mb-space-sm leading-tight">
+              Never Guess Your <br class="hidden sm:inline"/>Shoe Size Again.
+            </h2>
+<p class="font-body-lg text-body-lg text-inverse-primary max-w-xl mb-space-lg">
+              STEPUP introduces smartphone-assisted 3D volumetric photogrammetry. Measure foot length, instep arch height, and ball width down to 0.4 millimeters.
+            </p>
+<!-- 3 Feature Steps -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md mb-space-lg">
+<div class="bg-surface-container-highest/10 p-space-sm rounded-lg backdrop-blur-sm">
+<span class="font-label-numeric text-headline-sm text-on-tertiary-container font-bold block mb-1">01</span>
+<p class="font-headline-sm text-caption text-on-primary uppercase mb-0.5">30-Second Scan</p>
+<p class="font-body-sm text-[12px] text-inverse-primary leading-tight">Aim smartphone camera at bare feet over standard A4 paper.</p>
+</div>
+<div class="bg-surface-container-highest/10 p-space-sm rounded-lg backdrop-blur-sm">
+<span class="font-label-numeric text-headline-sm text-on-tertiary-container font-bold block mb-1">02</span>
+<p class="font-headline-sm text-caption text-on-primary uppercase mb-0.5">Millimetric Matrix</p>
+<p class="font-body-sm text-[12px] text-inverse-primary leading-tight">Computes precise instep volume and recommends exact size per silhouette.</p>
+</div>
+<div class="bg-surface-container-highest/10 p-space-sm rounded-lg backdrop-blur-sm">
+<span class="font-label-numeric text-headline-sm text-on-tertiary-container font-bold block mb-1">03</span>
+<p class="font-headline-sm text-caption text-on-primary uppercase mb-0.5">100% Free Exchanges</p>
+<p class="font-body-sm text-[12px] text-inverse-primary leading-tight">If it doesn't lock in like a tailored glove, swap free within 30 days.</p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="h-12 px-space-lg rounded-lg bg-on-tertiary-container hover:bg-surface-container-lowest hover:text-primary text-on-tertiary font-label-uppercase text-caption tracking-wider uppercase transition-colors flex items-center gap-2" onclick="document.getElementById('size-guide-modal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-base">center_focus_strong</span>
+<span>Launch 3D Fit Assistant</span>
+</button>
+<button class="h-12 px-space-md rounded-lg bg-surface-container/20 hover:bg-surface-container/30 text-on-primary font-label-uppercase text-caption tracking-wider uppercase transition-colors" onclick="document.getElementById('size-guide-modal').classList.remove('hidden')">
+                Open Conversion Chart (EU / US / UK / CM)
+              </button>
+</div>
+</div>
+<!-- Visual Graphic Scanner Simulator -->
+<div class="lg:col-span-5 flex items-center justify-center">
+<div class="relative w-full max-w-sm aspect-[4/5] bg-surface-container/10 rounded-xl overflow-hidden p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between z-10">
+<span class="font-label-numeric text-caption text-on-tertiary-container tracking-widest font-bold">LIDAR CALIBRATION: ACTIVE</span>
+<span class="material-symbols-outlined text-on-tertiary-container text-lg">sensors</span>
+</div>
+<!-- Foot Graphic / Scanner Reticle -->
+<div class="relative my-auto flex items-center justify-center">
+<div class="w-48 h-64 rounded-full bg-on-tertiary-container/10 flex items-center justify-center relative overflow-hidden">
+<!-- Laser sweep line -->
+<div class="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-on-tertiary-container to-transparent animate-pulse top-1/2"></div>
+<span class="material-symbols-outlined text-[100px] text-inverse-primary/60">footprint</span>
+</div>
+<!-- Measurement Overlay Tags -->
+<span class="absolute top-4 right-2 font-label-numeric text-[11px] bg-primary/80 px-2 py-0.5 rounded text-on-primary">Length: 268.4mm</span>
+<span class="absolute bottom-6 left-2 font-label-numeric text-[11px] bg-primary/80 px-2 py-0.5 rounded text-on-primary">Width: E (Standard Wide)</span>
+</div>
+<!-- Recommendation badge -->
+<div class="bg-surface-container-lowest text-primary p-space-sm rounded-lg flex items-center justify-between z-10 shadow-lg">
+<div>
+<p class="font-caption text-[11px] text-on-surface-variant uppercase">Recommended Fit</p>
+<p class="font-headline-sm text-headline-sm uppercase font-bold text-primary">EU 42.5 / US Men 9.0</p>
+</div>
+<span class="material-symbols-outlined text-on-tertiary-container text-2xl">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CUSTOMER REVIEWS & ON-FEET LOOKBOOK (#StepUpClub) -->
+<section class="w-full py-space-xl bg-surface-container-low">
+<div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg">
+<div>
+<span class="font-label-uppercase text-caption text-on-tertiary-container uppercase tracking-widest">Global Community In Motion</span>
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase tracking-tight mt-1">Street Seen — #StepUpClub</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Real athletes, creators and collectors styling STEPUP silhouettes across Tokyo, Berlin, and New York.</p>
+</div>
+<a class="mt-space-md md:mt-0 inline-flex items-center gap-1 font-label-uppercase text-caption uppercase tracking-wider text-primary hover:text-on-tertiary-container transition-colors font-bold" href="#">
+<span>View All 1,840+ Lookbook Photos</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Masonry-style Interactive Lookbook Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mb-space-xl">
+<!-- Lookbook 1 -->
+<div class="relative rounded-xl overflow-hidden group shadow-sm hover:shadow-xl transition-all duration-300 min-h-[460px] flex flex-col justify-end p-space-md bg-surface-container">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Editorial streetwear lifestyle shot of athletic male on urban Tokyo crosswalk wearing monochrome technical cargo trousers and STEPUP Apex Proto 01 sneakers with electric orange soles, candid street fashion photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsmZbVclRp4z8915KpA7Q3eqijdCTu06M5Wl59pYPRfoVKLXrM67z6i5AQNw6h45hrNtJKl_zn4d9KIIvBcd2Iob2OFOCwDOzziKq_sxJ9qLq8Re2Z8xjDKX2WWw_4_xNFew_cNLTdc4tuZTqNdfFRW49DgVSnR2Kqn7PVX_07wrOUEpKTCxqKLjFfeVdqSsb41uxZrhuJGLqto5gjRmpK2RPRwLnISgBvJvLo3Qh2cIiVD6qkUViT"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent"></div>
+<!-- Interactive Pin Hotspot -->
+<div class="relative z-10">
+<!-- Product Tag Card -->
+<div class="bg-surface-container-lowest/95 backdrop-blur-md p-space-sm rounded-lg mb-space-sm flex items-center justify-between shadow-md">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<div>
+<p class="font-headline-sm text-caption text-primary uppercase font-bold">Apex Proto 01 • Onyx</p>
+<p class="font-label-numeric text-caption text-on-surface-variant">$220 USD</p>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded bg-primary hover:bg-on-tertiary-container text-on-primary font-label-uppercase text-[11px] uppercase tracking-wider transition-colors">
+                Shop
+              </button>
+</div>
+<!-- Review excerpt -->
+<p class="font-body-sm text-body-sm text-surface-container-lowest/90 italic mb-1">
+              "The most comfortable sole I've owned after 10 hours on concrete pavement in Shibuya."
+            </p>
+<p class="font-caption text-caption text-secondary-container uppercase tracking-wider">
+              — Marcus T. • Verified Collector, Tokyo
+            </p>
+</div>
+</div>
+<!-- Lookbook 2 -->
+<div class="relative rounded-xl overflow-hidden group shadow-sm hover:shadow-xl transition-all duration-300 min-h-[460px] flex flex-col justify-end p-space-md bg-surface-container">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern architectural portrait of young woman sitting on concrete museum steps in Berlin wearing minimal tailored wool overcoat and STEPUP AeroGlide Knit Luxe sneakers in sand beige, natural daylight aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhZTgQIoNeLPEVZjjpnJLD6pDmgPIK6OlrR12Q9aD_cYrt5gjBl-P8gIqJemPVYx-QuleTUBwWcG9vgwmJBJPdx41VfjTLaAV8XOLO1sp4hIaziW1CTrbx2CxaGAhYKXKggyEaARSL69OdpFAVFXr8Sof6JNQy4aQg_pEJnfJqbMHEKpJh-mxsUpcmEej6gjlraDn4YI6PHEAwNUf1kx77jnu_yxG5YNbFp0OfiEVMHyALn7Yvi_CV"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent"></div>
+<div class="relative z-10">
+<div class="bg-surface-container-lowest/95 backdrop-blur-md p-space-sm rounded-lg mb-space-sm flex items-center justify-between shadow-md">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<div>
+<p class="font-headline-sm text-caption text-primary uppercase font-bold">AeroGlide Knit Luxe • Sand</p>
+<p class="font-label-numeric text-caption text-on-surface-variant">$185 USD</p>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded bg-primary hover:bg-on-tertiary-container text-on-primary font-label-uppercase text-[11px] uppercase tracking-wider transition-colors">
+                Shop
+              </button>
+</div>
+<p class="font-body-sm text-body-sm text-surface-container-lowest/90 italic mb-1">
+              "Arch support is unmatched. Wore them straight out of the box for a 15k walk with zero hotspots."
+            </p>
+<p class="font-caption text-caption text-secondary-container uppercase tracking-wider">
+              — Elena V. • Architect &amp; Marathoner, Berlin
+            </p>
+</div>
+</div>
+<!-- Lookbook 3 -->
+<div class="relative rounded-xl overflow-hidden group shadow-sm hover:shadow-xl transition-all duration-300 min-h-[460px] flex flex-col justify-end p-space-md bg-surface-container">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High contrast low angle shot of creative designer in Brooklyn walking through rain mist wearing sleek dark denim and STEPUP Vanguard Chelsea Hybrid waterproof leather boots, dramatic reflections on wet asphalt." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAl3MbTSMvAvtlWpi5EDkicP-SsToF4n3_ZLal1DU0E8xXsar6FhXFNlzqj5iite6ZfGAeGtq__vkrmLalaZMZXAU2zf0IiUCcA5qyK_lD4I7igyTeIxJBX-82k7lGjK2EXxvK0x2_wSGNoPEc-jNuhDAqI2HTYv75MP2ba9W9rUMLhwC1bV4gxxTeBs5gYIp3FIY1GIWL-xNUsDd4ce1qe8WqPgfiGPCbKgnWkuktwIwY6J_IRRdKQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent"></div>
+<div class="relative z-10">
+<div class="bg-surface-container-lowest/95 backdrop-blur-md p-space-sm rounded-lg mb-space-sm flex items-center justify-between shadow-md">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<div>
+<p class="font-headline-sm text-caption text-primary uppercase font-bold">Vanguard Chelsea Hybrid</p>
+<p class="font-label-numeric text-caption text-on-surface-variant">$260 USD</p>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded bg-primary hover:bg-on-tertiary-container text-on-primary font-label-uppercase text-[11px] uppercase tracking-wider transition-colors">
+                Shop
+              </button>
+</div>
+<p class="font-body-sm text-body-sm text-surface-container-lowest/90 italic mb-1">
+              "Completely waterproof without feeling clunky like normal work boots. Sleek enough for design meetings."
+            </p>
+<p class="font-caption text-caption text-secondary-container uppercase tracking-wider">
+              — Julian K. • Creative Director, NYC
+            </p>
+</div>
+</div>
+</div>
+<!-- Trust Quote Strip -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="flex text-on-tertiary-container">
+<span class="material-symbols-outlined text-2xl fill-1">star</span>
+<span class="material-symbols-outlined text-2xl fill-1">star</span>
+<span class="material-symbols-outlined text-2xl fill-1">star</span>
+<span class="material-symbols-outlined text-2xl fill-1">star</span>
+<span class="material-symbols-outlined text-2xl fill-1">star</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm text-primary uppercase">Rated 4.9 Stars Across 12,400+ Verified Buyers</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Average customer retains an active shoe lifespan exceeding 850 kilometers.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-caption text-caption text-on-surface-variant uppercase">Share your outfit:</span>
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-uppercase text-caption font-bold">#STEPUPCLUB</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SIZE GUIDE MODAL (Accessible on triggers) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-space-md bg-primary/70 backdrop-blur-sm hidden" id="size-guide-modal">
+<div class="bg-surface-container-lowest rounded-xl max-w-2xl w-full p-space-lg shadow-2xl relative max-h-[921px] overflow-y-auto">
+<div class="flex items-center justify-between pb-space-sm mb-space-md border-b border-surface-container">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary uppercase">International Sizing Matrix</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Calibrated for true-to-foot millimeter length across STEPUP models.</p>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container hover:bg-primary hover:text-on-primary flex items-center justify-center text-primary transition-colors" onclick="document.getElementById('size-guide-modal').classList.add('hidden')">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+<!-- Quick sizing table -->
+<div class="overflow-x-auto mb-space-lg">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-container-low text-primary font-label-uppercase text-caption uppercase">
+<th class="p-2.5 rounded-l">EU Size</th>
+<th class="p-2.5">US Men</th>
+<th class="p-2.5">US Women</th>
+<th class="p-2.5">UK</th>
+<th class="p-2.5 rounded-r">Foot (CM)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low font-label-numeric">
+<tr class="hover:bg-surface-container-low/50">
+<td class="p-2.5 font-bold text-primary">EU 38</td>
+<td class="p-2.5">5.5</td>
+<td class="p-2.5">7.0</td>
+<td class="p-2.5">5.0</td>
+<td class="p-2.5">24.0 cm</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50">
+<td class="p-2.5 font-bold text-primary">EU 39</td>
+<td class="p-2.5">6.5</td>
+<td class="p-2.5">8.0</td>
+<td class="p-2.5">6.0</td>
+<td class="p-2.5">24.5 cm</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50">
+<td class="p-2.5 font-bold text-primary">EU 40</td>
+<td class="p-2.5">7.0</td>
+<td class="p-2.5">8.5</td>
+<td class="p-2.5">6.5</td>
+<td class="p-2.5">25.0 cm</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50">
+<td class="p-2.5 font-bold text-primary">EU 41</td>
+<td class="p-2.5">8.0</td>
+<td class="p-2.5">9.5</td>
+<td class="p-2.5">7.5</td>
+<td class="p-2.5">26.0 cm</td>
+</tr>
+<tr class="bg-secondary-container/40">
+<td class="p-2.5 font-bold text-primary">EU 42 (Most Common)</td>
+<td class="p-2.5 font-bold">8.5</td>
+<td class="p-2.5 font-bold">10.0</td>
+<td class="p-2.5 font-bold">8.0</td>
+<td class="p-2.5 font-bold text-on-tertiary-container">26.5 cm</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50">
+<td class="p-2.5 font-bold text-primary">EU 43</td>
+<td class="p-2.5">9.5</td>
+<td class="p-2.5">11.0</td>
+<td class="p-2.5">9.0</td>
+<td class="p-2.5">27.5 cm</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50">
+<td class="p-2.5 font-bold text-primary">EU 44</td>
+<td class="p-2.5">10.0</td>
+<td class="p-2.5">11.5</td>
+<td class="p-2.5">9.5</td>
+<td class="p-2.5">28.0 cm</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50">
+<td class="p-2.5 font-bold text-primary">EU 45</td>
+<td class="p-2.5">11.0</td>
+<td class="p-2.5">12.5</td>
+<td class="p-2.5">10.5</td>
+<td class="p-2.5">29.0 cm</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-end gap-space-sm">
+<button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-uppercase text-caption uppercase" onclick="document.getElementById('size-guide-modal').classList.add('hidden')">
+          Close Matrix
+        </button>
+<button class="px-space-lg py-2.5 rounded-lg bg-on-tertiary-container text-on-tertiary font-label-uppercase text-caption uppercase tracking-wider font-bold" onclick="document.getElementById('size-guide-modal').classList.add('hidden'); alert('Camera LiDAR scanner activated on paired mobile device.');">
+          Start Camera Scan
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple micro-interactions for the category carousel arrows
+  document.getElementById('cat-prev-btn')?.addEventListener('click', () => {
+    alert('Displaying previous category segment.');
+  });
+  document.getElementById('cat-next-btn')?.addEventListener('click', () => {
+    alert('Displaying next category segment.');
+  });
+</script></main><footer class="w-full bg-surface-container-low text-on-surface pt-space-xl pb-space-lg"><div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin"><div class="bg-surface-container-lowest p-space-lg lg:p-space-xl rounded-xl mb-space-xl flex flex-col lg:flex-row items-center justify-between gap-gutter shadow-[0_4px_20px_rgba(18,18,18,0.03)]"><div class="max-w-xl text-center lg:text-left"><p class="font-label-uppercase text-label-uppercase text-on-tertiary-container mb-space-xs uppercase">VIP Early Access</p><h3 class="font-headline-md text-headline-md uppercase text-on-surface tracking-tight mb-space-xs">Subscribe for early VIP access to limited drops</h3><p class="font-body-md text-body-md text-on-surface-variant">Receive instant push notifications and prioritized checkout slots 15 minutes before global public releases.</p></div><form class="w-full lg:w-auto flex flex-col sm:flex-row gap-space-xs"><input class="px-space-md py-3 bg-surface-container text-on-surface font-body-sm text-body-sm rounded-lg border-0 focus:outline-none focus:ring-1 focus:ring-primary min-w-[280px] sm:min-w-[320px]" placeholder="Enter your VIP email address..." type="email"/><button class="bg-primary hover:bg-on-tertiary-container text-on-primary font-label-uppercase text-label-uppercase px-space-lg py-3 rounded-lg transition-colors duration-200 uppercase tracking-widest shrink-0" type="button">Get Access</button></form></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter pb-space-xl"><div class="lg:col-span-2 pr-space-lg"><div class="flex items-center gap-space-sm mb-space-md"><img alt="STEPUP Brand Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WmvIj4UAIFOcDQeefMKPsJjFcT6iroW4kkbghvRReYjmH_S356vnQ2Uoo6BYN7BDdafL_vgs_YqcT3i42tuZjjwAjKS11AEggZ-webC_IDixUEALSEAcSiqr47LOJauu_9XsyBJD4roBxg_wXTmeXRzl0pc-n5aOC0lxfg0-b8262y1bKKhis7xFj38bFwAM1Qo1ZNWJo4G4-EsDHHfslBE-3AMrYADEbKqI3hkmzUib2wG-ppu2m4MA"/><span class="font-headline-sm text-headline-sm tracking-tighter uppercase text-on-surface">STEPUP</span></div><p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md max-w-sm">Engineering high-fashion athletic footwear that merges architectural rigidity with race-day propulsion. Precision design for the modern athlete and collector.</p><div class="flex items-center gap-space-sm"><a class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-lg">public</span></a><a class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-lg">play_circle</span></a><a class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-lg">share</span></a></div></div><div><h4 class="font-label-uppercase text-label-uppercase text-on-surface uppercase mb-space-md tracking-wider">Footwear Care &amp; Sizing</h4><ul class="space-y-space-sm font-body-sm text-body-sm"><li data-path="sizing-guide"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">3D Size Guide</a></li><li data-path="width-chart"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Width Chart</a></li><li data-path="sneaker-care"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Sneaker Care</a></li></ul></div><div><h4 class="font-label-uppercase text-label-uppercase text-on-surface uppercase mb-space-md tracking-wider">Customer Service</h4><ul class="space-y-space-sm font-body-sm text-body-sm"><li data-path="shipping-returns"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Shipping &amp; Returns</a></li><li data-path="order-tracking"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Order Tracking</a></li><li data-path="warranty"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Warranty</a></li></ul></div><div><h4 class="font-label-uppercase text-label-uppercase text-on-surface uppercase mb-space-md tracking-wider">Company</h4><ul class="space-y-space-sm font-body-sm text-body-sm"><li data-path="about-stepup"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">About STEPUP</a></li><li data-path="sustainability"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Sustainability</a></li><li data-path="flagship-stores"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Flagship Stores</a></li></ul></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md font-caption text-caption text-on-surface-variant"><p>© 2025 STEPUP Laboratory Inc. All rights reserved. Precision Performance Gear.</p><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a><a class="hover:text-on-surface transition-colors" data-path="cookies-settings" href="#">Cookie Settings</a></div></div></div></footer></body></html>

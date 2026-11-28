@@ -50,14 +50,14 @@ export default function ProductFormPage() {
     <div className="space-y-6">
       <div className="flex items-center gap-3">
         <Link to="/admin/products" className="text-sm text-gray-500 hover:underline">← Sản phẩm</Link>
-        <h1 className="text-2xl font-bold">{isNew ? 'Thêm sản phẩm' : product.name}</h1>
+        <h1 className="page-title">{isNew ? 'Thêm sản phẩm' : product.name}</h1>
         {!isNew && product.status === 'active' && (
-          <a href={`/products/${product.slug}`} target="_blank" rel="noreferrer" className="text-sm text-blue-600 hover:underline">Xem trên web ↗</a>
+          <a href={`/products/${product.slug}`} target="_blank" rel="noreferrer" className="text-sm text-brand-600 hover:underline">Xem trên web ↗</a>
         )}
       </div>
 
       <form onSubmit={submit} className="card space-y-4 p-4 sm:p-6">
-        <h2 className="text-lg font-semibold">Thông tin chung</h2>
+        <h2 className="card-title">Thông tin chung</h2>
         <Alert>{save.error}</Alert>
         <Alert type="success">{save.success}</Alert>
         <div className="grid gap-4 md:grid-cols-2">
@@ -122,7 +122,7 @@ function ImagesSection({ product, colors, onChange }) {
   return (
     <section className="card space-y-4 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">Hình ảnh ({product.images.length})</h2>
+        <h2 className="card-title">Hình ảnh ({product.images.length})</h2>
         <div className="flex flex-wrap items-center gap-2">
           <select className="input w-auto" value={colorId} onChange={(e) => setColorId(e.target.value)}>
             <option value="">Ảnh chung</option>
@@ -185,11 +185,11 @@ function VariantsSection({ product, opts, onChange }) {
 
   return (
     <section className="card space-y-4 p-4 sm:p-6">
-      <h2 className="text-lg font-semibold">Biến thể & tồn kho <span className="text-sm font-normal text-gray-500">(tổng tồn: {product.variants.reduce((s, v) => s + v.stock, 0)})</span></h2>
+      <h2 className="card-title">Biến thể & tồn kho <span className="text-sm font-normal text-gray-500">(tổng tồn: {product.variants.reduce((s, v) => s + v.stock, 0)})</span></h2>
       <Alert>{act.error}</Alert>
       <Alert type="success">{act.success}</Alert>
 
-      <details className="rounded-lg border border-gray-200 p-3">
+      <details className="rounded-[10px] border border-gray-900/[0.08] p-3">
         <summary className="cursor-pointer text-sm font-medium">+ Tạo biến thể hàng loạt (size × màu)</summary>
         <div className="mt-3 space-y-3">
           <div>
@@ -199,7 +199,7 @@ function VariantsSection({ product, opts, onChange }) {
                 <button key={s.id} type="button" onClick={() => toggle('size_ids', s.id)}
                   className={`rounded border px-3 py-1 text-sm ${gen.size_ids.includes(s.id) ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-300'}`}>{s.value}</button>
               ))}
-              <button type="button" className="text-xs text-blue-600" onClick={() => setGen({ ...gen, size_ids: opts.sizes.map((s) => s.id) })}>Chọn tất cả</button>
+              <button type="button" className="text-xs text-brand-600" onClick={() => setGen({ ...gen, size_ids: opts.sizes.map((s) => s.id) })}>Chọn tất cả</button>
             </div>
           </div>
           <div>
@@ -270,7 +270,7 @@ function StockHistory({ productId, version }) {
   if (!rows?.length) return null
   return (
     <section className="card p-4 sm:p-6">
-      <h2 className="mb-3 text-lg font-semibold">Lịch sử kho gần đây</h2>
+      <h2 className="mb-3 card-title">Lịch sử kho gần đây</h2>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[560px] text-sm">
           <thead className="text-left text-gray-600"><tr><th className="p-2">Thời gian</th><th className="p-2">Biến thể</th><th className="p-2">Thay đổi</th><th className="p-2">Lý do</th><th className="p-2">Người thực hiện</th></tr></thead>

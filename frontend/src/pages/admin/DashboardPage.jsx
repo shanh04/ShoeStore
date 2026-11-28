@@ -7,7 +7,7 @@ import { Alert } from '../../components/ui'
 import { formatPrice, ORDER_STATUS } from '../../utils/format'
 
 // Một chuỗi dữ liệu -> một màu duy nhất (không cần chú giải, tiêu đề đã gọi tên)
-const SERIES = '#2a78d6'
+const SERIES = '#ff5e1e'
 const iso = (d) => d.toISOString().slice(0, 10)
 const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return iso(d) }
 const PRESETS = [['7 ngày', 6, 'day'], ['30 ngày', 29, 'day'], ['12 tuần', 83, 'week'], ['12 tháng', 364, 'month']]
@@ -36,13 +36,13 @@ export default function DashboardPage() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Tổng quan</h1>
+        <h1 className="page-title">Tổng quan</h1>
         {/* Bộ lọc thời gian: một hàng phía trên toàn bộ biểu đồ */}
         <div className="flex flex-wrap items-center gap-2 text-sm">
           {PRESETS.map(([l, n, g]) => {
             const active = range.from === daysAgo(n) && range.to === iso(new Date()) && range.group === g
             return <button key={l} onClick={() => setRange({ from: daysAgo(n), to: iso(new Date()), group: g })}
-              className={`rounded-lg px-3 py-1.5 ${active ? 'bg-gray-900 text-white' : 'bg-white hover:bg-gray-200'}`}>{l}</button>
+              className={active ? 'chip-active' : 'chip'}>{l}</button>
           })}
           <input type="date" className="input w-auto py-1.5" value={range.from} max={range.to} onChange={(e) => setRange({ ...range, from: e.target.value })} />
           <span>–</span>
@@ -67,10 +67,10 @@ export default function DashboardPage() {
             <Stat label="Khách hàng mới" value={s.new_customers} sub={`${s.total_orders} đơn trong kỳ`} />
           </div>
 
-          <div className="card p-4">
+          <div className="card p-5">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-semibold">Doanh thu {range.group === 'day' ? 'theo ngày' : range.group === 'week' ? 'theo tuần' : 'theo tháng'}</h2>
-              <button className="text-sm text-blue-600 hover:underline" onClick={() => setShowTable(!showTable)}>{showTable ? 'Xem biểu đồ' : 'Xem dạng bảng'}</button>
+              <h2 className="card-title">Doanh thu {range.group === 'day' ? 'theo ngày' : range.group === 'week' ? 'theo tuần' : 'theo tháng'}</h2>
+              <button className="text-sm text-brand-600 hover:underline" onClick={() => setShowTable(!showTable)}>{showTable ? 'Xem biểu đồ' : 'Xem dạng bảng'}</button>
             </div>
             {showTable ? (
               <div className="max-h-80 overflow-y-auto">
@@ -88,9 +88,9 @@ export default function DashboardPage() {
               <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.revenue} margin={{ top: 8, right: 8, left: 0, bottom: 0 }} barCategoryGap={2}>
-                    <CartesianGrid vertical={false} stroke="#e5e7eb" />
-                    <XAxis dataKey="period" tickFormatter={(p) => periodLabel(p, range.group)} tick={{ fontSize: 12, fill: '#52514e' }} axisLine={false} tickLine={false} minTickGap={16} />
-                    <YAxis tickFormatter={compact} tick={{ fontSize: 12, fill: '#52514e' }} axisLine={false} tickLine={false} width={48} />
+                    <CartesianGrid vertical={false} stroke="#e7e8e9" />
+                    <XAxis dataKey="period" tickFormatter={(p) => periodLabel(p, range.group)} tick={{ fontSize: 12, fill: '#5c5a57' }} axisLine={false} tickLine={false} minTickGap={16} />
+                    <YAxis tickFormatter={compact} tick={{ fontSize: 12, fill: '#5c5a57' }} axisLine={false} tickLine={false} width={48} />
                     <Tooltip cursor={{ fill: 'rgba(0,0,0,0.04)' }} content={<RevenueTip group={range.group} />} />
                     <Bar dataKey="revenue" fill={SERIES} radius={[4, 4, 0, 0]} maxBarSize={40} />
                   </BarChart>
@@ -100,8 +100,8 @@ export default function DashboardPage() {
           </div>
 
           <div className="grid gap-5 lg:grid-cols-2">
-            <div className="card p-4">
-              <h2 className="mb-3 font-semibold">Top sản phẩm bán chạy (số đôi)</h2>
+            <div className="card p-5">
+              <h2 className="mb-4 card-title">Top sản phẩm bán chạy (số đôi)</h2>
               {data.top.length === 0 ? <p className="text-sm text-gray-500">Chưa có đơn hoàn thành trong kỳ.</p> : (
                 <ul className="space-y-3">
                   {data.top.map((t, i) => (
@@ -120,18 +120,18 @@ export default function DashboardPage() {
             </div>
 
             <div className="space-y-5">
-              <div className="card p-4">
-                <h2 className="mb-3 font-semibold">Đơn hàng theo trạng thái</h2>
+              <div className="card p-5">
+                <h2 className="mb-4 card-title">Đơn hàng theo trạng thái</h2>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {Object.entries(ORDER_STATUS).map(([k, v]) => (
-                    <Link key={k} to={`/admin/orders?status=${k}&from=${range.from}&to=${range.to}`} className="rounded-lg border border-gray-200 p-3 hover:border-gray-900">
-                      <p className="text-xs text-gray-500">{v.label}</p><p className="text-lg font-bold">{s.by_status[k] || 0}</p>
+                    <Link key={k} to={`/admin/orders?status=${k}&from=${range.from}&to=${range.to}`} className="rounded-[10px] border border-gray-900/[0.08] p-3 hover:border-gray-900">
+                      <p className="text-xs text-gray-500">{v.label}</p><p className="font-display text-xl font-bold">{s.by_status[k] || 0}</p>
                     </Link>
                   ))}
                 </div>
               </div>
-              <div className="card p-4">
-                <h2 className="mb-3 font-semibold">Sắp hết hàng (≤ 3)</h2>
+              <div className="card p-5">
+                <h2 className="mb-4 card-title">Sắp hết hàng (≤ 3)</h2>
                 {data.low.length === 0 ? <p className="text-sm text-gray-500">Không có biến thể nào sắp hết.</p> : (
                   <ul className="max-h-60 divide-y divide-gray-100 overflow-y-auto text-sm">
                     {data.low.map((v) => (
@@ -154,9 +154,10 @@ export default function DashboardPage() {
 
 function Stat({ label, value, sub }) {
   return (
-    <div className="card p-4">
-      <p className="text-sm text-gray-500">{label}</p>
-      <p className="mt-1 text-2xl font-bold">{value}</p>
+    <div className="card relative overflow-hidden p-5">
+      <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gray-900 via-gray-900 to-brand-500" />
+      <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-gray-500">{label}</p>
+      <p className="mt-2 font-display text-2xl font-bold tracking-tight lg:text-3xl">{value}</p>
       {sub && <p className="mt-1 text-xs text-gray-500">{sub}</p>}
     </div>
   )
@@ -166,7 +167,7 @@ function RevenueTip({ active, payload, group }) {
   if (!active || !payload?.length) return null
   const r = payload[0].payload
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-3 text-sm shadow">
+    <div className="rounded-[10px] border border-gray-900/[0.08] bg-white p-3 text-sm shadow">
       <p className="font-semibold">{group === 'week' ? `Tuần từ ${periodLabel(r.period, 'day')}` : periodLabel(r.period, group)}</p>
       <p>Doanh thu: <b>{formatPrice(r.revenue)}</b></p>
       <p className="text-gray-600">{r.orders} đơn · {r.completed} hoàn thành · {r.cancelled} hủy</p>

@@ -32,7 +32,7 @@ export default function AdminOrdersPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Đơn hàng</h1>
+      <h1 className="page-title">Đơn hàng</h1>
 
       <div className="flex gap-2 overflow-x-auto">
         {[['', 'Tất cả', all], ...Object.entries(ORDER_STATUS).map(([k, v]) => [k, v.label, counts[k] || 0])].map(([k, l, n]) => (
@@ -62,7 +62,7 @@ export default function AdminOrdersPage() {
               {res.data.length === 0 && <tr><td colSpan="7" className="p-6 text-center text-gray-500">Không có đơn hàng</td></tr>}
               {res.data.map((o) => (
                 <tr key={o.id} className="hover:bg-gray-50">
-                  <td className="p-3"><Link to={`/admin/orders/${o.id}`} className="font-medium text-blue-600 hover:underline">{o.code}</Link></td>
+                  <td className="p-3"><Link to={`/admin/orders/${o.id}`} className="font-medium text-brand-600 hover:underline">{o.code}</Link></td>
                   <td className="p-3">{formatDate(o.created_at)}</td>
                   <td className="p-3">{o.recipient_name}<p className="text-xs text-gray-500">{o.phone}</p></td>
                   <td className="p-3 text-right">{o.item_count}</td>

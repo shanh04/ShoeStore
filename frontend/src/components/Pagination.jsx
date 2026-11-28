@@ -7,17 +7,17 @@ export default function Pagination({ meta, onChange }) {
 
   const btn = (p, label, disabled = false, active = false) => (
     <button key={label} disabled={disabled} onClick={() => onChange(p)}
-      className={`min-w-9 rounded-lg border px-3 py-1.5 text-sm ${active ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-300 bg-white hover:bg-gray-100'} disabled:opacity-40`}>
+      className={`h-10 min-w-10 rounded-lg px-3 font-display text-sm font-semibold transition-colors ${active ? 'bg-gray-900 text-white' : 'bg-white text-gray-900 shadow-soft hover:bg-gray-900 hover:text-white'} disabled:pointer-events-none disabled:opacity-40`}>
       {label}
     </button>
   )
 
   return (
-    <nav className="mt-6 flex flex-wrap items-center justify-center gap-1">
+    <nav className="mt-10 flex flex-wrap items-center justify-center gap-1.5">
       {btn(page - 1, '‹', page === 1)}
-      {pages[0] > 1 && <>{btn(1, 1)}{pages[0] > 2 && <span className="px-1">…</span>}</>}
+      {pages[0] > 1 && <>{btn(1, 1)}{pages[0] > 2 && <span className="px-1 text-gray-400">…</span>}</>}
       {pages.map((p) => btn(p, p, false, p === page))}
-      {pages.at(-1) < last && <>{pages.at(-1) < last - 1 && <span className="px-1">…</span>}{btn(last, last)}</>}
+      {pages.at(-1) < last && <>{pages.at(-1) < last - 1 && <span className="px-1 text-gray-400">…</span>}{btn(last, last)}</>}
       {btn(page + 1, '›', page === last)}
     </nav>
   )

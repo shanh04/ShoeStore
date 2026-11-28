@@ -48,7 +48,7 @@ export default function ProductsPage() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Sản phẩm</h1>
+        <h1 className="page-title">Sản phẩm</h1>
         <Link to="/admin/products/new" className="btn-primary">+ Thêm sản phẩm</Link>
       </div>
 
@@ -104,7 +104,7 @@ export default function ProductsPage() {
                     </button>
                   </td>
                   <td className="space-x-3 p-3 text-right whitespace-nowrap">
-                    <Link to={`/admin/products/${p.id}`} className="text-blue-600 hover:underline">Sửa / tồn kho</Link>
+                    <Link to={`/admin/products/${p.id}`} className="text-brand-600 hover:underline">Sửa / tồn kho</Link>
                     <button onClick={() => remove(p)} className="text-red-600 hover:underline">Xóa</button>
                   </td>
                 </tr>

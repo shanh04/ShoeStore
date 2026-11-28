@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import api from '../../api/client'
-import { Alert, Field, useSubmit } from '../../components/ui'
+import { Alert, AuthCard, Field, useSubmit } from '../../components/ui'
 
 export default function ResetPasswordPage() {
   const [params] = useSearchParams()
@@ -18,9 +18,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="flex justify-center px-4 py-12">
-      <div className="card w-full max-w-md p-6 sm:p-8">
-        <h1 className="text-2xl font-bold">Đặt lại mật khẩu</h1>
+    <AuthCard eyebrow="Khôi phục tài khoản" title="Đặt lại mật khẩu">
         {!token ? (
           <div className="mt-6"><Alert>Liên kết không hợp lệ.</Alert></div>
         ) : success ? (
@@ -35,10 +33,9 @@ export default function ResetPasswordPage() {
               onChange={(e) => setForm({ ...form, password: e.target.value })} />
             <Field label="Nhập lại mật khẩu" type="password" value={form.confirm} required autoComplete="new-password"
               onChange={(e) => setForm({ ...form, confirm: e.target.value })} />
-            <button className="btn-primary w-full" disabled={loading}>{loading ? 'Đang xử lý…' : 'Đặt lại mật khẩu'}</button>
+            <button className="btn-primary h-[52px] w-full text-sm" disabled={loading}>{loading ? 'Đang xử lý…' : 'Đặt lại mật khẩu'}</button>
           </form>
         )}
-      </div>
-    </div>
+    </AuthCard>
   )
 }

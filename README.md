@@ -45,6 +45,7 @@ ShoeStore là website bán giày dép cho một cửa hàng quy mô nhỏ/vừa,
 | Nguyễn Lại Nguyệt Linh | Giám đốc dự án – triển khai & quản lý dự án |
 | Vũ Như Quỳnh | BA – phân tích nghiệp vụ |
 | Phạm Minh Tuấn Anh | Developer – lập trình backend, frontend |
+| Lương Đức Nghĩa | Developer – lập trình backend, frontend |
 | Nguyễn Ngọc Ánh | Tester – kiểm thử hệ thống |
 
 Tài liệu gốc (đặc tả yêu cầu, slide đề xuất, kế hoạch/WBS) nằm trong thư mục [`docs/`](docs/).

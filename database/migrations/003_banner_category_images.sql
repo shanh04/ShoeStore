@@ -8,6 +8,7 @@ UPDATE categories SET image='https://thumb.wikimedia.org/wikipedia/commons/thumb
 UPDATE categories SET image='https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Derby_shoe1.jpg/960px-Derby_shoe1.jpg' WHERE slug='giay-cong-so';
 UPDATE categories SET image='https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Hoka_Bondi_8_-_chalk_violet.jpg/960px-Hoka_Bondi_8_-_chalk_violet.jpg' WHERE slug='giay-chay-bo';
 UPDATE categories SET image='https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/A_Crocs_Black_Slippers.jpg/960px-A_Crocs_Black_Slippers.jpg' WHERE slug='dep';
+UPDATE categories SET image='https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Dr._Martens_1460_02.jpg/960px-Dr._Martens_1460_02.jpg' WHERE slug='boot';
 UPDATE categories SET image='https://upload.wikimedia.org/wikipedia/commons/9/92/Adidas_Copa_Mundial.jpg' WHERE slug='giay-bong-da';
 UPDATE categories SET image='https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/2023_Buty_Nike_Air_Jordan.jpg/960px-2023_Buty_Nike_Air_Jordan.jpg' WHERE slug='giay-bong-ro';
 UPDATE categories SET image='https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Old_friends.jpg/960px-Old_friends.jpg' WHERE slug='giay-leo-nui';

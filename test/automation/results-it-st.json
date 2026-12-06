@@ -1,0 +1,454 @@
+[
+  {
+    "sheet": "TrangChu",
+    "prefix": "TrangChu",
+    "cases": [
+      {
+        "title": "API trang chủ trả banner, danh mục nổi bật, sản phẩm mới/bán chạy kèm ảnh thật",
+        "steps": "1. Gọi API /home\n2. Kiểm tra từng khối dữ liệu và đường dẫn ảnh",
+        "ok": true,
+        "actual": "banner 3, danh mục 4, mới 8, bán chạy 8, thiếu ảnh 0",
+        "ms": 108
+      },
+      {
+        "title": "Bấm vào thẻ sản phẩm ở trang chủ mở trang chi tiết",
+        "steps": "1. Mở trang chủ\n2. Bấm vào thẻ sản phẩm đầu tiên\n3. Quan sát trang mở ra",
+        "ok": true,
+        "actual": "mở /products/hey-dude-wendy, có nút Thêm vào giỏ=true",
+        "ms": 4591
+      },
+      {
+        "title": "Trang chủ hiển thị banner, danh mục và sản phẩm với ảnh thực tế",
+        "steps": "1. Mở Chrome, truy cập trang chủ\n2. Quan sát banner lớn đầu trang\n3. Cuộn xuống phần Danh mục, Hàng mới, Bán chạy\n4. Kiểm tra ảnh sản phẩm tải được",
+        "ok": true,
+        "actual": "13 ảnh (13 ảnh thật Wikimedia, 0 ảnh lỗi), 9 link sản phẩm, 0 lỗi JS",
+        "ms": 4392
+      },
+      {
+        "title": "Tìm kiếm sản phẩm từ ô tìm kiếm trên header",
+        "steps": "1. Mở trang chủ\n2. Gõ \"jordan\" vào ô tìm kiếm ở header\n3. Nhấn Enter\n4. Xem trang kết quả",
+        "ok": true,
+        "actual": "URL /products?q=jordan, 10 kết quả",
+        "ms": 2837
+      },
+      {
+        "title": "Giao diện di động (375px) không tràn ngang, menu hoạt động",
+        "steps": "1. Mở trang chủ ở chế độ điện thoại\n2. Kiểm tra cuộn ngang\n3. Mở trang danh sách và trang chi tiết",
+        "ok": true,
+        "actual": "/: OK; /products: OK; /products/nike-air-max-90: OK",
+        "ms": 6332
+      },
+      {
+        "title": "Hiệu năng: trang chủ và danh sách tải nhanh với ~350 sản phẩm",
+        "steps": "1. Gọi /home và /products?per_page=24 mỗi API 10 lần\n2. Đo thời gian tải trang chủ trên Chrome",
+        "ok": true,
+        "actual": "p95 /home 126 ms, /products 52 ms; trang chủ 2649 ms",
+        "ms": 3822
+      }
+    ]
+  },
+  {
+    "sheet": "DanhSachSP",
+    "prefix": "DanhSachSP",
+    "cases": [
+      {
+        "title": "Danh sách sản phẩm API khớp dữ liệu CSDL (bộ ~350 mẫu mới)",
+        "steps": "1. Gọi API danh sách\n2. Đếm sản phẩm active trong CSDL",
+        "ok": true,
+        "actual": "API total=353, CSDL=353",
+        "ms": 89
+      },
+      {
+        "title": "Lọc sản phẩm theo danh mục mới \"Giày bóng đá\"",
+        "steps": "1. Mở /products\n2. Ở bộ lọc bên trái, chọn danh mục \"Giày bóng đá\"\n3. Xem số lượng kết quả",
+        "ok": true,
+        "actual": "Giao diện: \"13 sản phẩm\", CSDL: 13",
+        "ms": 3273
+      },
+      {
+        "title": "Sắp xếp sản phẩm theo giá tăng dần",
+        "steps": "1. Mở /products\n2. Chọn \"Giá tăng dần\" ở ô Sắp xếp\n3. Đọc giá các sản phẩm trên trang",
+        "ok": true,
+        "actual": "URL /products?sort=price_asc; giá: 120000, 135000, 150000, 150000, 160000…",
+        "ms": 2928
+      },
+      {
+        "title": "Chuyển trang (phân trang) danh sách sản phẩm",
+        "steps": "1. Mở /products\n2. Bấm nút trang \"2\" ở cuối danh sách",
+        "ok": true,
+        "actual": "URL /products?page=2; sp đầu trang 1 /products/havaianas-slim, trang 2 /products/salomon-speedcross-6",
+        "ms": 2918
+      }
+    ]
+  },
+  {
+    "sheet": "ChiTietSP",
+    "prefix": "ChiTietSP",
+    "cases": [
+      {
+        "title": "Chi tiết sản phẩm trả đủ ảnh thật và biến thể từ CSDL",
+        "steps": "1. Chọn sản phẩm có ảnh trong CSDL\n2. GET /products/{slug}",
+        "ok": true,
+        "actual": "nike-air-force-1-low: ảnh 3/3, biến thể 24/24",
+        "ms": 127
+      },
+      {
+        "title": "Tính toàn vẹn dữ liệu danh mục mới (~350 mẫu)",
+        "steps": "1. Truy vấn CSDL kiểm tra khóa ngoại và dữ liệu thiếu",
+        "ok": true,
+        "actual": "biến thể mồ côi 0, ảnh mồ côi 0, sp không biến thể 0",
+        "ms": 63
+      },
+      {
+        "title": "Xem chi tiết sản phẩm: ảnh thật, chọn size, thông báo còn hàng",
+        "steps": "1. Mở trang chi tiết sản phẩm\n2. Kiểm tra ảnh chính\n3. Bấm chọn 1 size còn hàng\n4. Quan sát nút \"Thêm vào giỏ\"",
+        "ok": true,
+        "actual": "Nike Air Max 90: 9 ảnh thật tải OK=true, chọn size 38, nút Thêm vào giỏ bật=true",
+        "ms": 3531
+      }
+    ]
+  },
+  {
+    "sheet": "GioHang",
+    "prefix": "GioHang",
+    "cases": [
+      {
+        "title": "Giỏ hàng khách vãng lai gộp vào giỏ tài khoản sau đăng nhập",
+        "steps": "1. Xóa giỏ của khách\n2. POST /cart/merge {items}\n3. GET /cart",
+        "ok": true,
+        "actual": "merge 200, dòng giỏ: 2",
+        "ms": 167
+      },
+      {
+        "title": "Thêm sản phẩm vào giỏ, tăng số lượng và xóa khỏi giỏ",
+        "steps": "1. Mở trang chi tiết, chọn size, bấm \"Thêm vào giỏ\"\n2. Mở /cart, bấm nút \"Tăng\"\n3. Bấm nút \"Xóa\"",
+        "ok": true,
+        "actual": "số lượng sau khi Tăng = 2; còn 0 dòng sau khi Xóa",
+        "ms": 7769
+      },
+      {
+        "title": "Giỏ hàng tính tạm tính, phí ship, tổng tiền từ giá sản phẩm trong CSDL",
+        "steps": "1. Xóa giỏ\n2. POST /cart/items {quantity: 2}\n3. So sánh với giá trong CSDL",
+        "ok": true,
+        "actual": "giá 2929000, tạm tính 5858000, ship 0, tổng 5858000",
+        "ms": 196
+      }
+    ]
+  },
+  {
+    "sheet": "ThanhToan",
+    "prefix": "ThanhToan",
+    "cases": [
+      {
+        "title": "Đặt hàng: Giỏ hàng → Đơn hàng → trừ tồn kho → làm trống giỏ",
+        "steps": "1. Thêm vào giỏ 2 sp\n2. POST /orders\n3. Kiểm tra tồn kho, giỏ, bảng orders",
+        "ok": true,
+        "actual": "DH2612075353: tồn 12→10, giỏ 0 dòng, trạng thái pending",
+        "ms": 313
+      },
+      {
+        "title": "Đặt hàng gửi email xác nhận cho khách",
+        "steps": "1. Đặt hàng\n2. Đọc backend/storage/logs/mail.log",
+        "ok": true,
+        "actual": "mã DH2612076FBE xuất hiện 3 lần trong mail.log",
+        "ms": 202
+      },
+      {
+        "title": "Luồng mua hàng hoàn chỉnh: đăng nhập → thêm giỏ → thanh toán → đặt hàng",
+        "steps": "1. Mở /login, nhập email + mật khẩu, bấm Đăng nhập\n2. Mở trang chi tiết sản phẩm, chọn size, bấm \"Thêm vào giỏ\"\n3. Mở /cart, bấm \"Tiến hành đặt hàng\"\n4. Ở trang Thanh toán giữ địa chỉ mặc định, chọn COD\n5. Bấm \"Xác nhận đặt hàng\"",
+        "ok": true,
+        "actual": "thông báo thành công=true, URL /account/orders/DH26120790C6, số đơn 7→8, giỏ còn 0 dòng",
+        "ms": 7347
+      }
+    ]
+  },
+  {
+    "sheet": "DangNhap",
+    "prefix": "DangNhap",
+    "cases": [
+      {
+        "title": "Đăng nhập → nhận token → lấy thông tin tài khoản → đăng xuất vô hiệu token",
+        "steps": "1. POST /auth/login\n2. GET /auth/me với token\n3. POST /auth/logout\n4. GET /auth/me lại",
+        "ok": true,
+        "actual": "me: customer@shoestore.vn; sau đăng xuất: 401",
+        "ms": 110
+      },
+      {
+        "title": "Đăng nhập qua giao diện, header hiển thị tên khách",
+        "steps": "1. Mở /login\n2. Nhập Email, Mật khẩu\n3. Bấm \"Đăng nhập\"",
+        "ok": true,
+        "actual": "URL /, header có tên=true",
+        "ms": 1879
+      }
+    ]
+  },
+  {
+    "sheet": "DangKy",
+    "prefix": "DangKy",
+    "cases": [
+      {
+        "title": "Đăng ký → email xác thực → kích hoạt tài khoản → đăng nhập",
+        "steps": "1. POST /auth/register\n2. Lấy token trong mail.log\n3. POST /auth/verify-email\n4. POST /auth/login",
+        "ok": true,
+        "actual": "register 201, token mail=true, verify 200, DB verified=true, login 200",
+        "ms": 242
+      },
+      {
+        "title": "Đăng ký tài khoản mới qua giao diện",
+        "steps": "1. Mở /register\n2. Nhập Họ và tên, Email, Mật khẩu, Nhập lại mật khẩu\n3. Bấm \"Đăng ký\"",
+        "ok": true,
+        "actual": "user trong CSDL=1, email gửi tới st_mxchnxlo80kz@example.com: 1",
+        "ms": 4435
+      }
+    ]
+  },
+  {
+    "sheet": "QuenMatKhau",
+    "prefix": "QuenMatKhau",
+    "cases": [
+      {
+        "title": "Quên mật khẩu → email chứa link → đặt lại → đăng nhập bằng mật khẩu mới",
+        "steps": "1. POST /auth/forgot-password\n2. Lấy token trong mail.log\n3. POST /auth/reset-password\n4. Đăng nhập với mật khẩu mới",
+        "ok": true,
+        "actual": "token=true, reset 200, login mới 200, login cũ 401",
+        "ms": 380
+      },
+      {
+        "title": "Gửi yêu cầu quên mật khẩu và đặt lại mật khẩu qua giao diện",
+        "steps": "1. Mở /forgot-password, nhập Email, bấm \"Gửi liên kết\"\n2. Mở link trong email (/reset-password?token=…)\n3. Nhập Mật khẩu mới + Nhập lại, bấm \"Đặt lại mật khẩu\"",
+        "ok": true,
+        "actual": "email có link=true; đăng nhập mật khẩu mới: 200",
+        "ms": 6823
+      }
+    ]
+  },
+  {
+    "sheet": "TaiKhoan",
+    "prefix": "TaiKhoan",
+    "cases": [
+      {
+        "title": "Cập nhật thông tin tài khoản (họ tên, SĐT)",
+        "steps": "1. Đăng nhập, vào Tài khoản → Thông tin tài khoản\n2. Sửa Họ và tên, Số điện thoại\n3. Bấm \"Lưu thay đổi\"",
+        "ok": true,
+        "actual": "CSDL: Nguyễn Văn Kiểm, 0987654321",
+        "ms": 3527
+      },
+      {
+        "title": "Đổi mật khẩu trong trang tài khoản",
+        "steps": "1. Vào Tài khoản → Đổi mật khẩu\n2. Nhập Mật khẩu hiện tại, Mật khẩu mới, Nhập lại\n3. Bấm \"Đổi mật khẩu\"",
+        "ok": true,
+        "actual": "đăng nhập bằng mật khẩu mới: 200",
+        "ms": 3489
+      },
+      {
+        "title": "Thêm địa chỉ giao hàng vào sổ địa chỉ",
+        "steps": "1. Vào Tài khoản → Sổ địa chỉ\n2. Bấm \"+ Thêm địa chỉ\"\n3. Điền đủ thông tin, bấm Lưu",
+        "ok": true,
+        "actual": "CSDL 1 địa chỉ, hiển thị=true",
+        "ms": 3564
+      }
+    ]
+  },
+  {
+    "sheet": "DonHangCuaToi",
+    "prefix": "DonHangCuaToi",
+    "cases": [
+      {
+        "title": "Khách hủy đơn → hoàn lại tồn kho",
+        "steps": "1. Đặt hàng\n2. POST /orders/{code}/cancel\n3. Kiểm tra tồn kho",
+        "ok": true,
+        "actual": "cancel 200, cancelled, tồn 11→11",
+        "ms": 298
+      },
+      {
+        "title": "Khách xem lịch sử đơn hàng trong tài khoản",
+        "steps": "1. Đăng nhập tài khoản khách\n2. Vào Tài khoản → \"Đơn hàng của tôi\"\n3. Bấm vào đơn mới nhất",
+        "ok": true,
+        "actual": "đơn DH261207173E: có trong danh sách=true, mở chi tiết=true",
+        "ms": 3080
+      },
+      {
+        "title": "Khách hủy đơn đang chờ xác nhận trên giao diện",
+        "steps": "1. Đặt 1 đơn\n2. Vào Tài khoản → Đơn hàng → mở đơn\n3. Bấm \"Hủy đơn hàng\", xác nhận",
+        "ok": true,
+        "actual": "trạng thái đơn DH2612076A42: cancelled",
+        "ms": 4303
+      }
+    ]
+  },
+  {
+    "sheet": "LienHe",
+    "prefix": "LienHe",
+    "cases": [
+      {
+        "title": "Trang liên hệ hiển thị thông tin cửa hàng và bản đồ",
+        "steps": "1. Mở trang Liên hệ\n2. Quan sát Địa chỉ, Hotline, Email, Giờ mở cửa và bản đồ",
+        "ok": true,
+        "actual": "mục thông tin: 4/4, iframe bản đồ: 1",
+        "ms": 2886
+      },
+      {
+        "title": "Trợ lý chat (ChatWidget) gọi API /chat và nhận câu trả lời",
+        "steps": "1. POST /chat {messages}\n2. Đọc câu trả lời",
+        "ok": false,
+        "actual": "HTTP 503: Trợ lý ảo chưa được cấu hình (thiếu GEMINI_API_KEY)",
+        "ms": 13
+      }
+    ]
+  },
+  {
+    "sheet": "QT_Dashboard",
+    "prefix": "QT_Dashboard",
+    "cases": [
+      {
+        "title": "Hoàn tất đơn → cập nhật thống kê doanh thu và số lượng bán",
+        "steps": "1. Đặt hàng\n2. Admin chuyển tới completed\n3. Xem /admin/reports/summary và sold_count",
+        "ok": true,
+        "actual": "completed/paid, sold 400→401, revenue: +3990000 (đơn 3990000)",
+        "ms": 478
+      },
+      {
+        "title": "Quản trị viên đăng nhập và xem Dashboard",
+        "steps": "1. Mở /admin/login\n2. Nhập email, mật khẩu, bấm Đăng nhập\n3. Quan sát trang Dashboard",
+        "ok": true,
+        "actual": "URL /admin, thấy \"Doanh thu\"=true",
+        "ms": 2612
+      }
+    ]
+  },
+  {
+    "sheet": "QT_SanPham",
+    "prefix": "QT_SanPham",
+    "cases": [
+      {
+        "title": "Admin thêm sản phẩm mới → hiển thị ở cửa hàng",
+        "steps": "1. POST /admin/products\n2. GET /products/{slug} phía khách",
+        "ok": true,
+        "actual": "tạo 201, biến thể 200; khách thấy: IT Test Shoe mxchopn63v1a, 1 biến thể",
+        "ms": 232
+      },
+      {
+        "title": "Admin cập nhật tồn kho → khách thấy tồn kho mới",
+        "steps": "1. PATCH /admin/products/{id}/stock\n2. GET /products/{slug}",
+        "ok": true,
+        "actual": "PATCH 200 Đã cập nhật tồn kho (1 biến thể thay đổi số lượng); khách thấy stock=7",
+        "ms": 201
+      },
+      {
+        "title": "Ẩn sản phẩm ở quản trị → biến mất khỏi cửa hàng",
+        "steps": "1. PATCH /admin/products/{id}/status {hidden}\n2. GET /products/{slug}\n3. Bật lại active",
+        "ok": true,
+        "actual": "khi ẩn: 404, bật lại: 200",
+        "ms": 152
+      },
+      {
+        "title": "Quản trị tìm sản phẩm trong danh sách ~350 mẫu",
+        "steps": "1. Đăng nhập quản trị\n2. Vào Sản phẩm\n3. Gõ \"Salomon\" vào ô tìm kiếm",
+        "ok": true,
+        "actual": "6 dòng hiển thị (CSDL 6)",
+        "ms": 4072
+      },
+      {
+        "title": "Thêm sản phẩm mới qua form quản trị",
+        "steps": "1. Đăng nhập quản trị → Sản phẩm → \"+ Thêm sản phẩm\"\n2. Nhập Tên sản phẩm, Mã SKU, Giá gốc; chọn Danh mục, Thương hiệu\n3. Bấm Lưu",
+        "ok": true,
+        "actual": "sản phẩm UI-mxchotap8g49 trong CSDL: 1",
+        "ms": 3993
+      }
+    ]
+  },
+  {
+    "sheet": "QT_DanhMuc",
+    "prefix": "QT_DanhMuc",
+    "cases": [
+      {
+        "title": "Admin tạo danh mục → xuất hiện trong bộ lọc cửa hàng",
+        "steps": "1. POST /admin/catalog/categories\n2. GET /filters",
+        "ok": true,
+        "actual": "tạo 201 Đã thêm mới; có trong bộ lọc: true",
+        "ms": 107
+      },
+      {
+        "title": "Trang danh mục & thuộc tính hiển thị danh sách thương hiệu mới",
+        "steps": "1. Đăng nhập quản trị → Danh mục & thuộc tính\n2. Chọn tab \"Thương hiệu\"\n3. Tìm thương hiệu \"Hoka\"",
+        "ok": true,
+        "actual": "thấy \"Hoka\": true",
+        "ms": 2232
+      }
+    ]
+  },
+  {
+    "sheet": "QT_DonHang",
+    "prefix": "QT_DonHang",
+    "cases": [
+      {
+        "title": "Đơn khách đặt hiển thị ngay ở trang quản trị",
+        "steps": "1. Khách đặt hàng\n2. Nhân viên GET /admin/orders?q={mã}",
+        "ok": true,
+        "actual": "admin thấy DH261207E66E, tổng 2990000",
+        "ms": 281
+      },
+      {
+        "title": "Admin cập nhật trạng thái → khách thấy trạng thái mới",
+        "steps": "1. PATCH /admin/orders/{id}/status lần lượt\n2. Khách GET /orders/{code}",
+        "ok": true,
+        "actual": "HTTP 200,200,200; khách thấy shipping",
+        "ms": 361
+      },
+      {
+        "title": "Nhân viên xử lý đơn hàng trên trang quản trị",
+        "steps": "1. Khách đặt 1 đơn\n2. Nhân viên đăng nhập trang quản trị\n3. Vào Đơn hàng, mở đơn vừa đặt\n4. Kiểm tra thông tin đơn",
+        "ok": true,
+        "actual": "đơn DH2612070931: trong danh sách=true, chi tiết có mã=true, có người nhận=true",
+        "ms": 3279
+      },
+      {
+        "title": "Nhân viên xác nhận đơn bằng nút trên trang chi tiết đơn",
+        "steps": "1. Khách đặt đơn\n2. Nhân viên mở /admin/orders/{id}\n3. Bấm \"Xác nhận đơn\", đồng ý hộp thoại",
+        "ok": true,
+        "actual": "trạng thái: confirmed",
+        "ms": 3672
+      }
+    ]
+  },
+  {
+    "sheet": "QT_KhachHang",
+    "prefix": "QT_KhachHang",
+    "cases": [
+      {
+        "title": "Khóa tài khoản khách → không đăng nhập được",
+        "steps": "1. Tạo khách đã xác thực\n2. Admin PATCH /admin/users/{id}/status {locked}\n3. Khách đăng nhập",
+        "ok": true,
+        "actual": "khóa 200 Đã khóa tài khoản; đăng nhập 403",
+        "ms": 303
+      },
+      {
+        "title": "Tìm khách hàng và xem chi tiết",
+        "steps": "1. Đăng nhập quản trị → Khách hàng\n2. Gõ \"Ánh\" vào ô tìm kiếm\n3. Bấm vào tên khách",
+        "ok": true,
+        "actual": "URL /admin/customers/4, có email=true",
+        "ms": 3050
+      }
+    ]
+  },
+  {
+    "sheet": "QT_NhanVien",
+    "prefix": "QT_NhanVien",
+    "cases": [
+      {
+        "title": "Admin tạo nhân viên → nhân viên đăng nhập được trang quản trị",
+        "steps": "1. POST /admin/staff\n2. POST /admin/auth/login bằng tài khoản mới\n3. GET /admin/orders",
+        "ok": true,
+        "actual": "tạo 201 Đã tạo tài khoản nhân viên; đăng nhập 200; xem đơn 200",
+        "ms": 250
+      },
+      {
+        "title": "Thêm nhân viên qua giao diện",
+        "steps": "1. Đăng nhập admin → Nhân viên & phân quyền\n2. Bấm \"+ Thêm nhân viên\"\n3. Điền thông tin, bấm Lưu",
+        "ok": true,
+        "actual": "nhân viên uistaff_mxchp6zioknq@shoestore.vn trong CSDL: 1",
+        "ms": 3933
+      }
+    ]
+  }
+]

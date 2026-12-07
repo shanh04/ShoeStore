@@ -125,7 +125,7 @@ export default function DashboardPage() {
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {Object.entries(ORDER_STATUS).map(([k, v]) => (
                     <Link key={k} to={`/admin/orders?status=${k}&from=${range.from}&to=${range.to}`} className="rounded-[10px] border border-gray-900/[0.08] p-3 hover:border-gray-900">
-                      <p className="text-xs text-gray-500">{v.label}</p><p className="font-display text-xl font-bold">{s.by_status[k] || 0}</p>
+                      <p className="text-xs text-gray-500">{v.label}</p><p className="font-heading text-2xl leading-[1.1]">{s.by_status[k] || 0}</p>
                     </Link>
                   ))}
                 </div>
@@ -156,8 +156,8 @@ function Stat({ label, value, sub }) {
   return (
     <div className="card relative overflow-hidden p-5">
       <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gray-900 via-gray-900 to-brand-500" />
-      <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-gray-500">{label}</p>
-      <p className="mt-2 font-display text-2xl font-bold tracking-tight lg:text-3xl">{value}</p>
+      <p className="font-display text-[13px] font-medium text-gray-500">{label}</p>
+      <p className="mt-2 font-heading text-[28px] leading-[1.1] lg:text-[34px]">{value}</p>
       {sub && <p className="mt-1 text-xs text-gray-500">{sub}</p>}
     </div>
   )

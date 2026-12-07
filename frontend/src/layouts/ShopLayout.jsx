@@ -36,7 +36,7 @@ export default function ShopLayout() {
 
   const threshold = cart?.free_shipping_threshold
   const linkCls = (active) =>
-    `flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-display text-xs font-bold uppercase tracking-[0.12em] transition-colors ${active ? 'bg-gray-900 text-white' : 'text-gray-700 hover:text-gray-900'}`
+    `flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-display text-[15px] font-medium tracking-[-0.005em] transition-colors ${active ? 'bg-gray-900 text-white' : 'text-gray-700 hover:text-gray-900'}`
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50">
@@ -132,7 +132,7 @@ export default function ShopLayout() {
           <div className="mb-10 flex flex-col items-center justify-between gap-6 rounded-[10px] bg-white p-6 shadow-soft lg:flex-row lg:p-10">
             <div className="max-w-xl text-center lg:text-left">
               <p className="eyebrow mb-1">{user ? 'Dành riêng cho bạn' : 'Thành viên ShoeStore'}</p>
-              <h3 className="font-display text-2xl font-semibold uppercase tracking-tight">
+              <h3 className="font-heading text-3xl">
                 {user ? 'Khám phá những mẫu giày mới nhất' : 'Tạo tài khoản để mua sắm nhanh hơn'}
               </h3>
               <p className="mt-1 text-gray-600">

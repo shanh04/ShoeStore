@@ -39,7 +39,7 @@ export function AuthCard({ eyebrow, title, subtitle, showcase = false, className
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" /> ShoeStore Member
             </span>
             <div className="relative">
-              <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.04em]">
+              <h2 className="font-heading text-6xl leading-[1.02]">
                 Bước đi<br /><span className="text-gray-400">tự tin.</span><br /><span className="text-brand-500">Mỗi ngày.</span>
               </h2>
               <ul className="mt-8 space-y-3 text-sm text-gray-300">
@@ -56,7 +56,7 @@ export function AuthCard({ eyebrow, title, subtitle, showcase = false, className
           {eyebrow && (
             <div className="mb-1 flex items-center gap-2"><span className="eyebrow">{eyebrow}</span><span className="h-[2px] w-8 bg-brand-600" /></div>
           )}
-          <h1 className="font-display text-3xl font-bold uppercase tracking-[-0.03em]">{title}</h1>
+          <h1 className="font-heading text-[32px] leading-[1.08] sm:text-[40px]">{title}</h1>
           {subtitle && <p className="mt-1 text-sm text-gray-600">{subtitle}</p>}
           {children}
         </div>

@@ -3,12 +3,15 @@
 /*
  * Design system "Kinetic Luxury" (xem stitch_stepup_footwear_e_commerce_store/kinetic_luxury/DESIGN.md)
  * - Nền off-white, khối chính Deep Obsidian, điểm nhấn Electric Orange
- * - Tiêu đề Space Grotesk (in hoa, tracking âm), nội dung Hanken Grotesk
+ * - Typography phong cách Nike: Anton cho tiêu đề lớn/banner/bộ sưu tập (in hoa, đậm, tracking hẹp);
+ *   Inter cho menu, tên sản phẩm, giá, mô tả, nút bấm. Cả hai font đều hỗ trợ tiếng Việt.
  * Thang gray được ánh xạ lại theo palette của thiết kế để mọi trang (kể cả admin) đồng bộ.
  */
 @theme {
-  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: "Space Grotesk", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  /* font-display: chữ giao diện (nhãn, giá, nút) – Inter; font-heading: tiêu đề lớn – Anton */
+  --font-display: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-heading: "Anton", "Impact", "Arial Narrow", ui-sans-serif, sans-serif;
 
   --color-gray-50: #f8f9fa;
   --color-gray-100: #f3f4f5;
@@ -41,17 +44,19 @@
 }
 
 @layer base {
-  body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+  /* Anton chỉ có 1 độ đậm: dùng font-weight 400 để trình duyệt không tô đậm giả */
+  h1, h2 { font-family: var(--font-heading); font-weight: 400; text-transform: uppercase; letter-spacing: -0.005em; line-height: 1.08; }
+  h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.015em; }
   ::selection { background: #121212; color: #f8f9fa; }
   input[type="checkbox"], input[type="radio"] { accent-color: #121212; width: 1rem; height: 1rem; }
   /* Tiêu đề cột bảng (admin) theo phong cách nhãn kỹ thuật */
   thead th {
     font-family: var(--font-display);
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.06em;
     color: #444748;
   }
 }
@@ -83,24 +88,31 @@
 @utility font-display {
   font-family: var(--font-display);
 }
+/* Tiêu đề lớn kiểu Nike: Anton in hoa, tracking hẹp; line-height ≥ 1.05 để dấu tiếng Việt (Ầ, Ữ…) không bị cắt */
+@utility font-heading {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
 @utility eyebrow {
-  @apply font-display text-[11px] font-bold uppercase leading-4 tracking-[0.14em] text-brand-600;
+  @apply font-display text-[11px] font-semibold uppercase leading-4 tracking-[0.1em] text-brand-600;
 }
 @utility page-title {
-  @apply font-display text-3xl font-bold uppercase leading-tight tracking-[-0.03em] text-gray-900 sm:text-4xl;
+  @apply font-heading text-[32px] leading-[1.08] text-gray-900 sm:text-[40px] lg:text-[44px];
 }
 @utility section-title {
-  @apply font-display text-2xl font-bold uppercase leading-tight tracking-[-0.02em] text-gray-900 sm:text-[2.25rem] sm:leading-[2.6rem];
+  @apply font-heading text-[30px] leading-[1.08] text-gray-900 sm:text-[40px] lg:text-[48px];
 }
 @utility link-more {
-  @apply inline-flex items-center gap-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-gray-900 transition-colors hover:text-brand-600;
+  @apply inline-flex items-center gap-1 font-display text-sm font-medium text-gray-900 underline-offset-4 transition-colors hover:text-brand-600 hover:underline;
 }
 @utility card-title {
-  @apply font-display text-lg font-semibold uppercase tracking-[-0.01em] text-gray-900;
+  @apply font-display text-lg font-semibold tracking-[-0.015em] text-gray-900;
 }
 
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] px-5 py-2 font-display text-[13px] font-bold uppercase tracking-[0.08em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] px-6 py-2 font-display text-[15px] font-medium tracking-[-0.005em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-primary { @apply btn bg-gray-900 text-gray-50 hover:bg-brand-500; }
 @utility btn-accent { @apply btn bg-brand-500 text-white hover:bg-brand-600; }
@@ -112,7 +124,7 @@
   @apply min-h-12 w-full rounded-[10px] border border-gray-900/15 bg-white px-4 py-2.5 text-[15px] text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-gray-900 focus:ring-[3px] focus:ring-gray-900/10 disabled:bg-gray-100 disabled:text-gray-500;
 }
 @utility label {
-  @apply mb-1.5 block font-display text-[11px] font-bold uppercase tracking-[0.12em] text-gray-700;
+  @apply mb-1.5 block font-display text-[13px] font-medium text-gray-700;
 }
 @utility card {
   @apply rounded-[10px] border border-gray-900/[0.06] bg-white shadow-soft;
@@ -122,10 +134,10 @@
 }
 /* Chip/nút lọc: dùng `chip` (thường) hoặc `chip-active` (đang chọn), không dùng cùng lúc */
 @utility chip-base {
-  @apply inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 font-display text-xs font-bold uppercase tracking-[0.08em] transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 font-display text-[13px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40;
 }
 @utility chip { @apply chip-base border-gray-900/10 bg-white text-gray-700 hover:border-gray-900 hover:text-gray-900; }
 @utility chip-active { @apply chip-base border-gray-900 bg-gray-900 text-white; }
 @utility badge {
-  @apply inline-flex items-center rounded px-2 py-0.5 font-display text-[11px] font-bold uppercase tracking-[0.1em];
+  @apply inline-flex items-center rounded px-2 py-0.5 font-display text-[11px] font-semibold uppercase tracking-[0.06em];
 }

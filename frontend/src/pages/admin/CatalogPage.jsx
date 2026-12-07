@@ -116,7 +116,7 @@ export default function CatalogPage() {
 
       <div className="card p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-semibold">{cfg.label}</h2>
+          <h2 className="card-title">{cfg.label}</h2>
           {editing === null && <button className="btn-primary" onClick={() => open(null)}>+ Thêm {cfg.label.toLowerCase()}</button>}
         </div>
 

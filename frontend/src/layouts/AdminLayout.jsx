@@ -33,7 +33,7 @@ export default function AdminLayout() {
         <div className="px-6 py-6">
           <Logo light to="/admin" suffix="Admin" />
         </div>
-        <p className="px-6 pb-2 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500">Quản lý cửa hàng</p>
+        <p className="px-6 pb-2 font-display text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500">Quản lý cửa hàng</p>
         <nav className="flex-1 space-y-1 overflow-y-auto px-3" onClick={() => setOpen(false)}>
           {items.map((m) => (
             <NavLink
@@ -41,7 +41,7 @@ export default function AdminLayout() {
               to={m.to}
               end={m.end}
               className={({ isActive }) =>
-                `group relative flex items-center gap-3 rounded-lg px-3 py-2.5 font-display text-xs font-bold uppercase tracking-[0.08em] transition-colors ${isActive ? 'bg-white/10 text-white' : 'hover:bg-white/5 hover:text-white'}`}
+                `group relative flex items-center gap-3 rounded-lg px-3 py-2.5 font-display text-[14px] font-medium tracking-[-0.005em] transition-colors ${isActive ? 'bg-white/10 text-white' : 'hover:bg-white/5 hover:text-white'}`}
             >
               {({ isActive }) => (
                 <>
@@ -54,7 +54,7 @@ export default function AdminLayout() {
           ))}
         </nav>
         <div className="border-t border-white/10 p-3">
-          <Link to="/" className="flex items-center gap-3 rounded-lg px-3 py-2.5 font-display text-xs font-bold uppercase tracking-[0.08em] hover:bg-white/5 hover:text-white">
+          <Link to="/" className="flex items-center gap-3 rounded-lg px-3 py-2.5 font-display text-[14px] font-medium tracking-[-0.005em] hover:bg-white/5 hover:text-white">
             <Icon name="storefront" className="text-xl text-gray-500" /> Xem cửa hàng
           </Link>
         </div>
@@ -72,7 +72,7 @@ export default function AdminLayout() {
             </span>
             <span className="hidden leading-tight sm:block">
               <span className="block font-semibold">{user?.full_name}</span>
-              <span className="font-display text-[10px] font-bold uppercase tracking-[0.12em] text-brand-600">{user?.role_name}</span>
+              <span className="font-display text-[11px] font-semibold uppercase tracking-[0.06em] text-brand-600">{user?.role_name}</span>
             </span>
             <button onClick={doLogout} className="btn-outline ml-2 min-h-9 px-3 text-[11px]">
               <Icon name="logout" className="text-base" /><span className="hidden sm:inline">Đăng xuất</span>

@@ -54,19 +54,19 @@ export default function CustomerDetailPage() {
 
       <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
         <div className="card space-y-3 p-4 text-sm">
-          <h2 className="font-semibold">Thông tin liên hệ</h2>
+          <h2 className="card-title">Thông tin liên hệ</h2>
           <p>Email: {c.email} {c.email_verified_at ? <span className="text-green-700">✔</span> : <span className="text-orange-600">(chưa xác thực)</span>}</p>
           <p>SĐT: {c.phone || '—'}</p>
           <p>Ngày đăng ký: {formatDate(c.created_at)}</p>
           <p>Trạng thái: {c.status === 'active' ? 'Đang hoạt động' : <span className="text-red-600">Đã khóa</span>}</p>
-          <h2 className="pt-2 font-semibold">Địa chỉ ({c.addresses.length})</h2>
+          <h2 className="card-title pt-2">Địa chỉ ({c.addresses.length})</h2>
           {c.addresses.map((a) => (
             <p key={a.id} className="text-gray-600">{a.is_default && <b>[Mặc định] </b>}{a.recipient_name} · {a.phone}<br />{a.street}, {a.ward}, {a.district}, {a.province}</p>
           ))}
         </div>
 
         <div className="card p-4">
-          <h2 className="mb-3 font-semibold">Lịch sử mua hàng</h2>
+          <h2 className="card-title mb-3">Lịch sử mua hàng</h2>
           {!orders ? <Spinner /> : orders.data.length === 0 ? <p className="text-sm text-gray-500">Chưa có đơn hàng.</p> : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[600px] text-sm">

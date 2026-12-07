@@ -58,7 +58,7 @@ export default function StaffPage() {
 
       {editing && (
         <form onSubmit={submit} className="card space-y-4 p-4">
-          <h2 className="font-semibold">{editing === 'new' ? 'Tạo tài khoản nhân viên' : `Sửa: ${editing.full_name} (${editing.employee_code})`}</h2>
+          <h2 className="card-title">{editing === 'new' ? 'Tạo tài khoản nhân viên' : `Sửa: ${editing.full_name} (${editing.employee_code})`}</h2>
           <Alert>{save.error}</Alert>
           <div className="grid gap-4 md:grid-cols-2">
             <Field label="Họ tên *" value={form.full_name} onChange={set('full_name')} error={save.errors.full_name} required />
@@ -111,7 +111,7 @@ export default function StaffPage() {
       </div>
 
       <div className="card overflow-x-auto p-4">
-        <h2 className="mb-2 font-semibold">Bảng phân quyền</h2>
+        <h2 className="card-title mb-2">Bảng phân quyền</h2>
         <table className="w-full text-sm">
           <thead className="text-left text-gray-600"><tr><th className="p-2">Chức năng</th><th className="p-2 text-center">Nhân viên</th><th className="p-2 text-center">Quản trị viên</th></tr></thead>
           <tbody className="divide-y divide-gray-100">

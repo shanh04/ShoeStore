@@ -58,7 +58,7 @@ export default function LoginPage({ admin = false }) {
           <div className="mb-6 flex justify-center"><Logo light /></div>
           <div className="rounded-xl bg-white p-6 shadow-2xl sm:p-10">
             <div className="mb-1 flex items-center gap-2"><span className="eyebrow">Khu vực nội bộ</span><span className="h-[2px] w-8 bg-brand-600" /></div>
-            <h1 className="font-display text-3xl font-bold uppercase tracking-[-0.03em]">Đăng nhập quản trị</h1>
+            <h1 className="font-heading text-[32px] leading-[1.08] sm:text-[40px]">Đăng nhập quản trị</h1>
             <p className="mt-1 text-sm text-gray-600">Dành cho quản trị viên và nhân viên cửa hàng</p>
             {form_}
           </div>

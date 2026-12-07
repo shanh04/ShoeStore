@@ -118,7 +118,7 @@ export default function ProductDetailPage() {
               <span className="eyebrow">{p.brand_name}</span>
               <span className="h-[2px] w-8 bg-brand-600" />
             </div>
-            <h1 className="font-display text-3xl font-bold uppercase leading-tight tracking-[-0.03em] sm:text-4xl">{p.name}</h1>
+            <h1 className="font-display text-2xl font-semibold leading-tight tracking-[-0.02em] normal-case sm:text-[28px]">{p.name}</h1>
             <p className="mt-2 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-gray-500">Mã: {p.sku} · Đã bán {p.sold_count}</p>
           </div>
           <PriceTag base={p.base_price} sale={variant?.price_override ?? p.sale_price} className="text-3xl" />

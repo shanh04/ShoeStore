@@ -159,7 +159,7 @@ export default function ProductListPage() {
             <div className="flex-1 bg-gray-900/60 backdrop-blur-sm" onClick={() => setShowFilter(false)} />
             <div className="h-full w-80 max-w-[85%] overflow-y-auto bg-white/95 p-5 shadow-[-10px_0_40px_rgba(18,18,18,0.12)] backdrop-blur-xl">
               <div className="mb-5 flex items-center justify-between">
-                <h2 className="font-display text-xl font-bold uppercase">Bộ lọc</h2>
+                <h2 className="card-title text-xl">Bộ lọc</h2>
                 <button onClick={() => setShowFilter(false)} className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 hover:bg-gray-900 hover:text-white" aria-label="Đóng">
                   <Icon name="close" className="text-lg" />
                 </button>

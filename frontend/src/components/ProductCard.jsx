@@ -38,8 +38,8 @@ export default function ProductCard({ p }) {
             className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${p.total_stock === 0 ? 'opacity-60 grayscale' : ''}`} />
         </div>
 
-        <p className="mb-0.5 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-gray-500">{p.brand_name}</p>
-        <h3 className="line-clamp-2 min-h-[2.5rem] font-display text-[15px] font-semibold uppercase leading-5 tracking-tight text-gray-900 sm:text-base">
+        <p className="mb-0.5 font-display text-[13px] font-normal text-gray-500">{p.brand_name}</p>
+        <h3 className="line-clamp-2 min-h-[2.5rem] font-display text-[15px] font-medium leading-5 tracking-[-0.01em] text-gray-900 sm:text-base">
           {p.name}
         </h3>
         <PriceTag base={p.base_price} sale={p.sale_price} className="mt-1.5 text-base sm:text-lg" />

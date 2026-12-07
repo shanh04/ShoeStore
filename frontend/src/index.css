@@ -46,7 +46,7 @@
 @layer base {
   body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
   /* Anton chỉ có 1 độ đậm: dùng font-weight 400 để trình duyệt không tô đậm giả */
-  h1, h2 { font-family: var(--font-heading); font-weight: 400; text-transform: uppercase; letter-spacing: -0.005em; line-height: 1.08; }
+  h1, h2 { font-family: var(--font-heading); font-weight: 400; text-transform: uppercase; letter-spacing: -0.005em; line-height: 1.2; }
   h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.015em; }
   ::selection { background: #121212; color: #f8f9fa; }
   input[type="checkbox"], input[type="radio"] { accent-color: #121212; width: 1rem; height: 1rem; }
@@ -88,7 +88,7 @@
 @utility font-display {
   font-family: var(--font-display);
 }
-/* Tiêu đề lớn kiểu Nike: Anton in hoa, tracking hẹp; line-height ≥ 1.05 để dấu tiếng Việt (Ầ, Ữ…) không bị cắt */
+/* Tiêu đề lớn kiểu Nike: Anton in hoa, tracking hẹp; line-height ≥ 1.18 để dấu tiếng Việt (Ầ, Ữ…) không bị cắt */
 @utility font-heading {
   font-family: var(--font-heading);
   font-weight: 400;
@@ -99,10 +99,10 @@
   @apply font-display text-[11px] font-semibold uppercase leading-4 tracking-[0.1em] text-brand-600;
 }
 @utility page-title {
-  @apply font-heading text-[32px] leading-[1.08] text-gray-900 sm:text-[40px] lg:text-[44px];
+  @apply font-heading text-[32px] leading-[1.2] text-gray-900 sm:text-[40px] lg:text-[44px];
 }
 @utility section-title {
-  @apply font-heading text-[30px] leading-[1.08] text-gray-900 sm:text-[40px] lg:text-[48px];
+  @apply font-heading text-[30px] leading-[1.2] text-gray-900 sm:text-[40px] lg:text-[48px];
 }
 @utility link-more {
   @apply inline-flex items-center gap-1 font-display text-sm font-medium text-gray-900 underline-offset-4 transition-colors hover:text-brand-600 hover:underline;

@@ -41,7 +41,7 @@ function Hero({ banners, spotlight, stats }) {
         <div className="grid items-center gap-6 lg:grid-cols-12">
           {/* Cột chữ */}
           <div className="flex flex-col justify-center lg:col-span-6">
-            <h1 key={i} className="mb-4 font-heading text-[52px] leading-[1.02] text-gray-900 sm:text-7xl lg:text-[104px] lg:leading-[1.0]">
+            <h1 key={i} className="mb-4 font-heading text-[52px] leading-[1.2] text-gray-900 sm:text-7xl sm:leading-[1.2] lg:text-[96px] lg:leading-[1.18]">
               {head && <>{head}<br /></>}
               <span className="text-brand-600">{tail}</span>
             </h1>
@@ -212,7 +212,7 @@ function SizeBanner() {
               <span className="mb-3 inline-flex items-center gap-2 rounded bg-white/10 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-brand-500">
                 <Icon name="straighten" className="text-sm" /> Hướng dẫn chọn size
               </span>
-              <h2 className="mb-3 font-heading text-[36px] leading-[1.05] lg:text-[64px] lg:leading-[1.02]">
+              <h2 className="mb-3 font-heading text-[36px] leading-[1.22] lg:text-[60px] lg:leading-[1.2]">
                 Chọn đúng size<br className="hidden sm:inline" /> ngay lần đầu.
               </h2>
               <p className="mb-6 max-w-xl text-lg leading-7 text-gray-300">

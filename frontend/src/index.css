@@ -141,3 +141,52 @@
 @utility badge {
   @apply inline-flex items-center rounded px-2 py-0.5 font-display text-[11px] font-semibold uppercase tracking-[0.06em];
 }
+
+.shipping-label { display: none; }
+
+@media print {
+  @page { size: A6 portrait; margin: 0; }
+  html, body { width: 105mm; margin: 0 !important; padding: 0 !important; background: white !important; }
+  body * { visibility: hidden !important; }
+  #shipping-label-print, #shipping-label-print * { visibility: visible !important; }
+  #shipping-label-print {
+    display: block !important;
+    position: absolute;
+    inset: 0 auto auto 0;
+    box-sizing: border-box;
+    width: 105mm;
+    min-height: 148mm;
+    padding: 5mm;
+    color: #111;
+    background: white;
+    font: 8pt/1.3 Arial, sans-serif;
+  }
+  #shipping-label-print * { box-sizing: border-box; }
+  .shipping-label-header { display: flex; justify-content: space-between; gap: 3mm; border-bottom: 1px solid #111; padding-bottom: 2mm; }
+  .shipping-label-header > div:first-child { display: flex; flex-direction: column; }
+  .shipping-brand { font-size: 13pt; }
+  .shipping-codes { display: grid; text-align: right; line-height: 1.15; }
+  .shipping-codes strong { font-size: 13pt; }
+  .shipping-codes b { font-size: 10pt; }
+  .shipping-addresses { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; padding: 2mm 0; border-bottom: 1px solid #777; }
+  .shipping-addresses h2, .shipping-items h2 { margin: 0 0 1mm; font-size: 8pt; font-weight: 700; }
+  .shipping-addresses p { margin: 0.5mm 0; overflow-wrap: anywhere; }
+  .shipping-route { display: flex; justify-content: space-between; padding: 2mm 0 1mm; }
+  .shipping-route > div { display: grid; }
+  .shipping-route span, .shipping-addresses h2 { font-size: 7pt; font-weight: 700; }
+  .shipping-route strong { font-size: 10pt; }
+  .shipping-barcode { display: flex; height: 13mm; width: 100%; gap: 0; margin: 0 auto 1mm; }
+  .shipping-bar { background: #111; }
+  .shipping-space { background: transparent; }
+  .shipping-items { border-top: 1px solid #111; border-bottom: 1px solid #111; padding: 1.5mm 0; }
+  .shipping-item { display: flex; justify-content: space-between; gap: 2mm; padding: 1mm 0; border-top: 1px dotted #aaa; }
+  .shipping-item > div { display: grid; }
+  .shipping-item small { font-size: 7pt; }
+  .shipping-payment { display: flex; justify-content: space-between; align-items: baseline; padding: 2mm 0 1mm; }
+  .shipping-payment div { display: flex; flex-direction: column; }
+  .shipping-payment div strong { font-size: 13pt; }
+  .shipping-payment small { max-width: 40%; text-align: right; }
+  .shipping-instructions { border-top: 1px solid #777; padding-top: 1.5mm; }
+  .shipping-instructions p { margin: 1mm 0 0; }
+  .shipping-signature { display: flex; align-items: flex-end; justify-content: center; height: 19mm; margin-top: 2mm; border: 1px solid #777; padding: 1mm; text-align: center; }
+}

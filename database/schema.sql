@@ -189,6 +189,7 @@ CREATE TABLE orders (
   payment_method ENUM('cod','bank_transfer') NOT NULL,
   payment_status ENUM('unpaid','paid') NOT NULL DEFAULT 'unpaid',
   status ENUM('pending','confirmed','preparing','shipping','completed','cancelled') NOT NULL DEFAULT 'pending',
+  tracking_code VARCHAR(32) NULL,
   subtotal DECIMAL(12,0) NOT NULL,
   shipping_fee DECIMAL(12,0) NOT NULL DEFAULT 0,
   total DECIMAL(12,0) NOT NULL,
@@ -198,6 +199,7 @@ CREATE TABLE orders (
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT fk_order_user FOREIGN KEY (user_id) REFERENCES users(id),
   UNIQUE KEY uq_order_idem (user_id, idempotency_key),   -- chống tạo đơn trùng
+  UNIQUE KEY uq_order_tracking_code (tracking_code),
   INDEX idx_order_status_created (status, created_at),
   INDEX idx_order_user (user_id, created_at)
 ) ENGINE=InnoDB;

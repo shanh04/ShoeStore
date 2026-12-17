@@ -124,7 +124,7 @@ final class Order
     public static function changeStatus(int $orderId, string $to, array $actor, ?string $note = null): array
     {
         Database::transaction(function (PDO $pdo) use ($orderId, $to, $actor, $note) {
-            $stmt = $pdo->prepare('SELECT id, status, payment_method FROM orders WHERE id = ? FOR UPDATE');
+            $stmt = $pdo->prepare('SELECT id, status, payment_method, tracking_code FROM orders WHERE id = ? FOR UPDATE');
             $stmt->execute([$orderId]);
             $o = $stmt->fetch() ?: throw HttpException::notFound('Không tìm thấy đơn hàng');
             $from = $o['status'];
@@ -135,6 +135,31 @@ final class Order
             }
             if ($actor['role'] === 'customer' && !($from === 'pending' && $to === 'cancelled')) {
                 throw HttpException::forbidden('Bạn chỉ có thể hủy đơn khi đơn đang chờ xác nhận');
+            }
+
+            $historyNote = $note;
+            if ($to === 'preparing') {
+                if (!in_array($actor['role'], ['admin', 'staff'], true)) {
+                    throw HttpException::forbidden('Chỉ nhân viên hoặc quản trị viên mới có thể chuẩn bị đơn hàng');
+                }
+                $trackingCode = $o['tracking_code'];
+                if (!$trackingCode) {
+                    $exists = $pdo->prepare('SELECT 1 FROM orders WHERE tracking_code = ?');
+                    for ($attempt = 0; $attempt < 10; $attempt++) {
+                        $candidate = self::newTrackingCode();
+                        $exists->execute([$candidate]);
+                        if ($exists->fetchColumn() === false) {
+                            $trackingCode = $candidate;
+                            break;
+                        }
+                    }
+                    if (!$trackingCode) {
+                        throw new \RuntimeException('Không thể tạo mã vận đơn duy nhất sau nhiều lần thử');
+                    }
+                    $pdo->prepare('UPDATE orders SET tracking_code = ? WHERE id = ?')->execute([$trackingCode, $orderId]);
+                }
+                $historyNote = 'Mã vận đơn: ' . $trackingCode
+                    . ($note ? ' | ' . mb_substr(strip_tags($note), 0, 200) : '');
             }
 
             $extra = '';
@@ -153,7 +178,7 @@ final class Order
                 )->execute([$orderId]);
             }
             $pdo->prepare("UPDATE orders SET status = ? $extra WHERE id = ?")->execute([$to, $orderId]);
-            self::logStatus($pdo, $orderId, $from, $to, (int) $actor['id'], $note);
+            self::logStatus($pdo, $orderId, $from, $to, (int) $actor['id'], $historyNote);
         });
 
         $order = self::detail($orderId);
@@ -252,6 +277,12 @@ final class Order
     private static function newCode(): string
     {
         return 'DH' . date('ymd') . strtoupper(bin2hex(random_bytes(2)));
+    }
+
+    /** Mã vận đơn: SSX + YYYYMMDD + 6 ký tự hex ngẫu nhiên. */
+    private static function newTrackingCode(): string
+    {
+        return 'SSX' . date('Ymd') . strtoupper(bin2hex(random_bytes(8)));
     }
 
     /** Email thông báo cho khách (lỗi gửi mail không được làm hỏng nghiệp vụ). */

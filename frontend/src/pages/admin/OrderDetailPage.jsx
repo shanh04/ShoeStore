@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import api from '../../api/client'
 import { OrderHistory, OrderItems, OrderProgress, OrderSummary, StatusBadge } from '../../components/order/OrderParts'
+import ShippingLabel from '../../components/order/ShippingLabel'
 import Spinner from '../../components/Spinner'
 import { Alert, useSubmit } from '../../components/ui'
 import { formatDate, ORDER_STATUS } from '../../utils/format'
@@ -43,6 +44,18 @@ export default function AdminOrderDetailPage() {
       </div>
       <Alert>{act.error}</Alert>
       <Alert type="success">{act.success}</Alert>
+
+      {['preparing', 'shipping', 'completed'].includes(o.status) && (
+        <section className="card flex flex-wrap items-center justify-between gap-4 p-4">
+          <div className="space-y-1 text-sm">
+            <p><span className="text-gray-500">Mã đơn hàng:</span> <strong>{o.code}</strong></p>
+            <p><span className="text-gray-500">Mã vận đơn:</span> <strong className="font-mono text-brand-700">{o.tracking_code || 'Chưa có mã'}</strong></p>
+            <p><span className="text-gray-500">Thanh toán:</span> <strong>{o.payment_method === 'cod' ? 'COD' : 'Chuyển khoản'} · {o.payment_status === 'paid' ? 'Đã thanh toán' : 'Chưa thanh toán'}</strong></p>
+          </div>
+          {o.tracking_code && <button className="btn-primary print:hidden" onClick={() => window.print()}>In vận đơn</button>}
+        </section>
+      )}
+      {o.tracking_code && <ShippingLabel order={o} />}
 
       <div className="card space-y-4 p-4 sm:p-6">
         <OrderProgress status={o.status} />

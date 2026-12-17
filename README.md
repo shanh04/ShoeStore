@@ -142,6 +142,7 @@ Chọn **một** trong hai cách:
 
 > ⚠️ `schema.sql` **xóa database `shoestore` cũ nếu có**.
 > Nếu bạn đã có dữ liệu từ trước giai đoạn 6 và muốn giữ lại, chỉ chạy thêm `database/migrations/001_rate_limits.sql`.
+> Để nâng cấp CSDL đã có mà không mất dữ liệu cho chức năng vận đơn, chạy `database/migrations/004_order_tracking_code.sql` sau khi đã áp dụng các migration trước đó.
 
 ### 3.5 Bước 4 – Cấu hình backend
 ```cmd
